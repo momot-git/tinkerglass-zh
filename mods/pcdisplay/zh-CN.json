@@ -9,7 +9,7 @@
   "strings": {
     "mods/pcdisplay/mod.json:description": {
       "en": "Shows an H.264/HEVC stream from the PC on the goggles' video plane with hardware decoding, and sends the head orientation back. Start it from More → tinkerglass → Mods → PC Display with OK on the page's first row, then connect from the web app or eyepiece-pc.",
-      "zh": "在眼镜的视频平面上显示来自 PC 的 H.264/HEVC 串流，支持硬件解码，并将头部朝向回传。从 更多 → tinkerglass → 模组 → PC Display 启动，在页面第一行按 OK，然后从 Web 应用或 eyepiece-pc 连接。",
+      "zh": "在眼镜的视频画面上显示来自 PC 的 H.264/HEVC 串流，支持硬件解码，并将头部朝向回传。从 更多 → tinkerglass → 模组 → PC Display 启动，在页面第一行按 OK，然后从 Web 应用或 eyepiece-pc 连接。",
       "status": "draft",
       "source": "mods/pcdisplay/mod.json",
       "kind": "json"
@@ -72,7 +72,7 @@
     },
     "mods/pcdisplay/web/encoder.ts#ts#875ed877f773": {
       "en": "rate hint {framerate} fps (the browser's limit for it; frames still go at the capture rate)",
-      "zh": "帧率提示 {framerate} fps（浏览器对此的限制；帧仍按采集速率发送）",
+      "zh": "帧率提示 {framerate} fps（这是浏览器对该帧率的限制；帧仍按采集速率发送）",
       "status": "draft",
       "source": "mods/pcdisplay/web/encoder.ts",
       "kind": "ts"
@@ -149,14 +149,14 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#21626170c47a": {
       "en": "The capture delivers {value} of {fps} fps. The browser sends a frame only when the shared screen changes, at most at its refresh rate",
-      "zh": "采集提供 {value} / {fps} fps。浏览器仅在共享屏幕发生变化时发送帧，最多按其刷新率发送",
+      "zh": "采集提供 {value} / {fps} fps。浏览器只在共享屏幕发生变化时才发送帧，且最多按其刷新率发送",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#240ad8743392": {
       "en": "· {encDropped} skipped (encoder busy)",
-      "zh": "· 跳过 {encDropped}（编码器忙）",
+      "zh": "· 跳过 {encDropped} 帧（编码器忙）",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -191,7 +191,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#4df8aa35c4b5": {
       "en": "Not confirmed by this browser.",
-      "zh": "此浏览器未确认该编码器。",
+      "zh": "此浏览器未确认该编码器可用。",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -247,7 +247,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#63767730ed29": {
       "en": "A software encoder may not keep up at {W}x{H} and {fps} fps (CPU load, latency); the numbers while streaming show what it manages.",
-      "zh": "软件编码器在 {W}x{H} 和 {fps} fps 下可能跟不上（CPU 负载、延迟）；串流时的数字显示其实际能力。",
+      "zh": "软件编码器在 {W}x{H} 和 {fps} fps 下可能跟不上（受 CPU 负载、延迟影响）；串流时显示的数字可看出它的实际表现。",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -268,7 +268,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#79d75163028d": {
       "en": "It may still have a hardware encoder it doesn't report for this setting",
-      "zh": "它可能仍有硬件编码器，只是未针对此设置报告",
+      "zh": "它可能仍有硬件编码器，只是没有针对此设置报告出来",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -289,7 +289,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#8f827134a389": {
       "en": "Its output:",
-      "zh": "其输出：",
+      "zh": "输出结果：",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -317,7 +317,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#a34a444150a0": {
       "en": "A quick way to try it: streams a screen or window of this computer to the goggles. For daily use (lower latency, any GPU, opentrack output) use eyepiece-pc.",
-      "zh": "快速试用方法：将本电脑的屏幕或窗口串流到眼镜。日常使用（更低延迟、任意 GPU、opentrack 输出）请使用 eyepiece-pc。",
+      "zh": "快速试用方法：将本电脑的屏幕或窗口串流到眼镜。日常使用（延迟更低、支持任意 GPU、可输出 opentrack）请使用 eyepiece-pc。",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -352,7 +352,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#c04f9a8034f2": {
       "en": "This browser can't share a screen with a web page (phones can't). Open this page on a computer, or use eyepiece-pc.",
-      "zh": "此浏览器无法与网页共享屏幕（手机不能）。请在电脑上打开此页面，或使用 eyepiece-pc。",
+      "zh": "此浏览器无法与网页共享屏幕（手机不支持）。请在电脑上打开此页面，或使用 eyepiece-pc。",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -380,7 +380,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#cbe603378425": {
       "en": "; a 60 Hz monitor gives 60 fps. For {fps} fps share a screen running at {fps} Hz or more, with moving content.",
-      "zh": "；60 Hz 显示器提供 60 fps。要获得 {fps} fps，请共享运行在 {fps} Hz 或更高且画面有运动的屏幕。",
+      "zh": "；60 Hz 显示器提供 60 fps。要获得 {fps} fps，请共享运行在 {fps} Hz 或更高、且画面有运动的屏幕。",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -457,7 +457,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#fc8d3fe197fa": {
       "en": "; chrome://gpu lists what it found (Video Acceleration Information)",
-      "zh": "；chrome://gpu 列出其发现的内容（Video Acceleration Information）",
+      "zh": "；chrome://gpu 会列出检测到的内容（Video Acceleration Information）",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -471,7 +471,7 @@
     },
     "mods/pcdisplay/web/stream.ts#ts#099ad33be433": {
       "en": "the bridge did not acknowledge the stream",
-      "zh": "桥接未确认串流",
+      "zh": "桥接未确认该串流",
       "status": "draft",
       "source": "mods/pcdisplay/web/stream.ts",
       "kind": "ts"
@@ -618,7 +618,7 @@
     },
     "mods/pcdisplay/web/wire.ts#ts#181872166bbe": {
       "en": "truncated protobuf",
-      "zh": "protobuf 被截断",
+      "zh": "protobuf 数据被截断",
       "status": "draft",
       "source": "mods/pcdisplay/web/wire.ts",
       "kind": "ts"
@@ -632,7 +632,7 @@
     },
     "mods/pcdisplay/web/wire.ts#ts#3cd6c16837e3": {
       "en": "unsupported protobuf wire type {wire}",
-      "zh": "不支持的 protobuf 传输类型 {wire}",
+      "zh": "不支持的 protobuf 编码类型 {wire}",
       "status": "draft",
       "source": "mods/pcdisplay/web/wire.ts",
       "kind": "ts"

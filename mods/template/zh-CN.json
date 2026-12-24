@@ -9,14 +9,14 @@
   "strings": {
     "mods/template/mod.json:config.watch_opens.label": {
       "en": "Log opens of UI pictures",
-      "zh": "记录 UI 图片的打开",
+      "zh": "记录 UI 图片的打开操作",
       "status": "draft",
       "source": "mods/template/mod.json",
       "kind": "json"
     },
     "mods/template/mod.json:home.hint": {
       "en": "Start it from the web app",
-      "zh": "从网页应用启动",
+      "zh": "从网页应用里启动",
       "status": "draft",
       "source": "mods/template/mod.json",
       "kind": "json"

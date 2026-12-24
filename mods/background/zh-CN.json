@@ -9,7 +9,7 @@
   "strings": {
     "mods/background/mod.json:config.picture.help": {
       "en": "Shows at once. My picture: the one you upload in the app (DJI's while there is none).",
-      "zh": "立即显示。我的图片：你在应用中上传的图片（没有时使用 DJI 的图片）。",
+      "zh": "立即显示。我的图片：你在应用中上传的图片（没有上传时使用 DJI 的图片）。",
       "status": "draft",
       "source": "mods/background/mod.json",
       "kind": "json"
@@ -72,7 +72,7 @@
     },
     "mods/background/mod.json:description": {
       "en": "Choose the home screen background on the goggles (More → tinkerglass → Mods → Background): the tinkerglass mark on contour lines, Aurora, Stars or Contours, all dark and quiet behind the menus, shipped as pictures with the mod; your own picture (pick it in the app, it is converted to a 1920×1080 JPEG in the browser); or DJI's. The stock pictures stay untouched.",
-      "zh": "在眼镜上选择主屏幕背景（更多 → tinkerglass → 模组 → 背景）：等高线上的 tinkerglass 标记、极光、星空或等高线，均以图片形式随模组提供，在菜单后方显得深暗而安静；你自己的图片（在应用中选择，会在浏览器中转换为 1920×1080 的 JPEG）；或 DJI 的图片。原始图片保持不变。",
+      "zh": "在眼镜上选择主屏幕背景（更多 → tinkerglass → 模组 → 背景）：等高线上的 tinkerglass 标记、极光、星空或等高线，均以图片形式随模组提供，在菜单后方显得深暗而安静；也可以使用你自己的图片（在应用中选择，会在浏览器中转换为 1920×1080 的 JPEG），或 DJI 的图片。原厂图片保持不变。",
       "status": "draft",
       "source": "mods/background/mod.json",
       "kind": "json"
@@ -86,7 +86,7 @@
     },
     "mods/background/mod.json:summary": {
       "en": "A calm background for the home screen, drawn on the goggles, or your own picture.",
-      "zh": "为主屏幕提供平静的背景，在眼镜上绘制，或使用你自己的图片。",
+      "zh": "为主屏幕提供平静的背景，由眼镜绘制，或使用你自己的图片。",
       "status": "draft",
       "source": "mods/background/mod.json",
       "kind": "json"

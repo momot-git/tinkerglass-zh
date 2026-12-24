@@ -87,14 +87,14 @@
     "mods/analog/mod.json:config.click_filter.help": {
       "en": "White and black dots of a weak signal. Single samples: a sample of frequency far from both neighbours is replaced. Phase impulses: a sample of phase thrown off and back goes midway; on recordings of a weak link about 2.5 dB better. Applies at once.",
       "zh": "弱信号带来的黑白噪点（雪花点）处理。单点采样修正：若某个频点采样值和前后相邻采样差异过大，就对它做替换。相位脉冲修复：针对相位突然跳变再复原的采样点，将其插值修正到中间值；弱信号录制测试中，信噪比大约提升 2.5 dB。效果即时生效。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.click_filter.label": {
       "en": "Click filter",
       "zh": "点状噪声滤波器",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -108,20 +108,20 @@
     "mods/analog/mod.json:config.click_filter.options[1]": {
       "en": "Single samples",
       "zh": "单采样",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.click_filter.options[2]": {
       "en": "Phase impulses",
       "zh": "相位脉冲",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.cp_offload.help": {
       "en": "All four antennas: offloads 4-antenna combining onto the radio's idle 624 MHz CP core, which leaves the goggles' own cores more idle. The picture has the same quality and comes a little later (estimated under 1 ms). Falls back automatically if unavailable. The picture starts again within a second.",
-      "zh": "全部四根天线：将四天线合并卸载到射频空闲的 624 MHz CP 核心，使眼镜自身的核心更空闲。画面质量相同，但稍晚到达（估计低于 1 ms）。不可用时自动回退。画面在一秒内重新开始。",
+      "zh": "全部四根天线：把四天线合并处理交给射频芯片空闲的 624 MHz CP 核心，让眼镜自身的核心更空闲。画面质量不变，但会稍晚一点到达（估计低于 1 ms）。不可用时自动回退。画面会在一秒内重新开始。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -135,7 +135,7 @@
     },
     "mods/analog/mod.json:config.hold_lost_lines.help": {
       "en": "Lines with nothing of the picture left (the signal gone for a moment) show the frame before's, for up to two frames. Applies at once.",
-      "zh": "画面完全丢失的行（信号短暂消失）显示前一帧的内容，最多持续两帧。立即生效。",
+      "zh": "画面内容完全丢失的行（信号短暂消失时）会显示前一帧的内容，最多持续两帧。立即生效。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -149,7 +149,7 @@
     },
     "mods/analog/mod.json:config.hud_side.help": {
       "en": "Antennas, channel, signal level and goggles battery. Green, amber and red say how well the picture holds. Center draws a slim single-row strip at the top or bottom edge (top center by default); Right and Left sit in the 4:3 side bars. Hides under DJI's menus and the quick bar, takes no button, and is in recordings.",
-      "zh": "天线、频道、信号强度和眼镜电池。绿色、琥珀色和红色表示画面保持得如何。居中会在顶部或底部边缘绘制一条细长的单行条带（默认顶部居中）；右侧和左侧位于 4:3 侧边栏中。在 DJI 菜单和快捷栏下隐藏，不占用按键，并会出现在录制中。",
+      "zh": "显示天线、频道、信号强度和眼镜电池。绿色、琥珀色和红色表示画面稳定程度。选“居中”时，会在顶部或底部边缘绘制一条细长的单行条带（默认顶部居中）；选“右侧”和“左侧”时，则位于 4:3 侧边栏中。在 DJI 菜单和快捷栏下会隐藏，不占用按键，并会出现在录制中。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -233,7 +233,7 @@
     },
     "mods/analog/mod.json:config.hud_vpos.help": {
       "en": "Top, Middle or Bottom of the side bars with Left and Right. With Center: the bottom edge with Bottom, else the top.",
-      "zh": "侧边栏的顶部、中部或底部，配合左和右使用。居中时：选底部则位于下边缘，否则位于顶部。",
+      "zh": "配合“左侧”和“右侧”使用时，决定侧边栏中的顶部、中部或底部位置。选“居中”时：选“底部”则位于下边缘，否则位于顶部。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -268,7 +268,7 @@
     },
     "mods/analog/mod.json:config.picture_shape.help": {
       "en": "4:3 fills 1440x1080; 16:9 fills the whole width for a wide camera. Native 2x centres 1280x960 with doubled pixels across and exact 2x NTSC height (4:3 on PAL), keeping the OSD crisp. The picture starts again a second or two later.",
-      "zh": "4:3 填满 1440x1080；16:9 为宽幅摄像头填满整个宽度。原生 2x 居中显示 1280x960，横向像素加倍，NTSC 高度精确 2x（PAL 为 4:3），保持 OSD 清晰。画面会在一两秒后重新开始。",
+      "zh": "4:3 会填满 1440x1080；16:9 则适合宽幅摄像头，填满整个宽度。原生 2x 会居中显示 1280x960，横向像素加倍，NTSC 高度精确为 2x（PAL 为 4:3），同时保持 OSD 清晰。画面会在一两秒后重新开始。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -289,7 +289,7 @@
     },
     "mods/analog/mod.json:config.search_on_open.help": {
       "en": "In analog mode, opening the channel list searches the band by itself when the last search is old or found no video. Never while a picture is on air, and a search stops the picture. In O4 mode only the very first entry searches.",
-      "zh": "在模拟模式下，打开频道列表时，如果上次搜索已过时或未找到视频，会自动搜索频段。画面正在播放时绝不搜索，且搜索会停止画面。在 O4 模式下仅首次进入时搜索。",
+      "zh": "在模拟模式下，打开频道列表时，如果上次搜索已过时或没找到视频，就会自动搜索频段。画面正在播放时绝不会搜索，而且搜索会中断画面。在 O4 模式下，只有第一次进入时会搜索。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -303,7 +303,7 @@
     },
     "mods/analog/mod.json:config.steady_black.help": {
       "en": "Each line takes the smoothed black level instead of its own: fewer bright and dark stripes on a weak link. Applies at once.",
-      "zh": "每行采用平滑后的黑电平而非自身电平：弱链路下亮暗条纹更少。立即生效。",
+      "zh": "每一行都采用平滑后的黑电平，而不是各自的黑电平：弱链路下亮暗条纹更少。立即生效。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -317,7 +317,7 @@
     },
     "mods/analog/mod.json:config.sync_flywheel.help": {
       "en": "Line and field syncs are taken only where the camera's timing puts them; in noise the picture keeps its place instead of tearing or jumping. Off: any sync pulse is taken. Applies at once.",
-      "zh": "仅在摄像头时序指定的位置采用行同步和场同步；在噪声中画面保持位置，不会撕裂或跳动。关闭：采用任何同步脉冲。立即生效。",
+      "zh": "只在摄像头时序指定的位置采用行同步和场同步；遇到噪声时，画面会保持原位，不会撕裂或跳动。关闭：采用任何同步脉冲。立即生效。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -331,7 +331,7 @@
     },
     "mods/analog/mod.json:config.temporal_filter.help": {
       "en": "Mixes still parts of the picture with the frame before: less grain. Applies at once.",
-      "zh": "将画面静止部分与前一帧混合：减少颗粒。立即生效。",
+      "zh": "把画面中静止的部分与前一帧混合：减少颗粒。立即生效。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"

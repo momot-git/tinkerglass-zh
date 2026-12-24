@@ -16,7 +16,7 @@
     },
     "mods/crashtest/mod.json:description": {
       "en": "For validating tinkerglass's safety on hardware. Set the mode, restart the mods and check that the goggles return to the stock menu and the app names this mod.",
-      "zh": "用于验证 tinkerglass 在硬件上的安全性。设置模式，重启模组，并检查眼镜是否返回原厂菜单以及应用是否显示此模组。",
+      "zh": "用于验证 tinkerglass 在硬件上的安全性。设置模式后重启模组，检查眼镜是否返回原厂菜单，以及应用是否显示此模组的名称。",
       "status": "draft",
       "source": "mods/crashtest/mod.json",
       "kind": "json"

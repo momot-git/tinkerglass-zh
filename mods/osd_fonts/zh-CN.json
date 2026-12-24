@@ -9,7 +9,7 @@
   "strings": {
     "mods/osd_fonts/mod.json:config.font.help": {
       "en": "auto = the canvas's own set (Betaflight's art on the BF canvas, INAV's on the INAV canvas).",
-      "zh": "auto = 画布自身的字符集（Betaflight 画布上使用 Betaflight 的图形，INAV 画布上使用 INAV 的图形）。",
+      "zh": "auto = 使用画布自身的字符集（Betaflight 画布用 Betaflight 的图形，INAV 画布用 INAV 的图形）。",
       "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
@@ -23,7 +23,7 @@
     },
     "mods/osd_fonts/mod.json:config.goggles_font.help": {
       "en": "The goggles' own readouts (voltage, battery, timer, bitrate). dji = DJI's own typeface, nothing served. A change reloads the goggles' UI (about a second).",
-      "zh": "眼镜自身的读数（电压、电池、计时器、码率）。dji = 使用 DJI 自带字体，不提供任何内容。更改会重新加载眼镜的 UI（约一秒）。",
+      "zh": "眼镜自身的读数（电压、电池、计时器、码率）。dji = 使用 DJI 自带字体，不提供任何内容。更改后会重新加载眼镜的 UI（约一秒）。",
       "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
@@ -51,7 +51,7 @@
     },
     "mods/osd_fonts/mod.json:data.goggles_pack.help": {
       "en": "Made in the app from a TTF (or by gen_ofa.py); goggles_font=uploaded serves it. One atlas holds all four OSD sizes.",
-      "zh": "在应用中由 TTF 生成（或通过 gen_ofa.py 生成）；goggles_font=uploaded 时使用它。一个图集包含全部四种 OSD 尺寸。",
+      "zh": "在应用中由 TTF 生成（或用 gen_ofa.py 生成）；goggles_font=uploaded 时使用它。一个图集包含全部四种 OSD 尺寸。",
       "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
@@ -191,14 +191,14 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#22cf18b433f6": {
       "en": "Converted here into the goggles' own atlas format and chosen as",
-      "zh": "在此转换为眼镜自身的图集格式并选用为",
+      "zh": "在此转换为眼镜自身的图集格式，并选用为",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#2b6e75c1603a": {
       "en": "; the symbols keep coming from the setting above. A wide font is shrunk until the widest glyph fits its cell.",
-      "zh": "；符号仍来自上方设置。宽字体会被缩小，直到最宽的字形能放入其字符单元。",
+      "zh": "；符号仍来自上方设置。宽字体会被缩小，直到最宽的字形能放进对应的字符格。",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
@@ -247,14 +247,14 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#6cc548820809": {
       "en": "A font file is converted here into an atlas for the four OSD sizes and chosen as",
-      "zh": "此处将字体文件转换为适用于四种 OSD 尺寸的图集，并选为",
+      "zh": "此处将字体文件转换为适用于四种 OSD 尺寸的图集，并选用为",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#6dda2f8f143b": {
       "en": "; the goggles' UI reloads to pick it up. Only the letters change: the spacing stays DJI's, and so do the OSD's icons.",
-      "zh": "；眼镜的 UI 会重新加载以应用它。仅字母改变：间距保持 DJI 的，OSD 的图标也是如此。",
+      "zh": "；眼镜的 UI 会重新加载以应用它。只有字母会变：间距仍保持 DJI 的，OSD 图标也一样。",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
@@ -275,7 +275,7 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#8aef79ea8dea": {
       "en": "DJI's own typeface: nothing is served.",
-      "zh": "DJI 自带字体：不提供任何字体。",
+      "zh": "DJI 自带字体：不提供字体文件。",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
@@ -296,7 +296,7 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#a92b32c765cf": {
       "en": "Flight controller overlay",
-      "zh": "飞控叠加",
+      "zh": "飞控叠加显示",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
@@ -310,7 +310,7 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#c9cd40acb28d": {
       "en": "not on the goggles",
-      "zh": "不在眼镜上",
+      "zh": "眼镜上没有",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"

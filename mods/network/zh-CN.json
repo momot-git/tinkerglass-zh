@@ -9,7 +9,7 @@
   "strings": {
     "mods/network/mod.json:config.ap_psk.help": {
       "en": "8 to 63 ASCII characters; empty is open. Default is public: change it.",
-      "zh": "8 到 63 个 ASCII 字符；留空则为开放网络。默认密码为 public：请修改。",
+      "zh": "8 到 63 个 ASCII 字符；留空则为开放网络。默认密码是 public，请修改。",
       "status": "draft",
       "source": "mods/network/mod.json",
       "kind": "json"
@@ -37,7 +37,7 @@
     },
     "mods/network/mod.json:config.band.help": {
       "en": "Where to scan and join. both: 2.4 and 5 GHz. 5low: channels 36 to 48. 5: 5 GHz below 5.725 GHz. 24: 2.4 GHz only.",
-      "zh": "扫描和加入的频段。both：2.4 和 5 GHz。5low：信道 36 到 48。5：5.725 GHz 以下的 5 GHz。24：仅 2.4 GHz。",
+      "zh": "扫描和加入时使用的频段。both：2.4 和 5 GHz。5low：信道 36 到 48。5：5.725 GHz 以下的 5 GHz。24：仅 2.4 GHz。",
       "status": "draft",
       "source": "mods/network/mod.json",
       "kind": "json"
@@ -65,7 +65,7 @@
     },
     "mods/network/mod.json:config.country.help": {
       "en": "Set the country where you use the 5 GHz hotspot. Empty uses US, not a worldwide regulatory domain.",
-      "zh": "设置使用 5 GHz 热点所在的国家/地区。留空则使用 US，并非全球监管域。",
+      "zh": "设置使用 5 GHz 热点所在的国家/地区。留空则使用 US，并非全球通用的监管域。",
       "status": "draft",
       "source": "mods/network/mod.json",
       "kind": "json"
@@ -93,7 +93,7 @@
     },
     "mods/network/mod.json:config.mode.help": {
       "en": "Which link the Network switch brings up (the switch alone turns it on and off). Hotspot: the goggles host a Wi-Fi network (192.168.4.1) that other devices join; set its password here. Join: the goggles join the Wi-Fi network below, once its name (and password) are set here. Applies at once: a link that is up goes down and comes up in the new mode.",
-      "zh": "网络开关启用哪种链路（开关本身只负责开启和关闭）。热点：眼镜托管一个 Wi-Fi 网络（192.168.4.1），其他设备加入；在此设置其密码。加入：眼镜加入下方 Wi-Fi 网络，需先在此设置其名称（和密码）。立即生效：已启用的链路会断开并以新模式重新启用。",
+      "zh": "网络开关启用哪种链路（开关本身只负责开启和关闭）。热点：眼镜托管一个 Wi-Fi 网络（192.168.4.1），其他设备加入；在此设置其密码。加入：眼镜加入下方 Wi-Fi 网络，需先在此设置其名称（和密码）。立即生效：已启用的链路会断开，并以新模式重新启用。",
       "status": "draft",
       "source": "mods/network/mod.json",
       "kind": "json"
@@ -149,7 +149,7 @@
     },
     "mods/network/mod.json:home.hint": {
       "en": "Mode picks the hotspot or a network to join",
-      "zh": "模式用于选择热点或要加入的网络",
+      "zh": "模式决定是开热点，还是加入某个网络",
       "status": "draft",
       "source": "mods/network/mod.json",
       "kind": "json"
@@ -177,7 +177,7 @@
     },
     "mods/network/mod.json:menu[0].subtitle": {
       "en": "Hotspot or joined network, as Mode picks",
-      "zh": "按模式选择热点或加入的网络",
+      "zh": "按模式决定：开热点，或加入某个网络",
       "status": "draft",
       "source": "mods/network/mod.json",
       "kind": "json"
@@ -247,7 +247,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#272250f44041": {
       "en": "The mode picks the link; the switch at the top of More → tinkerglass → Mods → Network on the goggles turns it on and off. Names and passwords are set here: the goggles have no keyboard.",
-      "zh": "模式决定链路；眼镜上“更多 → tinkerglass → 模组 → 网络”顶部的开关负责开启和关闭。名称和密码在此设置：眼镜没有键盘。",
+      "zh": "模式决定用哪种链路；眼镜上“更多 → tinkerglass → 模组 → 网络”顶部的开关负责开启和关闭。名称和密码在这里设置：眼镜没有键盘。",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -282,7 +282,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#363675d69dc6": {
       "en": "The goggles' address on their hotspot is",
-      "zh": "眼镜在其热点上的地址是",
+      "zh": "眼镜在自身热点上的地址是",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -296,7 +296,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#48411017d674": {
       "en": "{pskMin} to {pskMax} ASCII characters, no quotes or backslashes; empty: an open network.",
-      "zh": "{pskMin} 到 {pskMax} 个 ASCII 字符，不能包含引号或反斜杠；留空：开放网络。",
+      "zh": "{pskMin} 到 {pskMax} 个 ASCII 字符，不能包含引号或反斜杠；留空则为开放网络。",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -366,7 +366,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#91449d668128": {
       "en": "5 GHz channels 36 to 48 (for flying a DJI O3)",
-      "zh": "5 GHz 信道 36 至 48（用于飞行 DJI O3）",
+      "zh": "5 GHz 信道 36 至 48（用于飞 DJI O3）",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -450,7 +450,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#cef104937330": {
       "en": "Anyone nearby who knows it (it is in the README) can join the hotspot. Set your own below.",
-      "zh": "附近任何知道密码的人（密码在 README 中）都可以加入热点。请在下方设置你自己的密码。",
+      "zh": "附近任何知道密码的人（密码写在 README 里）都能加入热点。请在下方设置你自己的密码。",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -499,7 +499,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#f428b8fc9d3f": {
       "en": "Hotspot: the goggles host a Wi-Fi network",
-      "zh": "热点：眼镜作为 Wi-Fi 网络主机",
+      "zh": "热点：由眼镜自己搭建一个 Wi-Fi 网络",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -513,14 +513,14 @@
     },
     "mods/network/web/settings.ts#ts#0ac77edba59e": {
       "en": "must be hotspot or join (use the Network switch to stop the link)",
-      "zh": "必须是热点或加入（用网络开关停止链路）",
+      "zh": "必须是热点或加入模式（用网络开关停止链路）",
       "status": "draft",
       "source": "mods/network/web/settings.ts",
       "kind": "ts"
     },
     "mods/network/web/settings.ts#ts#0d00a58fe90a": {
       "en": "is needed to join a network",
-      "zh": "加入网络时需要",
+      "zh": "加入网络时必须填写",
       "status": "draft",
       "source": "mods/network/web/settings.ts",
       "kind": "ts"
@@ -576,7 +576,7 @@
     },
     "mods/network/web/settings.ts#ts#a72b4e01ac44": {
       "en": "must be empty (an open network) or {pskMin} to {pskMax} characters (this is {length})",
-      "zh": "必须为空（开放网络）或 {pskMin} 到 {pskMax} 个字符（当前为 {length} 个字符）",
+      "zh": "必须为空（开放网络），或为 {pskMin} 到 {pskMax} 个字符（当前为 {length} 个字符）",
       "status": "draft",
       "source": "mods/network/web/settings.ts",
       "kind": "ts"

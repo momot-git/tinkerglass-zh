@@ -44,7 +44,7 @@
     },
     "mods/network/mod.json:config.band.label": {
       "en": "Join band",
-      "zh": "加入频段",
+      "zh": "入网频段",
       "status": "draft",
       "source": "mods/network/mod.json",
       "kind": "json"
@@ -359,7 +359,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#8f86d1357fb7": {
       "en": "Join band",
-      "zh": "加入网络",
+      "zh": "入网频段",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"

@@ -79,7 +79,7 @@
     },
     "mods/analog/mod.json:config.channel_filter.label": {
       "en": "Channel filter",
-      "zh": "频道滤波器",
+      "zh": "信道滤波器",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"

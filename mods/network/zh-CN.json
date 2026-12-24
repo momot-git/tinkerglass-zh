@@ -1,0 +1,606 @@
+{
+  "schema": 1,
+  "mod": "network",
+  "locale": "zh-CN",
+  "source": {
+    "path": "mods/network",
+    "tree": "786304e219a4f459f83b82cb05271051b07928dc"
+  },
+  "strings": {
+    "mods/network/mod.json:config.ap_psk.help": {
+      "en": "8 to 63 ASCII characters; empty is open. Default is public: change it.",
+      "zh": "8 到 63 个 ASCII 字符；留空则为开放网络。默认密码为 public：请修改。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.ap_psk.label": {
+      "en": "Hotspot password",
+      "zh": "热点密码",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.ap_ssid.help": {
+      "en": "1 to 32 bytes, no quotes or backslashes.",
+      "zh": "1 到 32 字节，不能包含引号或反斜杠。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.ap_ssid.label": {
+      "en": "Hotspot name",
+      "zh": "热点名称",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.band.help": {
+      "en": "Where to scan and join. both: 2.4 and 5 GHz. 5low: channels 36 to 48. 5: 5 GHz below 5.725 GHz. 24: 2.4 GHz only.",
+      "zh": "扫描和加入的频段。both：2.4 和 5 GHz。5low：信道 36 到 48。5：5.725 GHz 以下的 5 GHz。24：仅 2.4 GHz。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.band.label": {
+      "en": "Join band",
+      "zh": "加入频段",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.channel_5g.label": {
+      "en": "5 GHz channel",
+      "zh": "5 GHz 信道",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.channel.label": {
+      "en": "2.4 GHz channel",
+      "zh": "2.4 GHz 信道",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.country.help": {
+      "en": "Set the country where you use the 5 GHz hotspot. Empty uses US, not a worldwide regulatory domain.",
+      "zh": "设置使用 5 GHz 热点所在的国家/地区。留空则使用 US，并非全球监管域。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.country.label": {
+      "en": "Hotspot country",
+      "zh": "热点国家/地区",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.hotspot_5g.help": {
+      "en": "On: channels 36 to 48. Off: use the 2.4 GHz hotspot channel. Check your local rules before outdoor use.",
+      "zh": "开：信道 36 到 48。关：使用 2.4 GHz 热点信道。户外使用前请检查当地规定。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.hotspot_5g.label": {
+      "en": "5 GHz hotspot",
+      "zh": "5 GHz 热点",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.mode.help": {
+      "en": "Which link the Network switch brings up (the switch alone turns it on and off). Hotspot: the goggles host a Wi-Fi network (192.168.4.1) that other devices join; set its password here. Join: the goggles join the Wi-Fi network below, once its name (and password) are set here. Applies at once: a link that is up goes down and comes up in the new mode.",
+      "zh": "网络开关启用哪种链路（开关本身只负责开启和关闭）。热点：眼镜托管一个 Wi-Fi 网络（192.168.4.1），其他设备加入；在此设置其密码。加入：眼镜加入下方 Wi-Fi 网络，需先在此设置其名称（和密码）。立即生效：已启用的链路会断开并以新模式重新启用。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.mode.label": {
+      "en": "Mode",
+      "zh": "模式",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.psk.help": {
+      "en": "Password of the network to join. Empty: open network.",
+      "zh": "要加入的网络的密码。留空：开放网络。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.psk.label": {
+      "en": "Network password",
+      "zh": "网络密码",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.ssid.help": {
+      "en": "The Wi-Fi network to join. 1 to 32 bytes, no quotes or backslashes.",
+      "zh": "要加入的 Wi-Fi 网络。1 到 32 字节，不能包含引号或反斜杠。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.ssid.label": {
+      "en": "Network name",
+      "zh": "网络名称",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:description": {
+      "en": "Brings a network link up and takes it down again, for other mods: Screen Cast streams over it. Today the link is Wi-Fi: a hotspot (the goggles host their own network, 192.168.4.1) on 2.4 or 5 GHz, or a network they join, optionally kept to one band. It loads the Unisoc driver when it is not loaded, runs hostapd and dnsmasq (hotspot) or wpa_supplicant and DHCP (join), and refuses, touching nothing, while DJI's own Wi-Fi is on. The switch at the top of its page (More → tinkerglass → Mods → Network) starts and stops it (nothing else turns it on or off), and the page says why when a link does not come up; once up it stays up until you stop it, the session ends, its daemon dies, or a joined network moves out of the band. Programs ask it through mods/network/bin/network (up, down, status, signal) and read its state file; the format is in the mod's README. The hotspot has a default password: change it.",
+      "zh": "为其他模组启用和停用网络链路：屏幕投屏通过它进行串流。目前链路为 Wi-Fi：2.4 或 5 GHz 热点（眼镜托管自己的网络，192.168.4.1），或眼镜加入的网络，可选限制在一个频段。未加载时会加载 Unisoc 驱动，运行 hostapd 和 dnsmasq（热点）或 wpa_supplicant 和 DHCP（加入），并且在 DJI 自带 Wi-Fi 开启时拒绝操作且不做任何改动。其页面顶部的开关（更多 → tinkerglass → 模组 → 网络）负责启动和停止它（没有其他方式可开启或关闭），链路无法启用时页面会说明原因；一旦启用，它会保持启用，直到你停止它、会话结束、其守护进程终止，或加入的网络移出该频段。程序通过 mods/network/bin/network（up、down、status、signal）请求它，并读取其状态文件；格式见该模组的 README。热点有默认密码：请修改。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:home.footer": {
+      "en": "Network",
+      "zh": "网络",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:home.hint": {
+      "en": "Mode picks the hotspot or a network to join",
+      "zh": "模式用于选择热点或要加入的网络",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:home.idle": {
+      "en": "Off",
+      "zh": "关闭",
+      "status": "approved",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:home.logs[0].label": {
+      "en": "Network",
+      "zh": "网络",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:menu[0].label": {
+      "en": "Network",
+      "zh": "网络",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:menu[0].subtitle": {
+      "en": "Hotspot or joined network, as Mode picks",
+      "zh": "按模式选择热点或加入的网络",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:name": {
+      "en": "Network",
+      "zh": "网络",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:summary": {
+      "en": "The goggles on a network: their own Wi-Fi hotspot, or a Wi-Fi network they join.",
+      "zh": "让眼镜接入网络：使用自己的 Wi-Fi 热点，或加入一个 Wi-Fi 网络。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#023714913fde": {
+      "en": "The hotspot",
+      "zh": "热点",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#02cce3ef14a5": {
+      "en": "an open network",
+      "zh": "开放网络",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#044efd730276": {
+      "en": "2.4 GHz only",
+      "zh": "仅 2.4 GHz",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#051670face30": {
+      "en": "The hotspot password is the public default,",
+      "zh": "热点密码是公开的默认密码，",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#1404ec999c13": {
+      "en": "Watch Screen Cast with",
+      "zh": "使用以下方式观看屏幕投屏",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#1ca33ee147ee": {
+      "en": "5 GHz below 5.725 GHz",
+      "zh": "5 GHz 低于 5.725 GHz",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#1fb3fe2d7d91": {
+      "en": "Anyone in range can join it.",
+      "zh": "范围内的任何人都可以加入。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#272250f44041": {
+      "en": "The mode picks the link; the switch at the top of More → tinkerglass → Mods → Network on the goggles turns it on and off. Names and passwords are set here: the goggles have no keyboard.",
+      "zh": "模式决定链路；眼镜上“更多 → tinkerglass → 模组 → 网络”顶部的开关负责开启和关闭。名称和密码在此设置：眼镜没有键盘。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#2cee9a3ca52c": {
+      "en": "Hotspot password",
+      "zh": "热点密码",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#2fd79bcd7525": {
+      "en": "Not saved: {pf}.",
+      "zh": "未保存：{pf}。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#3035c0e8225d": {
+      "en": "tg screencast --discover",
+      "zh": "tg screencast --discover",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#34d8b60fe253": {
+      "en": "Hide",
+      "zh": "隐藏",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#363675d69dc6": {
+      "en": "The goggles' address on their hotspot is",
+      "zh": "眼镜在其热点上的地址是",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#427e7898181b": {
+      "en": "The goggles' address is given by your network (your router lists it).",
+      "zh": "眼镜的地址由你的网络分配（你的路由器会列出它）。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#48411017d674": {
+      "en": "{pskMin} to {pskMax} ASCII characters, no quotes or backslashes; empty: an open network.",
+      "zh": "{pskMin} 到 {pskMax} 个 ASCII 字符，不能包含引号或反斜杠；留空：开放网络。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#517fcbdb5e89": {
+      "en": "The hotspot will not start: channel {channel_5g} {channel_5g}.",
+      "zh": "热点将无法启动：信道 {channel_5g} {channel_5g}。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#52d929b66fa9": {
+      "en": "Both: 2.4 and 5 GHz, any channel",
+      "zh": "两者：2.4 和 5 GHz，任意信道",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#53ebc572b4a4": {
+      "en": "Network",
+      "zh": "网络",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#570b7cbd0e15": {
+      "en": "Hotspot name",
+      "zh": "热点名称",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#6c80ecf6ec0f": {
+      "en": "A DJI O3 sends video on 5.725 to 5.850 GHz and listens on 2.4 GHz: choose 5 GHz channels 36 to 48 while flying.",
+      "zh": "DJI O3 在 5.725 至 5.850 GHz 上发送视频，并在 2.4 GHz 上监听：飞行时请选择 5 GHz 信道 36 至 48。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#8978950b5f7a": {
+      "en": "2.4 GHz channel",
+      "zh": "2.4 GHz 信道",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#8cdddf32692b": {
+      "en": "Hotspot country",
+      "zh": "热点国家/地区",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#8f0a1ab595b8": {
+      "en": "5 GHz channel",
+      "zh": "5 GHz 信道",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#8f86d1357fb7": {
+      "en": "Join band",
+      "zh": "加入频段",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#91449d668128": {
+      "en": "5 GHz channels 36 to 48 (for flying a DJI O3)",
+      "zh": "5 GHz 信道 36 至 48（用于飞行 DJI O3）",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#a549ce9b7c28": {
+      "en": "The link",
+      "zh": "链路",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#a5b4702201b4": {
+      "en": "Network name",
+      "zh": "网络名称",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#a6eb8c6b03b7": {
+      "en": "Join: the goggles join your Wi-Fi network",
+      "zh": "加入：眼镜加入你的 Wi-Fi 网络",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#a7b93d2128e8": {
+      "en": "Mode",
+      "zh": "模式",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#ab582f6db1c1": {
+      "en": "1 to {ssidMax} bytes, no quotes or backslashes.",
+      "zh": "1 到 {ssidMax} 字节，不能包含引号或反斜杠。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#abdb1b995444": {
+      "en": "will not start: the name",
+      "zh": "将无法启动：名称",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#aed8e7755bb4": {
+      "en": "Not saved: {sf}.",
+      "zh": "未保存：{sf}。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#b90edd42796e": {
+      "en": "Switch it on at the top of More → tinkerglass → Mods → Network on the goggles (the same switch turns it off; the page says why when it does not connect); Screen Cast then streams over it. These settings apply at once: a link that is up comes up again with them.",
+      "zh": "在眼镜上“更多 → tinkerglass → 模组 → 网络”顶部将其开启（同一个开关可将其关闭；无法连接时页面会说明原因）；屏幕投屏随后通过它进行串流。这些设置立即生效：已建立的链路会使用这些设置重新建立。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#bf1d6daebb0e": {
+      "en": "Not saved:",
+      "zh": "未保存：",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#c24ca85f3a3a": {
+      "en": "No password:",
+      "zh": "无密码：",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#ce74b44031af": {
+      "en": "The saved country {country}.",
+      "zh": "已保存的国家 {country}。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#cef104937330": {
+      "en": "Anyone nearby who knows it (it is in the README) can join the hotspot. Set your own below.",
+      "zh": "附近任何知道密码的人（密码在 README 中）都可以加入热点。请在下方设置你自己的密码。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#d69b66a90268": {
+      "en": "The hotspot will not start: channel {channel} {channel}.",
+      "zh": "热点无法启动：信道 {channel} {channel}。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#d6cd503e1df4": {
+      "en": "Network password",
+      "zh": "网络密码",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#d97d1ee339e4": {
+      "en": "Show",
+      "zh": "显示",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#e391e9bb866f": {
+      "en": "an open hotspot",
+      "zh": "开放热点",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#ee97c64aa249": {
+      "en": "; its stream has no password, so anyone on this network can watch it.",
+      "zh": "；其串流没有密码，因此此网络上的任何人都可以观看。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#f073e1a6cbc6": {
+      "en": "Empty uses {FALLBACK_COUNTRY}. Use the country where the goggles are and check local rules for outdoor use.",
+      "zh": "留空则使用 {FALLBACK_COUNTRY}。请使用眼镜所在的国家，并查看当地关于户外使用的规定。",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#f428b8fc9d3f": {
+      "en": "Hotspot: the goggles host a Wi-Fi network",
+      "zh": "热点：眼镜托管一个 Wi-Fi 网络",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#fa3756be1164": {
+      "en": "5 GHz hotspot",
+      "zh": "5 GHz 热点",
+      "status": "draft",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/settings.ts#ts#0ac77edba59e": {
+      "en": "must be hotspot or join (use the Network switch to stop the link)",
+      "zh": "必须是热点或加入（使用网络开关停止链路）",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#0d00a58fe90a": {
+      "en": "is needed to join a network",
+      "zh": "加入网络时需要",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#0d612c12d2ac": {
+      "en": "auto",
+      "zh": "自动",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#4200a12ee005": {
+      "en": "must be 1 to {ssidMax} bytes{value}",
+      "zh": "必须为 1 到 {ssidMax} 字节{value}",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#4c98d3bba81e": {
+      "en": "must be {value}",
+      "zh": "必须为 {value}",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#4e7bb054a1b3": {
+      "en": "must be a two-letter country code in capitals (US, DE, JP …), or empty",
+      "zh": "必须是大写的两位国家代码（US、DE、JP …），或留空",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#51c38a4e4cab": {
+      "en": "must be on or off",
+      "zh": "必须为开或关",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#743c6d098e18": {
+      "en": "cannot contain quotes, backslashes or control characters",
+      "zh": "不能包含引号、反斜杠或控制字符",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#7abde3221c69": {
+      "en": "must be {channelMin} to {channelMax}",
+      "zh": "必须为 {channelMin} 到 {channelMax}",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#a72b4e01ac44": {
+      "en": "must be empty (an open network) or {pskMin} to {pskMax} characters (this is {length})",
+      "zh": "必须为空（开放网络）或 {pskMin} 到 {pskMax} 个字符（当前为 {length}）",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#c4d6f7d7a344": {
+      "en": "cannot contain quotes, backslashes, control or non-ASCII characters",
+      "zh": "不能包含引号、反斜杠、控制字符或非 ASCII 字符",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#da7a68734367": {
+      "en": "off",
+      "zh": "关",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#db3d405b1067": {
+      "en": "on",
+      "zh": "开",
+      "status": "draft",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    }
+  }
+}

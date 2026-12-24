@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "mod": "osd_fonts",
+  "locale": "zh-CN",
+  "source": {
+    "path": "mods/osd_fonts",
+    "tree": "29b636a23a98a074db4450b3ff59775562d3d79e"
+  },
+  "strings": {
+    "mods/osd_fonts/mod.json:config.font.help": {
+      "en": "auto = the canvas's own set (Betaflight's art on the BF canvas, INAV's on the INAV canvas).",
+      "zh": "auto = 画布自身的字符集（BF 画布上使用 Betaflight 的图形，INAV 画布上使用 INAV 的图形）。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:config.font.label": {
+      "en": "Overlay typeface",
+      "zh": "叠加层字体",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:config.goggles_font.help": {
+      "en": "The goggles' own readouts (voltage, battery, timer, bitrate). dji = DJI's own typeface, nothing served. A change reloads the goggles' UI (about a second).",
+      "zh": "眼镜自身的读数（电压、电池、计时器、码率）。dji = 使用 DJI 自带字体，不提供任何内容。更改会重新加载眼镜的 UI（约一秒）。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:config.goggles_font.label": {
+      "en": "Goggles OSD typeface",
+      "zh": "眼镜 OSD 字体",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:config.icons.help": {
+      "en": "auto = the canvas's own symbols; dji = DJI's own art with your typeface (nothing of it is stored).",
+      "zh": "auto = 画布自身的符号；dji = 使用 DJI 自带图形搭配你的字体（不存储其中任何内容）。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:config.icons.label": {
+      "en": "Overlay symbols",
+      "zh": "叠加层符号",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:data.goggles_pack.help": {
+      "en": "Made in the app from a TTF (or by gen_ofa.py); goggles_font=uploaded serves it. One atlas holds all four OSD sizes.",
+      "zh": "在应用中由 TTF 生成（或通过 gen_ofa.py 生成）；goggles_font=uploaded 时使用它。一个图集包含全部四种 OSD 尺寸。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:data.goggles_pack.label": {
+      "en": "Your own goggles OSD typeface (.ofa)",
+      "zh": "你自己的眼镜 OSD 字体（.ofa）",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:data.pack.help": {
+      "en": "Made in the app from a TTF; font=uploaded serves it, the symbols still come from icons.",
+      "zh": "在应用中由 TTF 生成；font=uploaded 时使用它，符号仍来自 icons。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:data.pack.label": {
+      "en": "Your own typeface (.dpf)",
+      "zh": "你自己的字体（.dpf）",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:description": {
+      "en": "Two independent parts. The overlay a Betaflight or INAV flight shows is drawn by the goggles from four bitmap font atlases (MxDisplayPortBF/INAV HD/Auto): the mod serves its own sheets in their place, and takes the typeface (the ASCII cells) and the symbols (units, batteries, arrows, artificial horizon) from independent sources: INAV's HD character set, Betaflight's MAX7456 fonts (betaflight, clarity, default, bold, digital, large, vision), a hyperlegible TTF, or your own font converted in the app - and, for the symbols, DJI's own art. 'auto' keeps each canvas in its own set. The goggles' own OSD text (the voltage, battery, timer and bitrate readouts) is drawn from four font faces: the mod serves their glyphs from an atlas - INAV's 24x36 set, Atkinson Hyperlegible or your own font - with DJI's spacing, and DJI's icons stay. The rest of the UI is not touched, and nothing is written to disk, so switching back to DJI's is exact.",
+      "zh": "两个独立部分。Betaflight 或 INAV 飞行显示的叠加层由眼镜根据四个位图字体图集（MxDisplayPortBF/INAV HD/Auto）绘制：该模组用自身的字表替换它们，并从独立来源获取字体（ASCII 字符单元）和符号（单位、电池、箭头、人工地平线）：INAV 的 HD 字符集、Betaflight 的 MAX7456 字体（betaflight、clarity、default、bold、digital、large、vision）、高可读性 TTF，或在应用中转换的你自己字体——对于符号，还可使用 DJI 自带图形。'auto' 让每个画布保持各自的字符集。眼镜自身的 OSD 文本（电压、电池、计时器和码率读数）由四种字体绘制：该模组从图集中提供其字形——INAV 的 24x36 字符集、Atkinson Hyperlegible 或你自己的字体——并采用 DJI 的间距，DJI 的图标保持不变。UI 的其余部分不受影响，也不会写入磁盘，因此切回 DJI 时完全恢复原样。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:name": {
+      "en": "OSD Fonts",
+      "zh": "OSD 字体",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:summary": {
+      "en": "Choose the typefaces of the OSD: the flight controller's overlay (Betaflight / INAV) and the goggles' own readouts.",
+      "zh": "选择 OSD 的字体：飞控的叠加层（Betaflight / INAV）和眼镜自身的读数。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#3d60ff78c7d8": {
+      "en": "bad code {c} (free {free})",
+      "zh": "代码无效 {c}（空闲 {free}）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#a8e6f414ae48": {
+      "en": "not a .dpf",
+      "zh": "不是 .dpf 文件",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#b77ab0be19e5": {
+      "en": "{px}px \"{family}\"",
+      "zh": "{px}px \"{family}\"",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#c5456b91f6b2": {
+      "en": "decoded {length} of {expect} bytes",
+      "zh": "已解码 {length} / {expect} 字节",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/main.ts#ts#656f2e2f44dd": {
+      "en": "panel root missing",
+      "zh": "缺少面板根节点",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/main.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/main.ts#ts#789151ad5657": {
+      "en": "Panel failed: {error}",
+      "zh": "面板失败：{error}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/main.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/ofa.ts#ts#1cd01734e6a8": {
+      "en": "glyph {code} does not fit an atlas record",
+      "zh": "字形 {code} 无法放入图集记录",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/ofa.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/ofa.ts#ts#2949d1252643": {
+      "en": "not an .ofa atlas",
+      "zh": "不是 .ofa 图集",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/ofa.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/ofa.ts#ts#a9fc98484512": {
+      "en": "an atlas has {length} faces",
+      "zh": "图集包含 {length} 种字体",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/ofa.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/ofa.ts#ts#b77ab0be19e5": {
+      "en": "{px}px \"{family}\"",
+      "zh": "{px}px \"{family}\"",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/ofa.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#0d612c12d2ac": {
+      "en": "auto",
+      "zh": "auto",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#0d6f9fadb684": {
+      "en": "the atlas is {value} KB, more than {maxKb} KB",
+      "zh": "图集大小为 {value} KB，超过 {maxKb} KB",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#22ad664e9eb9": {
+      "en": "Symbols",
+      "zh": "符号",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#22cf18b433f6": {
+      "en": "Converted here into the goggles' own atlas format and chosen as",
+      "zh": "在此转换为眼镜自身的图集格式并选用为",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#2b6e75c1603a": {
+      "en": "; the symbols keep coming from the setting above. A wide font is shrunk until the widest glyph fits its cell.",
+      "zh": "；符号仍来自上方设置。宽字体会被缩小，直到最宽的字形能放入其字符单元。",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#3985de51d7e0": {
+      "en": "Converting…",
+      "zh": "转换中…",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#3ca812010e98": {
+      "en": "Goggles' own readouts",
+      "zh": "眼镜自身的读数",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#3ea225b7ecff": {
+      "en": "ALT 32M LQ 99 0.0V 99%",
+      "zh": "ALT 32M LQ 99 0.0V 99%",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#46fe5ddf02c0": {
+      "en": "{name}: {value} KB written to the goggles.",
+      "zh": "{name}：已向眼镜写入 {value} KB。",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#5bf093a41826": {
+      "en": "no such layer on the goggles",
+      "zh": "眼镜上没有此图层",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#66bc7bb9dedd": {
+      "en": "Preview of the overlay typeface",
+      "zh": "叠加字体预览",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#6cc548820809": {
+      "en": "A font file is converted here into an atlas for the four OSD sizes and chosen as",
+      "zh": "此处将字体文件转换为适用于四种 OSD 尺寸的图集，并选为",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#6dda2f8f143b": {
+      "en": "; the goggles' UI reloads to pick it up. Only the letters change: the spacing stays DJI's, and so do the OSD's icons.",
+      "zh": "；眼镜的 UI 会重新加载以应用它。仅字母改变：间距保持 DJI 的，OSD 的图标也是如此。",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#72ecff354d51": {
+      "en": "no preview: {e}",
+      "zh": "无预览：{e}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#85e8c5fe0d80": {
+      "en": "Your own typeface (.ttf, .otf)",
+      "zh": "您自己的字体（.ttf、.otf）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#8aef79ea8dea": {
+      "en": "DJI's own typeface: nothing is served.",
+      "zh": "DJI 自带字体：不提供任何内容。",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#a53c389745d9": {
+      "en": "{name}: {value} glyphs, {value} KB on the goggles.{value}",
+      "zh": "{name}：{value} 个字形，眼镜上 {value} KB。{value}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#a90c4c8dfddb": {
+      "en": "nothing uploaded yet",
+      "zh": "尚未上传",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#a92b32c765cf": {
+      "en": "Flight controller overlay",
+      "zh": "飞控叠加",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#bc5a371c5ff5": {
+      "en": "no preview: {previewError}",
+      "zh": "无预览：{previewError}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#c9cd40acb28d": {
+      "en": "not on the goggles",
+      "zh": "不在眼镜上",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#d57e176c37df": {
+      "en": "15.2V 99% 12:34 RC 9 Mbps",
+      "zh": "15.2V 99% 12:34 RC 9 Mbps",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#d9ffd3d48108": {
+      "en": "Preview of the goggles' OSD typeface",
+      "zh": "眼镜 OSD 字体预览",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#e5d18374e1ef": {
+      "en": "Your own typeface (.ttf, .otf or .ofa)",
+      "zh": "您自己的字体（.ttf、.otf 或 .ofa）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#eb0ca75954b0": {
+      "en": "{name} is not an .ofa atlas",
+      "zh": "{name} 不是 .ofa 图集",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#eb29514de833": {
+      "en": "Typeface",
+      "zh": "字体",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#f1fbb2b43dca": {
+      "en": "Preview",
+      "zh": "预览",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#f40369e790b9": {
+      "en": "uploaded",
+      "zh": "已上传",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    }
+  }
+}

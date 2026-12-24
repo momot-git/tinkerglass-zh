@@ -37,8 +37,8 @@ jobs:
       - name: Draft missing translations
         env:
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
-          TRANSLATE_API_URL: ${{ vars.TRANSLATE_API_URL }}
-          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
+          TRANSLATE_API_URL: ${{ vars.TRANSLATE_API_URL || 'https://api.deepseek.com/chat/completions' }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'deepseek-chat' }}
         run: node scripts/translate.mjs
 
       - name: Validate catalogs

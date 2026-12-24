@@ -36,7 +36,8 @@ export const normalizeText = (text) =>
 export function placeholders(text) {
   const found = new Set();
   for (const m of String(text).matchAll(/\{([A-Za-z0-9_]+)\}/g)) found.add(`{${m[1]}}`);
-  for (const m of String(text).matchAll(/%(?:\d+\$)?[-+#0 ]*\d*(?:\.\d+)?[sdifuxX]/g)) found.add(m[0]);
+  // No space flag: in prose "100 % is" is not a printf conversion, and UI catalogs have no % d.
+  for (const m of String(text).matchAll(/%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdifuxX]/g)) found.add(m[0]);
   return [...found].sort();
 }
 

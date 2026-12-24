@@ -7,7 +7,8 @@
 ## 当前范围（Phase 1）
 
 - 上游：只跟踪 `tinkerglass-org/tinkerglass` 的 `main` 分支中的 `mods/` 目录（`config/upstreams.json`）。
-- 试点模组：`screencast`（屏幕投屏）。每个模组在 `mods/<id>/` 下有一个 `adapter.mjs` 和一份 `zh-CN.json` 翻译目录。
+- 已接入模组：`aircraft_list`、`analog`、`background`、`crashtest`、`network`、`osd_fonts`、`pcdisplay`、`screencast`、`sounds`、`template`。每个模组在 `mods/<id>/` 下有一个 `adapter.mjs` 和一份 `zh-CN.json` 翻译目录。
+- 当前抽取范围：每个模组的 `mod.json` 界面元数据（名称、简介、菜单、配置项标签/说明、数据项、Home 卡片）和 `web/` 下的 Svelte/TS 界面文案；C 代码里的界面字符串留待 Phase 2 补丁阶段处理。
 - 自动化：每天定时（以及手动触发）拉取上游、抽取字符串、用可选的 LLM 接口起草缺失翻译、校验、更新翻译目录，并开/更新本仓库内的审核 PR。
 - 审核：AI 生成的内容只标为 `draft`，不会自动变成 `approved`；占位符、命令名、协议名和配置值由 `validate.mjs` 检查。
 - 尚未包含：自动修改上游代码、自动向上游提交 PR、套件/模组构建、可直接安装的中文版 Mod 打包。这些属于后续阶段。
@@ -66,16 +67,16 @@ npm test
 
 `translate.mjs` 在未配置 API key 时是安全的 no-op，不会报错。支持的环境变量：
 
-- `TRANSLATE_API_KEY`（或 `OPENAI_API_KEY`）：OpenAI 兼容接口密钥。
-- `TRANSLATE_API_URL`：默认 `https://api.openai.com/v1/chat/completions`。
-- `TRANSLATE_MODEL`：默认 `gpt-4o-mini`。
+- `TRANSLATE_API_KEY`（或 `OPENAI_API_KEY`）：OpenAI 兼容接口密钥；当前默认使用 DeepSeek。
+- `TRANSLATE_API_URL`：默认 `https://api.deepseek.com/chat/completions`（可用 Repository variable 覆盖）。
+- `TRANSLATE_MODEL`：默认 `deepseek-chat`（可用 Repository variable 覆盖）。
 
 ## GitHub Actions 设置
 
 `.github/workflows/sync.yml` 会在 `schedule` 和 `workflow_dispatch` 时运行。首次使用前：
 
 1. 在仓库的 **Settings → Actions → General → Workflow permissions** 中选择 **Read and write permissions**，并勾选 **Allow GitHub Actions to create and approve pull requests**（创建工作流 PR 需要）。
-2. 如要启用 AI 草稿，在 **Settings → Secrets and variables → Actions** 添加 Repository secret `TRANSLATE_API_KEY`；需要自定义接口时再添加 Repository variables `TRANSLATE_API_URL` 和 `TRANSLATE_MODEL`。
+2. 如要启用 AI 草稿，在 **Settings → Secrets and variables → Actions** 添加 Repository secret `TRANSLATE_API_KEY`（当前默认走 DeepSeek）；需要自定义接口时再添加 Repository variables `TRANSLATE_API_URL` 和 `TRANSLATE_MODEL`。
 3. 在 Actions 页面手动运行一次 **Sync upstream translation catalogs** 验证。
 
 工作流行为：

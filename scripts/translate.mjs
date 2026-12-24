@@ -13,8 +13,8 @@ import {
 } from "./lib/common.mjs";
 
 const apiKey = process.env.TRANSLATE_API_KEY || process.env.OPENAI_API_KEY || "";
-const apiUrl = process.env.TRANSLATE_API_URL || "https://api.openai.com/v1/chat/completions";
-const model = process.env.TRANSLATE_MODEL || "gpt-4o-mini";
+const apiUrl = process.env.TRANSLATE_API_URL || "https://api.deepseek.com/chat/completions";
+const model = process.env.TRANSLATE_MODEL || "deepseek-chat";
 const glossary = readJson(path.join(ROOT, "config", "glossary.zh-CN.json"), {});
 const report = {};
 

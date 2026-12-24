@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "mod": "sounds",
+  "locale": "zh-CN",
+  "source": {
+    "path": "mods/sounds",
+    "tree": "e95bd18839243c7ac6d137f250a19cf48a5bed44"
+  },
+  "strings": {
+    "mods/sounds/mod.json:config.all.help": {
+      "en": "On: the volume and Mute (Off) also cover warnings, recording and every other buzzer sound. Off: those keep the stock volume and always sound.",
+      "zh": "开启：音量和静音（关闭）也适用于警告、录音以及所有其他蜂鸣器声音。关闭：这些声音保持原厂音量并始终发声。",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.all.label": {
+      "en": "Apply to all sounds",
+      "zh": "应用于所有声音",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.help": {
+      "en": "The melody of the move, select and back clicks and the connected chime. Off mutes them, and with Apply to all sounds on every other sound too, warnings included.",
+      "zh": "移动、选择和返回点击以及连接提示音的音调。关闭会将其静音；若同时开启“应用于所有声音”，则所有其他声音（包括警告）也会静音。",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.label": {
+      "en": "Melody / Mute",
+      "zh": "音调 / 静音",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.options[0]": {
+      "en": "Original",
+      "zh": "原始",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.options[1]": {
+      "en": "Soft click",
+      "zh": "轻柔点击",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.options[2]": {
+      "en": "Chime",
+      "zh": "提示音",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.options[3]": {
+      "en": "Bubble",
+      "zh": "气泡",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.options[4]": {
+      "en": "Wood",
+      "zh": "木质",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.options[5]": {
+      "en": "Tick",
+      "zh": "滴答",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.sound.options[6]": {
+      "en": "Off",
+      "zh": "关闭",
+      "status": "approved",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.volume.help": {
+      "en": "Loudness of the button clicks, and with Apply to all sounds on of every buzzer sound (100 % = as designed; Original at 100 % is exactly stock).",
+      "zh": "按钮点击的音量；开启“应用于所有声音”时，也控制所有蜂鸣器声音的音量（100 % = 设计音量；Original 在 100 % 时与原厂完全一致）。",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:config.volume.label": {
+      "en": "Buzzer volume",
+      "zh": "蜂鸣器音量",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:description": {
+      "en": "Replaces the navigation clicks (move, select, back) and the connected chime with designed buzzer patterns. Warnings, recording and every other sound keep their stock pattern. A volume slider makes the sounds quieter or up to about twice as loud; with Apply to all sounds on (the default) the volume and Off cover every buzzer sound, warnings included. Turn it off to keep warnings at the stock volume and never silent. A new choice or volume applies at once and plays once as a preview.",
+      "zh": "将导航点击（移动、选择、返回）和连接提示音替换为设计的蜂鸣器音型。警告、录音以及所有其他声音保持原厂音型。音量滑块可使声音更轻或最高约两倍响；开启“应用于所有声音”（默认）时，音量和关闭适用于所有蜂鸣器声音，包括警告。关闭此项可让警告保持原厂音量且永不静音。新的选择或音量会立即生效并播放一次作为预览。",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:name": {
+      "en": "Sounds",
+      "zh": "声音",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    },
+    "mods/sounds/mod.json:summary": {
+      "en": "Choose how the goggles' button clicks sound (soft clicks, chimes, bubbles, wood or a quiet tick) and how loud the buzzer is.",
+      "zh": "选择眼镜按钮点击的声音（轻柔点击、提示音、气泡、木质或安静的滴答）以及蜂鸣器的音量。",
+      "status": "draft",
+      "source": "mods/sounds/mod.json",
+      "kind": "json"
+    }
+  }
+}

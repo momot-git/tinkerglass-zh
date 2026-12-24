@@ -16,6 +16,8 @@ import {
 
 const REVIEW_STATUSES = new Set(["approved", "draft", "needs-review", "missing"]);
 const DEFAULT_PORT = 4317;
+// The review page is also served through a reverse proxy at this public host.
+const DEFAULT_ALLOWED_ORIGIN_HOSTS = ["sy.150314.xyz"];
 const MAX_BODY = 1024 * 1024;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const INDEX_FILE = path.join(HERE, "index.html");
@@ -169,6 +171,7 @@ export function isAllowedOrigin(origin, req) {
     return false;
   }
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+  if (DEFAULT_ALLOWED_ORIGIN_HOSTS.includes(parsed.hostname.toLowerCase())) return true;
   const localPort = req.socket.localPort;
   const originPort = parsed.port || (parsed.protocol === "https:" ? "443" : "80");
   if (isLoopbackHost(parsed.hostname) && originPort === String(localPort)) return true;

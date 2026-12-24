@@ -90,7 +90,7 @@ REVIEW_HOST=0.0.0.0 node tools/review/server.mjs
 # 或 node tools/review/server.mjs --host 0.0.0.0
 ```
 
-然后用 `http://<虚拟机IP或动态域名>:4317` 打开。服务只接受页面自身来源（`Origin` 与请求 `Host` 一致）的写入请求；如果经过反向代理改写了 Host，可以用 `REVIEW_ALLOWED_ORIGINS=http://your.domain:port`（多个用逗号分隔）显式允许。注意：任何能访问该端口的人都能改译文，公网使用请用防火墙限制来源。
+然后用 `http://<虚拟机IP或动态域名>:4317` 打开。服务只接受页面自身来源（`Origin` 与请求 `Host` 一致）的写入请求；反向代理改写了 Host 时，默认额外允许 `https://sy.150314.xyz`，其他域名可以用 `REVIEW_ALLOWED_ORIGINS=http://your.domain:port`（多个用逗号分隔）显式允许。注意：任何能访问该端口的人都能改译文，公网使用请用防火墙限制来源。
 
 ## 本地运行
 

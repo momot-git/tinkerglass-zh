@@ -36,6 +36,10 @@ test("same-origin page through LAN or dynamic DNS is allowed, cross-origin is re
   assert.equal(isAllowedOrigin("http://127.0.0.1:4317", localReq), true);
   assert.equal(isAllowedOrigin("http://localhost:4317", localReq), true);
   assert.equal(isAllowedOrigin("http://localhost:9999", localReq), false);
+  // Reverse proxy rewrites Host to 127.0.0.1:4317 but the browser Origin is the public domain.
+  assert.equal(isAllowedOrigin("https://sy.150314.xyz", localReq), true);
+  assert.equal(isAllowedOrigin("http://sy.150314.xyz", localReq), true);
+  assert.equal(isAllowedOrigin("https://evil.example.org", localReq), false);
 });
 
 test("review server serves catalogs and rejects non-JSON writes", async () => {

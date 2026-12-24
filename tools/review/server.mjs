@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Local review UI for mod translation catalogs. Binds to 127.0.0.1 only and writes
-// directly into mods/<id>/zh-CN.json so changes can be reviewed with git diff.
+// Local review UI for mod translation catalogs. Binds to 127.0.0.1 by default and
+// writes directly into mods/<id>/zh-CN.json so changes can be reviewed with git diff.
+// Set REVIEW_HOST=0.0.0.0 (or pass --host) to allow access from a phone/LAN.
 import http from "node:http";
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -147,6 +148,36 @@ function readBody(req) {
   });
 }
 
+function isLoopbackHost(hostname) {
+  return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "[::1]" || hostname === "::1";
+}
+
+// Same-origin requests from the review page are allowed even when the page is
+// opened through a LAN address or dynamic DNS; the Origin must match the Host
+// the browser used (or be explicitly listed in REVIEW_ALLOWED_ORIGINS).
+export function isAllowedOrigin(origin, req) {
+  if (!origin) return true;
+  const allowed = (process.env.REVIEW_ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  if (allowed.includes(origin)) return true;
+  let parsed;
+  try {
+    parsed = new URL(origin);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+  const localPort = req.socket.localPort;
+  const originPort = parsed.port || (parsed.protocol === "https:" ? "443" : "80");
+  if (isLoopbackHost(parsed.hostname) && originPort === String(localPort)) return true;
+  const hosts = [req.headers.host, ...(req.headers["x-forwarded-host"] || "").split(",")]
+    .map((value) => String(value || "").trim().toLowerCase())
+    .filter(Boolean);
+  return hosts.includes(parsed.host.toLowerCase());
+}
+
 export function createServer() {
   return http.createServer(async (req, res) => {
     try {
@@ -182,10 +213,8 @@ export function createServer() {
         if (contentType !== "application/json") {
           throw new ReviewError("Content-Type 必须是 application/json", 415);
         }
-        const origin = req.headers.origin;
-        const port = req.socket.localPort;
-        if (origin && origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) {
-          throw new ReviewError("只接受来自本机审核页面的请求", 403);
+        if (!isAllowedOrigin(req.headers.origin, req)) {
+          throw new ReviewError("只接受来自本审核页面的请求", 403);
         }
         const id = decodeURIComponent(entryMatch[1]);
         const body = JSON.parse(await readBody(req) || "{}");
@@ -218,9 +247,15 @@ function parsePort(argv) {
   return port;
 }
 
+function parseHost(argv) {
+  const index = argv.indexOf("--host");
+  return (index >= 0 ? argv[index + 1] : process.env.REVIEW_HOST) || "127.0.0.1";
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const port = parsePort(process.argv);
+  const host = parseHost(process.argv);
   const server = createServer();
   server.on("error", (error) => {
     if (error.code === "EADDRINUSE") {
@@ -230,8 +265,13 @@ if (isMain) {
     }
     process.exit(1);
   });
-  server.listen(port, "127.0.0.1", () => {
-    console.log(`翻译审核工具已启动：http://127.0.0.1:${port}`);
+  server.listen(port, host, () => {
+    const localHost = host === "0.0.0.0" || host === "::" ? "127.0.0.1" : host;
+    console.log(`翻译审核工具已启动：http://${localHost}:${port}`);
+    if (host !== "127.0.0.1" && host !== "localhost" && host !== "::1") {
+      console.log(`监听地址：${host}:${port}（局域网/公网设备可用本机 IP 或动态域名访问）`);
+      console.log("注意：任何能访问该地址的人都能修改译文，公网使用建议加防火墙限制。");
+    }
     console.log("浏览器打开上面的地址即可审核；按 Ctrl+C 停止。");
   });
 }

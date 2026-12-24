@@ -54,7 +54,7 @@
 
 ## 本地审核工具
 
-仓库自带一个只在本机运行的网页版审核工具，不需要额外依赖或 API key。它只监听 `127.0.0.1`，点“通过并下一条”会直接把 `mods/<id>/zh-CN.json` 里的 `zh` 和 `status` 写回磁盘。
+仓库自带一个本地运行的网页版审核工具，不需要额外依赖或 API key。默认只监听 `127.0.0.1`，点“通过并下一条”会直接把 `mods/<id>/zh-CN.json` 里的 `zh` 和 `status` 写回磁盘。
 
 ```sh
 cd ~/tinkerglass-zh
@@ -80,6 +80,17 @@ cd ~/tinkerglass-zh && node tools/review/server.mjs
 ```
 
 然后在本机浏览器打开 `http://127.0.0.1:4317`。改完所有条目后，在终端执行 `git diff` 检查改动，再 `git add -A && git commit && git push`；`node scripts/validate.mjs` 应只剩 `draft` 警告（如果还有未审核条目）。端口被占用时可以 `REVIEW_PORT=4318 node tools/review/server.mjs`。
+
+### 手机 / 局域网访问
+
+手机通过局域网 IP 或动态域名访问时，让工具监听所有网卡：
+
+```sh
+REVIEW_HOST=0.0.0.0 node tools/review/server.mjs
+# 或 node tools/review/server.mjs --host 0.0.0.0
+```
+
+然后用 `http://<虚拟机IP或动态域名>:4317` 打开。服务只接受页面自身来源（`Origin` 与请求 `Host` 一致）的写入请求；如果经过反向代理改写了 Host，可以用 `REVIEW_ALLOWED_ORIGINS=http://your.domain:port`（多个用逗号分隔）显式允许。注意：任何能访问该端口的人都能改译文，公网使用请用防火墙限制来源。
 
 ## 本地运行
 

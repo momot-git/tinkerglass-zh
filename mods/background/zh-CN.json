@@ -156,7 +156,7 @@
     },
     "mods/background/web/Panel.svelte#svelte#32819089c37a": {
       "en": "Delete it",
-      "zh": "删除它",
+      "zh": "删除",
       "status": "draft",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
@@ -191,7 +191,7 @@
     },
     "mods/background/web/Panel.svelte#svelte#a2c16fc1cf20": {
       "en": "Shows on the goggles at once. Also chosen there: More → tinkerglass → Mods → Background.",
-      "zh": "立即在眼镜上显示。也可在那里选择：更多 → tinkerglass → 模组 → 背景。",
+      "zh": "立即在眼镜上显示。也可在眼镜上选择：更多 → tinkerglass → 模组 → 背景。",
       "status": "draft",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"

@@ -23,21 +23,21 @@
     },
     "mods/sounds/mod.json:config.sound.help": {
       "en": "The melody of the move, select and back clicks and the connected chime. Off mutes them, and with Apply to all sounds on every other sound too, warnings included.",
-      "zh": "移动、选择和返回点击以及连接提示音的音调。关闭会将其静音；若同时开启“应用于所有声音”，则所有其他声音（包括警告）也会静音。",
+      "zh": "移动、选择和返回点击以及连接提示音的音色。关闭会将其静音；若同时开启“应用于所有声音”，则所有其他声音（包括警告）也会静音。",
       "status": "draft",
       "source": "mods/sounds/mod.json",
       "kind": "json"
     },
     "mods/sounds/mod.json:config.sound.label": {
       "en": "Melody / Mute",
-      "zh": "音调 / 静音",
+      "zh": "音色 / 静音",
       "status": "draft",
       "source": "mods/sounds/mod.json",
       "kind": "json"
     },
     "mods/sounds/mod.json:config.sound.options[0]": {
       "en": "Original",
-      "zh": "原始",
+      "zh": "原版",
       "status": "draft",
       "source": "mods/sounds/mod.json",
       "kind": "json"
@@ -65,7 +65,7 @@
     },
     "mods/sounds/mod.json:config.sound.options[4]": {
       "en": "Wood",
-      "zh": "木质",
+      "zh": "木声",
       "status": "draft",
       "source": "mods/sounds/mod.json",
       "kind": "json"
@@ -86,7 +86,7 @@
     },
     "mods/sounds/mod.json:config.volume.help": {
       "en": "Loudness of the button clicks, and with Apply to all sounds on of every buzzer sound (100 % = as designed; Original at 100 % is exactly stock).",
-      "zh": "按钮点击的音量；开启“应用于所有声音”时，也控制所有蜂鸣器声音的音量（100 % = 设计音量；Original 在 100 % 时与原厂完全一致）。",
+      "zh": "按钮点击的音量；开启“应用于所有声音”时，也控制所有蜂鸣器声音的音量（100 % = 设计音量；原版在 100 % 时与原厂完全一致）。",
       "status": "draft",
       "source": "mods/sounds/mod.json",
       "kind": "json"
@@ -114,7 +114,7 @@
     },
     "mods/sounds/mod.json:summary": {
       "en": "Choose how the goggles' button clicks sound (soft clicks, chimes, bubbles, wood or a quiet tick) and how loud the buzzer is.",
-      "zh": "选择眼镜按钮点击的声音（轻柔点击、提示音、气泡、木质或安静的滴答）以及蜂鸣器的音量。",
+      "zh": "选择眼镜按钮点击的声音（轻柔点击、提示音、气泡、木声或安静的滴答）以及蜂鸣器的音量。",
       "status": "draft",
       "source": "mods/sounds/mod.json",
       "kind": "json"

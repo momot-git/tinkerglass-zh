@@ -121,7 +121,7 @@
     },
     "mods/pcdisplay/web/main.ts#ts#789151ad5657": {
       "en": "Panel failed: {error}",
-      "zh": "面板失败：{error}",
+      "zh": "面板出错：{error}",
       "status": "draft",
       "source": "mods/pcdisplay/web/main.ts",
       "kind": "ts"
@@ -191,7 +191,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#4df8aa35c4b5": {
       "en": "Not confirmed by this browser.",
-      "zh": "此浏览器未确认。",
+      "zh": "此浏览器未确认该编码器。",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -261,14 +261,14 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#6b075a0a7cd5": {
       "en": "Auto (hardware, else software)",
-      "zh": "自动（硬件，否则软件）",
+      "zh": "自动（优先硬件，否则软件）",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#79d75163028d": {
       "en": "It may still have a hardware encoder it doesn't report for this setting",
-      "zh": "它可能仍有硬件编码器，但未针对此设置报告",
+      "zh": "它可能仍有硬件编码器，只是未针对此设置报告",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -282,7 +282,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#8bdfcb57ffaf": {
       "en": "of {source}",
-      "zh": "共 {source}",
+      "zh": "{source} 中的",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -380,7 +380,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#cbe603378425": {
       "en": "; a 60 Hz monitor gives 60 fps. For {fps} fps share a screen running at {fps} Hz or more, with moving content.",
-      "zh": "；60 Hz 显示器提供 60 fps。要获得 {fps} fps，请共享运行在 {fps} Hz 或更高且内容有运动的屏幕。",
+      "zh": "；60 Hz 显示器提供 60 fps。要获得 {fps} fps，请共享运行在 {fps} Hz 或更高且画面有运动的屏幕。",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
@@ -527,7 +527,7 @@
     },
     "mods/pcdisplay/web/stream.ts#ts#623c05a4ad08": {
       "en": "capture: track frame rate {value} (asked for {fps})",
-      "zh": "采集：轨道帧率 {value}（请求为 {fps}）",
+      "zh": "采集：轨道帧率 {value}（请求 {fps}）",
       "status": "draft",
       "source": "mods/pcdisplay/web/stream.ts",
       "kind": "ts"
@@ -625,14 +625,14 @@
     },
     "mods/pcdisplay/web/wire.ts#ts#2e5fa368ecb3": {
       "en": "bad record length {len}",
-      "zh": "记录长度无效 {len}",
+      "zh": "记录长度错误 {len}",
       "status": "draft",
       "source": "mods/pcdisplay/web/wire.ts",
       "kind": "ts"
     },
     "mods/pcdisplay/web/wire.ts#ts#3cd6c16837e3": {
       "en": "unsupported protobuf wire type {wire}",
-      "zh": "不支持的 protobuf 线类型 {wire}",
+      "zh": "不支持的 protobuf 传输类型 {wire}",
       "status": "draft",
       "source": "mods/pcdisplay/web/wire.ts",
       "kind": "ts"

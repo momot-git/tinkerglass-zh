@@ -226,7 +226,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#1404ec999c13": {
       "en": "Watch Screen Cast with",
-      "zh": "使用以下方式观看屏幕投屏",
+      "zh": "用以下方式观看屏幕投屏",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -359,7 +359,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#8f86d1357fb7": {
       "en": "Join band",
-      "zh": "加入频段",
+      "zh": "加入网络",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -422,7 +422,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#b90edd42796e": {
       "en": "Switch it on at the top of More → tinkerglass → Mods → Network on the goggles (the same switch turns it off; the page says why when it does not connect); Screen Cast then streams over it. These settings apply at once: a link that is up comes up again with them.",
-      "zh": "在眼镜上“更多 → tinkerglass → 模组 → 网络”顶部将其开启（同一个开关可将其关闭；无法连接时页面会说明原因）；屏幕投屏随后通过它进行串流。这些设置立即生效：已建立的链路会使用这些设置重新建立。",
+      "zh": "在眼镜上“更多 → tinkerglass → 模组 → 网络”页面顶部将其开启（同一个开关可将其关闭；无法连接时页面会说明原因）；屏幕投屏随后通过它进行串流。这些设置立即生效：已建立的链路会使用这些设置重新建立。",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -499,7 +499,7 @@
     },
     "mods/network/web/LegacyPanel.svelte#svelte#f428b8fc9d3f": {
       "en": "Hotspot: the goggles host a Wi-Fi network",
-      "zh": "热点：眼镜托管一个 Wi-Fi 网络",
+      "zh": "热点：眼镜作为 Wi-Fi 网络主机",
       "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
@@ -513,7 +513,7 @@
     },
     "mods/network/web/settings.ts#ts#0ac77edba59e": {
       "en": "must be hotspot or join (use the Network switch to stop the link)",
-      "zh": "必须是热点或加入（使用网络开关停止链路）",
+      "zh": "必须是热点或加入（用网络开关停止链路）",
       "status": "draft",
       "source": "mods/network/web/settings.ts",
       "kind": "ts"
@@ -576,7 +576,7 @@
     },
     "mods/network/web/settings.ts#ts#a72b4e01ac44": {
       "en": "must be empty (an open network) or {pskMin} to {pskMax} characters (this is {length})",
-      "zh": "必须为空（开放网络）或 {pskMin} 到 {pskMax} 个字符（当前为 {length}）",
+      "zh": "必须为空（开放网络）或 {pskMin} 到 {pskMax} 个字符（当前为 {length} 个字符）",
       "status": "draft",
       "source": "mods/network/web/settings.ts",
       "kind": "ts"

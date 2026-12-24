@@ -9,7 +9,7 @@
   "strings": {
     "mods/osd_fonts/mod.json:config.font.help": {
       "en": "auto = the canvas's own set (Betaflight's art on the BF canvas, INAV's on the INAV canvas).",
-      "zh": "auto = 画布自身的字符集（BF 画布上使用 Betaflight 的图形，INAV 画布上使用 INAV 的图形）。",
+      "zh": "auto = 画布自身的字符集（Betaflight 画布上使用 Betaflight 的图形，INAV 画布上使用 INAV 的图形）。",
       "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
@@ -156,7 +156,7 @@
     },
     "mods/osd_fonts/web/ofa.ts#ts#a9fc98484512": {
       "en": "an atlas has {length} faces",
-      "zh": "图集包含 {length} 种字体",
+      "zh": "图集包含 {length} 个字形",
       "status": "draft",
       "source": "mods/osd_fonts/web/ofa.ts",
       "kind": "ts"
@@ -170,7 +170,7 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#0d612c12d2ac": {
       "en": "auto",
-      "zh": "auto",
+      "zh": "自动",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
@@ -268,14 +268,14 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#85e8c5fe0d80": {
       "en": "Your own typeface (.ttf, .otf)",
-      "zh": "您自己的字体（.ttf、.otf）",
+      "zh": "你自己的字体（.ttf、.otf）",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#8aef79ea8dea": {
       "en": "DJI's own typeface: nothing is served.",
-      "zh": "DJI 自带字体：不提供任何内容。",
+      "zh": "DJI 自带字体：不提供任何字体。",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
@@ -331,7 +331,7 @@
     },
     "mods/osd_fonts/web/Panel.svelte#svelte#e5d18374e1ef": {
       "en": "Your own typeface (.ttf, .otf or .ofa)",
-      "zh": "您自己的字体（.ttf、.otf 或 .ofa）",
+      "zh": "你自己的字体（.ttf、.otf 或 .ofa）",
       "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"

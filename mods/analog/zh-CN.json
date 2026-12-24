@@ -44,29 +44,29 @@
     },
     "mods/analog/mod.json:config.bandwidth.help": {
       "en": "20 MHz keeps more colour and less grain on a weak link. 10 MHz leaves the radio more spare time. The picture starts again within a second.",
-      "zh": "20 MHz 在弱链路上保留更多色彩、更少噪点。10 MHz 为射频留出更多空闲时间。画面在一秒内重新开始。",
-      "status": "draft",
+      "zh": "弱信号环境下，20 MHz 带宽能保留更多色彩、画面噪点更少；10 MHz 带宽则会给射频留出更多富余处理余量。画面可在一秒内恢复。",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.bandwidth.label": {
       "en": "Bandwidth",
       "zh": "带宽",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.bandwidth.options[0]": {
       "en": "10 MHz",
       "zh": "10 MHz",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.bandwidth.options[1]": {
       "en": "20 MHz",
       "zh": "20 MHz",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -79,7 +79,7 @@
     },
     "mods/analog/mod.json:config.channel_filter.label": {
       "en": "Channel filter",
-      "zh": "信道滤波器",
+      "zh": "频道滤波器",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -93,7 +93,7 @@
     },
     "mods/analog/mod.json:config.click_filter.label": {
       "en": "Click filter",
-      "zh": "点击滤波器",
+      "zh": "点状噪声滤波器",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -149,7 +149,7 @@
     },
     "mods/analog/mod.json:config.hud_side.help": {
       "en": "Antennas, channel, signal level and goggles battery. Green, amber and red say how well the picture holds. Center draws a slim single-row strip at the top or bottom edge (top center by default); Right and Left sit in the 4:3 side bars. Hides under DJI's menus and the quick bar, takes no button, and is in recordings.",
-      "zh": "天线、信道、信号强度和眼镜电池。绿色、琥珀色和红色表示画面保持得如何。居中会在顶部或底部边缘绘制一条细长的单行条带（默认顶部居中）；右侧和左侧位于 4:3 侧边栏中。在 DJI 菜单和快捷栏下隐藏，不占用按键，并会出现在录制中。",
+      "zh": "天线、频道、信号强度和眼镜电池。绿色、琥珀色和红色表示画面保持得如何。居中会在顶部或底部边缘绘制一条细长的单行条带（默认顶部居中）；右侧和左侧位于 4:3 侧边栏中。在 DJI 菜单和快捷栏下隐藏，不占用按键，并会出现在录制中。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -268,7 +268,7 @@
     },
     "mods/analog/mod.json:config.picture_shape.help": {
       "en": "4:3 fills 1440x1080; 16:9 fills the whole width for a wide camera. Native 2x centres 1280x960 with doubled pixels across and exact 2x NTSC height (4:3 on PAL), keeping the OSD crisp. The picture starts again a second or two later.",
-      "zh": "4:3 填满 1440x1080；16:9 为宽幅摄像头填满整个宽度。原生 2x 居中显示 1280x960，像素横向加倍，NTSC 高度精确 2x（PAL 为 4:3），保持 OSD 清晰。画面会在一两秒后重新开始。",
+      "zh": "4:3 填满 1440x1080；16:9 为宽幅摄像头填满整个宽度。原生 2x 居中显示 1280x960，横向像素加倍，NTSC 高度精确 2x（PAL 为 4:3），保持 OSD 清晰。画面会在一两秒后重新开始。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -359,7 +359,7 @@
     },
     "mods/analog/mod.json:home.hint": {
       "en": "In Select Aircraft, pick ANALOG",
-      "zh": "在选择飞行器中选择 ANALOG",
+      "zh": "在“选择飞行器”中选择 ANALOG",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"

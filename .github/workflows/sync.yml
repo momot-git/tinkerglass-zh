@@ -1,0 +1,50 @@
+name: Sync upstream translation catalogs
+
+on:
+  schedule:
+    # Daily at 03:00 UTC. Change this if you want a different cadence.
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream-translations
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Sync upstream mods
+        run: node scripts/sync.mjs
+
+      - name: Extract translatable strings
+        run: node scripts/extract.mjs
+
+      - name: Draft missing translations
+        env:
+          TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          TRANSLATE_API_URL: ${{ vars.TRANSLATE_API_URL }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
+        run: node scripts/translate.mjs
+
+      - name: Validate catalogs
+        run: node scripts/validate.mjs
+
+      - name: Open or update review pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/prepare-pr.mjs --create-pr

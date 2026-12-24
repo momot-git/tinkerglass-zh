@@ -1,0 +1,7 @@
+{
+  "upstream": {
+    "repo": "https://github.com/tinkerglass-org/tinkerglass.git",
+    "branch": "main",
+    "paths": ["mods"]
+  }
+}

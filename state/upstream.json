@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/tinkerglass-org/tinkerglass.git",
+  "branch": "main",
+  "commit": "2bf589a68ebe3ebdb151653645c7c86cebe62ace",
+  "mods": {
+    "aircraft_list": "a55b086b44df984c69ecb645dbafe2d631853390",
+    "analog": "a0fb53dd349fcb69841d3bdab09eb32cdc70c381",
+    "background": "7c11eddb96be7bbdb89729e4a3f1a4335e3ad799",
+    "crashtest": "978d0b6fc7495939048fd22f1ed3c636fd738a4c",
+    "network": "786304e219a4f459f83b82cb05271051b07928dc",
+    "osd_fonts": "29b636a23a98a074db4450b3ff59775562d3d79e",
+    "pcdisplay": "4f856772e6a7c2a98167dcca4999eba46e68e935",
+    "screencast": "251179fa2a70206de246ec53c35c8e10f143c3ec",
+    "sounds": "e95bd18839243c7ac6d137f250a19cf48a5bed44",
+    "template": "32a8a09f3aa45ec4981a0a1e565118ba36d5cbc6"
+  }
+}

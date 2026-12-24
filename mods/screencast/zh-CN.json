@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "mod": "screencast",
+  "locale": "zh-CN",
+  "source": {
+    "path": "mods/screencast",
+    "tree": "251179fa2a70206de246ec53c35c8e10f143c3ec"
+  },
+  "strings": {
+    "mods/screencast/mod.json:config.discovery_port.help": {
+      "en": "UDP port, 1 to 65535. For a non-default port use tg screencast --discover --discovery-port=PORT.",
+      "zh": "UDP 端口，范围 1 到 65535。非默认端口请使用 tg screencast --discover --discovery-port=PORT。",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:config.discovery_port.label": {
+      "en": "Discovery port",
+      "zh": "发现端口",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:config.discovery.help": {
+      "en": "Answer tg screencast --discover on the network link. Takes effect without restarting the bridge.",
+      "zh": "响应网络链路上的 tg screencast --discover。无需重启桥接即可生效。",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:config.discovery.label": {
+      "en": "Answer discovery",
+      "zh": "响应发现",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:config.port.help": {
+      "en": "TCP port of the stream on the network link, 1 to 65535. An active bridge switches listeners without interrupting its viewer.",
+      "zh": "网络链路上串流的 TCP 端口，范围 1 到 65535。正在运行的桥接会切换监听端口，不会中断当前观看者。",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:config.port.label": {
+      "en": "Stream port",
+      "zh": "串流端口",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:description": {
+      "en": "Sends the goggles' own H.264 liveview stream (drone video and OSD), or the drone's camera picture as raw NV12 frames without OSD, to a PC, to watch or record it: as a stream over the tinkerglass link (USB or ADB), or over the network while the Network mod's link is up (switch Network on first; Screen Cast does not start it). The network stream has no password or encryption: anyone on that network can watch it. It reads the streams from DJI's media data service as a receiver, and never writes to DJI's files. Start it with tg screencast (tg screencast --serve for the network) or from this panel; the menu entry starts it and, started again, stops it.",
+      "zh": "将眼镜自带的 H.264 实时画面（无人机视频和 OSD），或以原始 NV12 帧形式将无人机相机的画面（不含 OSD）发送到电脑观看或录制：可通过 tinkerglass 链路（USB 或 ADB）串流，也可在“网络”模组的链路启动后通过网络串流（请先开启网络；屏幕投屏不会启动它）。网络串流没有密码和加密：该网络上的任何人都能观看。它以接收器身份读取 DJI 媒体数据服务中的流，不会写入 DJI 的文件。可用 tg screencast（网络模式用 tg screencast --serve）或本面板启动；菜单项会启动它，再次启动则停止。",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:home.footer": {
+      "en": "Cast",
+      "zh": "投屏",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:home.hint": {
+      "en": "Switch it on to stream to a PC",
+      "zh": "开启后可串流到电脑",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:home.idle": {
+      "en": "Off",
+      "zh": "关闭",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:home.logs[0].label": {
+      "en": "Screen Cast",
+      "zh": "屏幕投屏",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:menu[0].label": {
+      "en": "Screen Cast",
+      "zh": "屏幕投屏",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:menu[0].subtitle": {
+      "en": "Stream to a PC over USB or the network (see Network)",
+      "zh": "通过 USB 或网络串流到电脑（见“网络”）",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:name": {
+      "en": "Screen Cast",
+      "zh": "屏幕投屏",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/mod.json:summary": {
+      "en": "Watch the drone's video on a PC over USB or the network.",
+      "zh": "在电脑上通过 USB 或网络观看无人机视频。",
+      "status": "approved",
+      "source": "mods/screencast/mod.json",
+      "kind": "json"
+    },
+    "mods/screencast/web/cast.ts#ts#1a56a3fd12ae": {
+      "en": "the Screen Cast bridge sent nothing for {seconds} s",
+      "zh": "Screen Cast 桥接已 {seconds} 秒没有任何消息",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#32eb1f6fb114": {
+      "en": "no frame within {seconds} s",
+      "zh": "{seconds} 秒内没有收到画面",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#3f366b515288": {
+      "en": "network connection",
+      "zh": "网络连接",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#5acf41112413": {
+      "en": "stopped",
+      "zh": "已停止",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#8eea0f0b669b": {
+      "en": "the Screen Cast bridge did not answer on the {where}",
+      "zh": "Screen Cast 桥接未在{where}上应答",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#9c166a9851c7": {
+      "en": "the start was cancelled",
+      "zh": "启动已取消",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#a58c0edae46c": {
+      "en": "skipped {count} bytes of an earlier session",
+      "zh": "跳过了此前会话的 {count} 字节",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#ef4373f471e3": {
+      "en": "link stream",
+      "zh": "链路流",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/cast.ts#ts#f4b29b67007b": {
+      "en": "the goggles ended the cast: {reason}",
+      "zh": "眼镜结束了投屏：{reason}",
+      "status": "approved",
+      "source": "mods/screencast/web/cast.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#01c0f2676c23": {
+      "en": "the bridge's time stamp to the picture on this page; encoder and display not included",
+      "zh": "从桥接时间戳到本页显示画面的时间；不含编码和显示",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#09716c44992b": {
+      "en": "USB",
+      "zh": "USB",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#0aebc50d9641": {
+      "en": "{seconds} s ago",
+      "zh": "{seconds} 秒前",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#146eb0768ac4": {
+      "en": "Mbit/s, last minute",
+      "zh": "Mbit/s（最近一分钟）",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#2fa1981b4a9a": {
+      "en": "bridge",
+      "zh": "桥接",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#33c37f540ec3": {
+      "en": "{minBytes} / {avgBytes} / {maxBytes}",
+      "zh": "{minBytes} / {avgBytes} / {maxBytes}",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#35715de426ae": {
+      "en": "{inFrames} in, {sent} sent, {queue} queued",
+      "zh": "接收 {inFrames}，发送 {sent}，排队 {queue}",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#38428a698ab1": {
+      "en": "received",
+      "zh": "接收",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#3f82b11e0867": {
+      "en": "Mbit/s",
+      "zh": "Mbit/s",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#43384d5d6359": {
+      "en": "key frame every",
+      "zh": "关键帧间隔",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#552a9a57db09": {
+      "en": "shown",
+      "zh": "显示",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#554c06de42c4": {
+      "en": "{value} KB",
+      "zh": "{value} KB",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#5f1e61165056": {
+      "en": "Frames per second, last minute",
+      "zh": "每秒帧数（最近一分钟）",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#83319ab068a5": {
+      "en": "{count} at the goggles",
+      "zh": "眼镜端 {count}",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#911e4190119e": {
+      "en": "{count} frames",
+      "zh": "{count} 帧",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#917eae6f9e12": {
+      "en": "frame min/avg/max",
+      "zh": "帧 最小/平均/最大",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#9bbcf319e83b": {
+      "en": ", {count} here",
+      "zh": "，本端 {count}",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#a382a4282693": {
+      "en": "last frame",
+      "zh": "上一帧",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#ad3f9aa5e8b3": {
+      "en": "dropped",
+      "zh": "丢弃",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#bbc06110e158": {
+      "en": "Stream health",
+      "zh": "串流健康状况",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#c3b9a01442e0": {
+      "en": "latency",
+      "zh": "延迟",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#ce2b917b291e": {
+      "en": "{value} Mbit/s",
+      "zh": "{value} Mbit/s",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#d80395df8296": {
+      "en": "USB round trip",
+      "zh": "USB 往返",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#d8f5468dd933": {
+      "en": "decoder queue",
+      "zh": "解码器队列",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#e1ae35466d3a": {
+      "en": "{value} ms",
+      "zh": "{value} ms",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#ee4c907f5db2": {
+      "en": "fps",
+      "zh": "fps",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#ee6dad67cbb1": {
+      "en": "{value} fps",
+      "zh": "{value} fps",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/CastHealth.svelte#svelte#ffbaf58f1231": {
+      "en": "video",
+      "zh": "视频",
+      "status": "approved",
+      "source": "mods/screencast/web/CastHealth.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/health.ts#ts#12625ba3c14e": {
+      "en": "waiting",
+      "zh": "等待中",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#1867124102d3": {
+      "en": "stalled",
+      "zh": "卡顿",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#3217060e39c1": {
+      "en": "waiting for the first frame",
+      "zh": "正在等待第一帧",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#36b9513c3fba": {
+      "en": "bridge made {inFrames} sent {sent} dropped {count} queued {queue}",
+      "zh": "桥接生成 {inFrames}，发送 {sent}，丢弃 {count}，排队 {queue}",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#538fc2b33506": {
+      "en": "frames {minBytes}/{avgBytes}/{maxBytes}",
+      "zh": "帧 {minBytes}/{avgBytes}/{maxBytes}",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#554c06de42c4": {
+      "en": "{value} KB",
+      "zh": "{value} KB",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#626a51a15769": {
+      "en": "link {value} ms",
+      "zh": "链路 {value} ms",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#873d5290c1f5": {
+      "en": "starting the bridge on the goggles",
+      "zh": "正在眼镜上启动桥接",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#98aadb37083e": {
+      "en": "live",
+      "zh": "实时",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#ae3d4209930c": {
+      "en": "no frame for {seconds} s",
+      "zh": "已 {seconds} 秒没有画面",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#b1e2c331c971": {
+      "en": "waiting for a key frame",
+      "zh": "正在等待关键帧",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#b4362ffa6ccb": {
+      "en": "nothing drawn for {seconds} s",
+      "zh": "已 {seconds} 秒没有绘制画面",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#ba92ed73c97b": {
+      "en": "ended",
+      "zh": "已结束",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#ce2b917b291e": {
+      "en": "{value} Mbit/s",
+      "zh": "{value} Mbit/s",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#e894bb4ce7d2": {
+      "en": "key every {count}",
+      "zh": "关键帧间隔 {count}",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#ee6dad67cbb1": {
+      "en": "{value} fps",
+      "zh": "{value} fps",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/health.ts#ts#f3b2a7db06a5": {
+      "en": "connecting",
+      "zh": "连接中",
+      "status": "approved",
+      "source": "mods/screencast/web/health.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#041a5dec481d": {
+      "en": "Format",
+      "zh": "格式",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#359905772b27": {
+      "en": "1440×1080 (full)",
+      "zh": "1440×1080（完整）",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#3bdb7f67db87": {
+      "en": "The goggles' own H.264 liveview: the drone's video with the OSD, as the phone app gets it.",
+      "zh": "眼镜自带的 H.264 实时画面：带 OSD 的无人机视频，与手机应用收到的一样。",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#4330c92da871": {
+      "en": "The drone's own camera picture, without OSD or menus, as raw frames (USB 2.0 carries 720×540 at about 28 fps or the full 1440×1080 at about 10).",
+      "zh": "无人机相机的原始画面，不含 OSD 或菜单（USB 2.0 大约能承载 720×540 @ 28 fps，或完整的 1440×1080 @ 10 fps）。",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#459d04c48668": {
+      "en": "page left",
+      "zh": "页面已离开",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#4b254b5b8209": {
+      "en": "Restart the goggles once to use the new USB mode.",
+      "zh": "请重启一次眼镜以使用新的 USB 模式。",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#5675cb599283": {
+      "en": "ended: {why}",
+      "zh": "已结束：{why}",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#5acf41112413": {
+      "en": "stopped",
+      "zh": "已停止",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#8b211b08decd": {
+      "en": "{fps} fps asked",
+      "zh": "请求 {fps} fps",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#911202dd05a0": {
+      "en": "The goggles are in DJI's USB mode.",
+      "zh": "眼镜处于 DJI 的 USB 模式。",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#952f375412e8": {
+      "en": "Start",
+      "zh": "开始",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#96649b656d7b": {
+      "en": "This update changed the USB layout; the goggles still run the previous USB rules until they restart.",
+      "zh": "此次更新更改了 USB 布局；在眼镜重启之前，仍会沿用旧的 USB 规则。",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#9e253470c876": {
+      "en": "Stop",
+      "zh": "停止",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#b2883435099a": {
+      "en": "The encoder is DJI's (H.264 High, 20 Mbit/s cap, a key frame every 30 frames) and runs for the phone app whether or not anyone watches. Nothing outside the media service can change its bitrate, key-frame interval or size, so this panel has no controls for them.",
+      "zh": "编码器由 DJI 提供（H.264 High、上限 20 Mbit/s、每 30 帧一个关键帧），无论是否有人观看，它都一直在为手机应用运行。媒体服务之外无法更改其码率、关键帧间隔或尺寸，因此本面板没有这些控制项。",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#b7152342a267": {
+      "en": "Size",
+      "zh": "尺寸",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#c011da9a1979": {
+      "en": "Drone camera (no OSD, raw)",
+      "zh": "无人机相机（无 OSD，原始）",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#ca40b0ec3492": {
+      "en": "Switching…",
+      "zh": "正在切换…",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#d1e7881b4700": {
+      "en": "cannot show a frame: {error}",
+      "zh": "无法显示画面：{error}",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#ddf4084ebbc4": {
+      "en": "Switch USB for PC apps",
+      "zh": "切换 USB 供 PC 应用使用",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#e29460231731": {
+      "en": "The goggles' video",
+      "zh": "眼镜视频",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#e33552d12840": {
+      "en": "H.264 liveview (drone video + OSD)",
+      "zh": "H.264 实时画面（无人机视频 + OSD）",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#e5f58095ac29": {
+      "en": "Starting…",
+      "zh": "正在启动…",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#eb29bf4219a6": {
+      "en": "Screen Cast needs the tinkerglass USB mode (a power-on start enters it by itself).",
+      "zh": "Screen Cast 需要 tinkerglass USB 模式（开机启动时会自动进入该模式）。",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/LegacyPanel.svelte#svelte#ee4c907f5db2": {
+      "en": "fps",
+      "zh": "fps",
+      "status": "approved",
+      "source": "mods/screencast/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/Listeners.svelte#svelte#0fb3eaa3b49e": {
+      "en": "Not saved: {error}.",
+      "zh": "未保存：{error}。",
+      "status": "approved",
+      "source": "mods/screencast/web/Listeners.svelte",
+      "kind": "svelte"
+    },
+    "mods/screencast/web/player.ts#ts#7703e5f24b65": {
+      "en": "the H.264 decoder stopped: {error}",
+      "zh": "H.264 解码器已停止：{error}",
+      "status": "approved",
+      "source": "mods/screencast/web/player.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/player.ts#ts#9b0b0cbb99b7": {
+      "en": "This browser has no WebCodecs video decoder, so it cannot show the H.264 liveview. Use another browser (Chrome, Edge), or tg screencast --source=liveview.",
+      "zh": "此浏览器没有 WebCodecs 视频解码器，无法显示 H.264 实时画面。请换用其他浏览器（Chrome、Edge），或使用 tg screencast --source=liveview。",
+      "status": "approved",
+      "source": "mods/screencast/web/player.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/player.ts#ts#ff120e017312": {
+      "en": "This browser cannot decode H.264 {codec}. Use another browser, or tg screencast --source=liveview.",
+      "zh": "此浏览器无法解码 H.264 {codec}。请换用其他浏览器，或使用 tg screencast --source=liveview。",
+      "status": "approved",
+      "source": "mods/screencast/web/player.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/replay.ts#ts#6476824b44e5": {
+      "en": "this recording is the liveview: the drone source needs goggles",
+      "zh": "此录制是实时画面：无人机源需要连接眼镜",
+      "status": "approved",
+      "source": "mods/screencast/web/replay.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/replay.ts#ts#eaa7aecb9e19": {
+      "en": "the recording holds no H.264 access unit",
+      "zh": "录制内容中没有 H.264 访问单元",
+      "status": "approved",
+      "source": "mods/screencast/web/replay.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/settings.ts#ts#fa53394466e1": {
+      "en": "a port is a number from 1 to 65535",
+      "zh": "端口必须是 1 到 65535 的数字",
+      "status": "approved",
+      "source": "mods/screencast/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/screencast/web/wire.ts#ts#a9a258915fee": {
+      "en": "bogus record length {n}",
+      "zh": "记录长度异常 {n}",
+      "status": "approved",
+      "source": "mods/screencast/web/wire.ts",
+      "kind": "ts"
+    }
+  }
+}

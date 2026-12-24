@@ -9,36 +9,36 @@
   "strings": {
     "mods/analog/mod.json:config.antennas.help": {
       "en": "All four antennas combined on the goggles, the best two, or the best one alone. Simulated: about 6 dB less noise with four equal antennas (3 dB with two), nothing lost when some are weak. The picture starts again within a second.",
-      "zh": "眼镜上四根天线全部合并、最佳两根或最佳单根。模拟：四根等强天线时噪声约降低 6 dB（两根时 3 dB），部分天线较弱时无损失。画面在一秒内重新开始。",
-      "status": "draft",
+      "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或是仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。画面可以在一秒内恢复",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.antennas.label": {
       "en": "Antennas",
       "zh": "天线",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.antennas.options[0]": {
       "en": "Best one",
       "zh": "最佳单根",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.antennas.options[1]": {
       "en": "Two combined",
       "zh": "两根合并",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.antennas.options[2]": {
       "en": "All four",
       "zh": "全部四根",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -345,15 +345,15 @@
     },
     "mods/analog/mod.json:description": {
       "en": "Analog video without a receiver module: the goggles' own O4 radio receives it. All four antennas are combined on the goggles (maximum-ratio combining), so the picture holds up better on a weak link; the 20 MHz bandwidth gives more colour and less grain. A band search lists the active channels. ANALOG is one more aircraft in the stock Select Aircraft menu; recording, the Album and switching back to O4 work as usual. Push the joystick up for a quick bar with band, channel and signal. Beta: Goggles 3 with firmware 01.00.1600 only.",
-      "zh": "无需接收模组的模拟视频：由眼镜自身的 O4 射频接收。眼镜上的四根天线全部合并（最大比合并），因此在弱链路下画面更稳定；20 MHz 带宽带来更丰富的色彩和更少的颗粒。频段搜索会列出活跃频道。ANALOG 是原版选择飞行器菜单中多出的一架飞行器；录制、相册以及切回 O4 均照常工作。向上推摇杆可显示包含频段、频道和信号的快捷栏。测试版：仅限固件 01.00.1600 的 Goggles 3。",
-      "status": "draft",
+      "zh": "无需外接接收模块即可接收模拟图传：眼镜本身的 O4 无线模块负责接收模拟信号。眼镜的四根天线做合并接收（最大比合并），信号差的时候画面稳定性更好；20 MHz 带宽带来更丰富的色彩、更少噪点。频段搜索可以列出当前可用频道。\n在原生的机型选择菜单里会多出一项「ANALOG（模拟）」；录像、相册、切回 O4 数字图传都可以正常使用。向上推摇杆，会弹出快捷状态栏，显示频段、频道与信号强度。\n测试版限制：仅 Goggles 3、固件版本 01.00.1600 支持该功能。",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:home.footer": {
       "en": "Analog",
       "zh": "模拟",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -374,49 +374,49 @@
     "mods/analog/mod.json:home.logs[0].label": {
       "en": "Analog",
       "zh": "模拟",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:menu[0].label": {
       "en": "Analog FPV",
       "zh": "模拟 FPV",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:menu[0].page_label": {
       "en": "Band and channel",
       "zh": "频段和频道",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:menu[0].subtitle": {
       "en": "Tune the analog radio, search the band",
-      "zh": "调谐模拟射频，搜索频段",
-      "status": "draft",
+      "zh": "模拟图传搜频、对频",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:menu[1].label": {
       "en": "Analog quick bar",
       "zh": "模拟快捷栏",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:menu[1].subtitle": {
       "en": "Band and channel at the foot of the picture",
       "zh": "画面底部的频段和频道",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:name": {
       "en": "Analog FPV",
       "zh": "模拟 FPV",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },

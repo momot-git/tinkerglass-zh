@@ -11,9 +11,10 @@
     "sync": "node scripts/sync.mjs",
     "extract": "node scripts/extract.mjs",
     "translate": "node scripts/translate.mjs",
+    "review-ai": "node scripts/review-ai.mjs",
     "validate": "node scripts/validate.mjs",
     "review": "node scripts/prepare-pr.mjs",
     "review-ui": "node tools/review/server.mjs",
-    "test": "node --test test/source-text.test.mjs test/review.test.mjs"
+    "test": "node --test test/source-text.test.mjs test/review.test.mjs test/review-ai.test.mjs"
   }
 }

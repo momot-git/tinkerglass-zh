@@ -41,6 +41,13 @@ jobs:
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'deepseek-chat' }}
         run: node scripts/translate.mjs
 
+      - name: AI review drafts (FPV-aware)
+        env:
+          AI_REVIEW_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          AI_REVIEW_API_URL: ${{ vars.TRANSLATE_API_URL || 'https://api.deepseek.com/chat/completions' }}
+          AI_REVIEW_MODEL: ${{ vars.TRANSLATE_MODEL || 'deepseek-chat' }}
+        run: node scripts/review-ai.mjs
+
       - name: Validate catalogs
         run: node scripts/validate.mjs
 

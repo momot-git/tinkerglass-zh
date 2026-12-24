@@ -9,8 +9,8 @@
 - 上游：只跟踪 `tinkerglass-org/tinkerglass` 的 `main` 分支中的 `mods/` 目录（`config/upstreams.json`）。
 - 已接入模组：`aircraft_list`、`analog`、`background`、`crashtest`、`network`、`osd_fonts`、`pcdisplay`、`screencast`、`sounds`、`template`。每个模组在 `mods/<id>/` 下有一个 `adapter.mjs` 和一份 `zh-CN.json` 翻译目录。
 - 当前抽取范围：每个模组的 `mod.json` 界面元数据（名称、简介、菜单、配置项标签/说明、数据项、Home 卡片）和 `web/` 下的 Svelte/TS 界面文案；C 代码里的界面字符串留待 Phase 2 补丁阶段处理。
-- 自动化：每天定时（以及手动触发）拉取上游、抽取字符串、用可选的 LLM 接口起草缺失翻译、校验、更新翻译目录，并开/更新本仓库内的审核 PR。
-- 审核：AI 生成的内容只标为 `draft`，不会自动变成 `approved`；占位符、命令名、协议名和配置值由 `validate.mjs` 检查。
+- 自动化：每天定时（以及手动触发）拉取上游、抽取字符串、用可选的 LLM 接口起草缺失翻译并审阅草稿、校验、更新翻译目录，并开/更新本仓库内的审核 PR。
+- 审核：AI 生成和修改的内容都只标为 `draft` / `needs-review`，不会自动变成 `approved`；占位符、命令名、协议名和配置值由 `validate.mjs` 检查。
 - 尚未包含：自动修改上游代码、自动向上游提交 PR、套件/模组构建、可直接安装的中文版 Mod 打包。这些属于后续阶段。
 
 ## 自定义配置
@@ -18,7 +18,8 @@
 需要修改的路径和值都在配置文件中：
 
 - `config/upstreams.json`：上游仓库、分支和跟踪路径。
-- `config/glossary.zh-CN.json`：术语表，提供给 AI 翻译和人工审核参考。
+- `config/glossary.zh-CN.json`：FPV / 穿越机 / DJI 眼镜术语表，提供给 AI 翻译、AI 审稿和人工审核参考。
+- `config/review-guide.zh-CN.md`：AI 审稿指南，说明目标读者（FPV 飞手）、社区常用说法、不能翻译的技术标识和保守审稿原则。
 - `memory/zh-CN.json`：已有译文的翻译记忆；新抽取的字符串如果在这里有完全一致的英文，会自动填为 `approved`。
 - `mods/<id>/adapter.mjs`：该模组的字符串抽取规则（只读取文件，不执行上游代码）。
 - `mods/<id>/zh-CN.json`：该模组的翻译目录，是审核和后续 PR 的核心文件。
@@ -100,16 +101,20 @@ REVIEW_HOST=0.0.0.0 node tools/review/server.mjs
 node scripts/sync.mjs        # 拉取上游 mods/ 并记录变化
 node scripts/extract.mjs     # 抽取字符串，合并到 mods/*/zh-CN.json
 node scripts/translate.mjs   # 可选：为 missing 生成 AI 草稿
+node scripts/review-ai.mjs   # 可选：按 FPV 术语表审阅 draft，修正中文但不改状态
 node scripts/validate.mjs    # 默认允许 draft/missing；--strict 要求全部 approved
 node scripts/prepare-pr.mjs  # 生成 reports/review.md；带 --create-pr 供 CI 使用
 npm test
 ```
 
-`translate.mjs` 在未配置 API key 时是安全的 no-op，不会报错。支持的环境变量：
+`translate.mjs` 和 `review-ai.mjs` 在未配置 API key 时都是安全的 no-op，不会报错。支持的环境变量：
 
 - `TRANSLATE_API_KEY`（或 `OPENAI_API_KEY`）：OpenAI 兼容接口密钥；当前默认使用 DeepSeek。
 - `TRANSLATE_API_URL`：默认 `https://api.deepseek.com/chat/completions`（可用 Repository variable 覆盖）。
 - `TRANSLATE_MODEL`：默认 `deepseek-chat`（可用 Repository variable 覆盖）。
+- `AI_REVIEW_API_KEY` / `AI_REVIEW_API_URL` / `AI_REVIEW_MODEL`：AI 审稿可单独配置；未设置时沿用上面的 `TRANSLATE_*` 变量。
+
+`review-ai.mjs` 会读取 `config/review-guide.zh-CN.md` 和 `config/glossary.zh-CN.json`，只处理 `draft` 和 `needs-review` 条目：只修改有明显问题的中文译文，保留原有状态（不会自动 `approved`），并把每处修改及原因写入 `reports/ai-review.json` 和 `reports/ai-review.md`。可用 `--mod=<id>` 只审一个模组，`--batch=<n>` 调整批量，`--dry-run` 只生成报告不写回文件。
 
 ## GitHub Actions 设置
 
@@ -122,7 +127,7 @@ npm test
 工作流行为：
 
 - 上游没有变化：什么都不提交，直接成功结束。
-- 有新字符串或变化：更新 `state/upstream.json` 和 `mods/*/zh-CN.json`，生成 `reports/review.md`，在 `sync/upstream-<sha>` 分支提交并创建/更新 PR。
+- 有新字符串或变化：更新 `state/upstream.json` 和 `mods/*/zh-CN.json`，用术语表起草缺失翻译并让 AI 按 FPV 指南审阅草稿（修改仍保持 `draft`），生成 `reports/review.md`，在 `sync/upstream-<sha>` 分支提交并创建/更新 PR。
 - `reports/` 和 `.cache/` 已被 git 忽略，不会进入提交。
 
 ## 安全边界

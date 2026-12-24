@@ -50,7 +50,36 @@
 - `needs-review`：上游英文文本变了，旧译文需要复核或重译。
 - `missing`：还没有译文。
 
-审核时直接编辑 `zh-CN.json`：把译文改好，把 `status` 改成 `approved`，然后运行 `node scripts/validate.mjs`。
+审核时可以直接编辑 `zh-CN.json`：把译文改好，把 `status` 改成 `approved`，然后运行 `node scripts/validate.mjs`。也可以使用下面的本地审核工具，边看英文边点“通过”。
+
+## 本地审核工具
+
+仓库自带一个只在本机运行的网页版审核工具，不需要额外依赖或 API key。它只监听 `127.0.0.1`，点“通过并下一条”会直接把 `mods/<id>/zh-CN.json` 里的 `zh` 和 `status` 写回磁盘。
+
+```sh
+cd ~/tinkerglass-zh
+node tools/review/server.mjs      # 或 npm run review-ui
+# 浏览器打开 http://127.0.0.1:4317
+```
+
+功能：
+
+- 按模组、状态（待审核/草稿/需复查/缺失/已通过）和关键词筛选；
+- 显示英文原文和中文译文，可直接修改中文；
+- 自动检查占位符、空译文和新增 HTML 标签，不合法时禁止通过；
+- “通过并下一条”把状态改为 `approved` 并保存，“保存修改”保留当前状态（`missing` 填了译文会转为 `draft`），“改回待审核”把已通过条目改回 `draft`；
+- 快捷键：`Ctrl+Enter` 通过，`Ctrl+S` 保存。
+
+如果浏览器在 Windows 上、工具跑在 Ubuntu 虚拟机里，可以用 SSH 端口转发：
+
+```sh
+# Windows PowerShell / 终端，登录后不要关闭
+ssh -L 4317:127.0.0.1:4317 momot@192.168.31.6
+# 在登录后的虚拟机终端里
+cd ~/tinkerglass-zh && node tools/review/server.mjs
+```
+
+然后在本机浏览器打开 `http://127.0.0.1:4317`。改完所有条目后，在终端执行 `git diff` 检查改动，再 `git add -A && git commit && git push`；`node scripts/validate.mjs` 应只剩 `draft` 警告（如果还有未审核条目）。端口被占用时可以 `REVIEW_PORT=4318 node tools/review/server.mjs`。
 
 ## 本地运行
 

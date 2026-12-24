@@ -13,6 +13,7 @@
     "translate": "node scripts/translate.mjs",
     "validate": "node scripts/validate.mjs",
     "review": "node scripts/prepare-pr.mjs",
-    "test": "node --test test/source-text.test.mjs"
+    "review-ui": "node tools/review/server.mjs",
+    "test": "node --test test/source-text.test.mjs test/review.test.mjs"
   }
 }

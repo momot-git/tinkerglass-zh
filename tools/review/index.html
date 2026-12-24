@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinkerglass 翻译审核</title>
+  <style>
+    :root {
+      --bg: #f3f7f8;
+      --panel: #ffffff;
+      --ink: #17363b;
+      --muted: #678086;
+      --line: #d9e5e7;
+      --brand: #0e6d75;
+      --brand-dark: #0a5259;
+      --ok: #1f7a4d;
+      --warn: #a86b00;
+      --err: #b3261e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      padding: 22px 24px 18px;
+      color: #fff;
+      background: linear-gradient(120deg, #0a5259, #0e7a82 60%, #16939a);
+    }
+    header h1 { margin: 0; font-size: 21px; letter-spacing: .02em; }
+    header p { margin: 4px 0 0; opacity: .86; font-size: 13px; }
+    main { max-width: 1000px; margin: 0 auto; padding: 20px 18px 48px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .stat b { display: block; font-size: 22px; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .stat.pending b { color: var(--warn); }
+    .stat.approved b { color: var(--ok); }
+    .stat.missing b { color: var(--err); }
+    .progress {
+      height: 8px;
+      background: #dbe8ea;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress > div { height: 100%; width: 0; background: var(--brand); transition: width .25s ease; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .toolbar select, .toolbar input {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 14px;
+    }
+    .toolbar input { flex: 1; min-width: 190px; }
+    .toolbar .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 8px 26px rgba(23, 54, 59, .06);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #edf2f3;
+      color: var(--muted);
+    }
+    .pill.approved { background: #e2f2e9; color: var(--ok); }
+    .pill.draft { background: #fdf1d8; color: var(--warn); }
+    .pill.needs-review { background: #fde7e3; color: var(--err); }
+    .pill.missing { background: #fde7e3; color: var(--err); }
+    .key {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 5px; }
+    .source-text {
+      background: #f7fafb;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      border: 1px solid #b9cfd3;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(14, 109, 117, .12); }
+    .warning {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #fdf1d8;
+      color: #7a4e00;
+      font-size: 13px;
+    }
+    .hidden { display: none !important; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand-dark); }
+    button.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    button.primary:hover:not(:disabled) { background: var(--brand-dark); color: #fff; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    kbd {
+      font: 11px ui-monospace, monospace;
+      background: rgba(255,255,255,.2);
+      padding: 1px 5px;
+      border-radius: 5px;
+      margin-left: 4px;
+    }
+    .empty {
+      background: var(--panel);
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
+    footer.tips { margin-top: 16px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 16px);
+      background: #17363b;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      max-width: calc(100vw - 32px);
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.error { background: var(--err); }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      main { padding: 14px 10px 32px; }
+      .card { padding: 14px; }
+      .actions button { flex: 1 1 calc(50% - 10px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tinkerglass 翻译审核</h1>
+    <p>确认中文译文：改好后点“通过并下一条”，会直接写回 mods/&lt;id&gt;/zh-CN.json。</p>
+  </header>
+  <main>
+    <section class="stats">
+      <div class="stat pending"><b id="statPending">-</b><span>待审核（草稿/需复查/缺失）</span></div>
+      <div class="stat approved"><b id="statApproved">-</b><span>已通过</span></div>
+      <div class="stat"><b id="statDraft">-</b><span>草稿</span></div>
+      <div class="stat missing"><b id="statMissing">-</b><span>待复查 / 缺失</span></div>
+    </section>
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <section class="toolbar">
+      <select id="modSelect" aria-label="模组筛选"></select>
+      <select id="statusSelect" aria-label="状态筛选">
+        <option value="pending">待审核</option>
+        <option value="all">全部</option>
+        <option value="draft">仅草稿</option>
+        <option value="needs-review">仅需复查</option>
+        <option value="missing">仅缺失</option>
+        <option value="approved">已通过</option>
+      </select>
+      <input id="search" type="search" placeholder="搜索英文、中文或 key..." aria-label="搜索">
+      <span class="count" id="filterCount"></span>
+    </section>
+
+    <section class="card" id="card">
+      <div class="meta">
+        <span class="pill" id="statusPill">-</span>
+        <span id="modLabel"></span>
+        <span id="position"></span>
+      </div>
+      <div class="key" id="itemKey"></div>
+      <label for="sourceText">英文原文</label>
+      <div class="source-text" id="sourceText"></div>
+      <label for="zhInput">中文译文</label>
+      <textarea id="zhInput" spellcheck="false"></textarea>
+      <div class="warning hidden" id="warning"></div>
+      <div class="actions">
+        <button class="primary" id="approveBtn">通过并下一条 <kbd>Ctrl+Enter</kbd></button>
+        <button id="saveBtn">保存修改 <kbd>Ctrl+S</kbd></button>
+        <button id="skipBtn">跳过</button>
+        <button id="unapproveBtn" class="hidden">改回待审核</button>
+      </div>
+    </section>
+
+    <section class="empty hidden" id="empty">
+      <strong id="emptyTitle">当前筛选下没有条目</strong>
+      <span id="emptyHint"></span>
+    </section>
+
+    <footer class="tips">
+      提示：点击“通过并下一条”会把状态改成 <code>approved</code>，并立刻保存文件；改完所有条目后，在终端里
+      <code>git diff</code> 检查，再执行 <code>git add -A &amp;&amp; git commit -m "review: approve zh-CN translations" &amp;&amp; git push</code>。
+    </footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STATUS_LABEL = {
+      approved: "已通过",
+      draft: "草稿 / 待审核",
+      "needs-review": "需复查",
+      missing: "缺失",
+    };
+    const state = {
+      items: [],
+      mods: [],
+      currentId: null,
+      filterMod: "*",
+      filterStatus: "pending",
+      query: "",
+      busy: false,
+      dirty: false,
+      toastTimer: null,
+      lastQuery: "",
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const el = {
+      statPending: $("statPending"),
+      statApproved: $("statApproved"),
+      statDraft: $("statDraft"),
+      statMissing: $("statMissing"),
+      progressBar: $("progressBar"),
+      modSelect: $("modSelect"),
+      statusSelect: $("statusSelect"),
+      search: $("search"),
+      filterCount: $("filterCount"),
+      card: $("card"),
+      empty: $("empty"),
+      emptyTitle: $("emptyTitle"),
+      emptyHint: $("emptyHint"),
+      statusPill: $("statusPill"),
+      modLabel: $("modLabel"),
+      position: $("position"),
+      itemKey: $("itemKey"),
+      sourceText: $("sourceText"),
+      zhInput: $("zhInput"),
+      warning: $("warning"),
+      approveBtn: $("approveBtn"),
+      saveBtn: $("saveBtn"),
+      skipBtn: $("skipBtn"),
+      unapproveBtn: $("unapproveBtn"),
+      toast: $("toast"),
+    };
+
+    const idOf = (item) => `${item.mod}::${item.key}`;
+
+    function placeholders(text) {
+      const found = new Set();
+      for (const m of String(text).matchAll(/\{([A-Za-z0-9_]+)\}/g)) found.add(`{${m[1]}}`);
+      for (const m of String(text).matchAll(/%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdifuxX]/g)) found.add(m[0]);
+      return [...found].sort();
+    }
+
+    function samePlaceholders(en, zh) {
+      const a = placeholders(en);
+      const b = placeholders(zh);
+      return a.length === b.length && a.every((v, i) => v === b[i]);
+    }
+
+    function clientIssue(item, zh, status) {
+      if (status === "approved" && !String(zh).trim()) return "中文译文为空，不能标记为已通过。";
+      if (!samePlaceholders(item.en, zh)) {
+        const en = placeholders(item.en).join(" ") || "（无）";
+        const zhList = placeholders(zh).join(" ") || "（无）";
+        return `占位符不一致：英文有 ${en}，中文有 ${zhList}。`;
+      }
+      if (/<\/?[a-z][^>]*>/i.test(zh) && !/<\/?[a-z][^>]*>/i.test(item.en)) {
+        return "中文译文不能新增 HTML 标签。";
+      }
+      return null;
+    }
+
+    function filteredItems() {
+      const q = state.query.trim().toLowerCase();
+      return state.items.filter((item) => {
+        if (state.filterMod !== "*" && item.mod !== state.filterMod) return false;
+        if (state.filterStatus === "pending" && item.status === "approved") return false;
+        if (
+          state.filterStatus !== "pending" &&
+          state.filterStatus !== "all" &&
+          item.status !== state.filterStatus
+        ) {
+          return false;
+        }
+        if (q) {
+          const hay = `${item.mod} ${item.key} ${item.en} ${item.zh || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function currentItem() {
+      return state.items.find((item) => idOf(item) === state.currentId) || null;
+    }
+
+    function toast(message, isError = false) {
+      el.toast.textContent = message;
+      el.toast.className = `show${isError ? " error" : ""}`;
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        el.toast.className = "";
+      }, isError ? 4200 : 2200);
+    }
+
+    function guardDirty() {
+      if (!state.dirty) return true;
+      return window.confirm("当前条目有未保存的修改，确定放弃并切换吗？");
+    }
+
+    function updateStats() {
+      const counts = { approved: 0, draft: 0, needsReview: 0, missing: 0, total: 0 };
+      for (const item of state.items) {
+        counts.total++;
+        if (item.status === "approved") counts.approved++;
+        else if (item.status === "draft") counts.draft++;
+        else if (item.status === "needs-review") counts.needsReview++;
+        else counts.missing++;
+      }
+      const pending = counts.draft + counts.needsReview + counts.missing;
+      el.statPending.textContent = pending;
+      el.statApproved.textContent = counts.approved;
+      el.statDraft.textContent = counts.draft;
+      el.statMissing.textContent = counts.needsReview + counts.missing;
+      const pct = counts.total ? Math.round((counts.approved / counts.total) * 100) : 0;
+      el.progressBar.style.width = `${pct}%`;
+      el.progressBar.title = `${counts.approved} / ${counts.total}`;
+    }
+
+    function updateControls() {
+      const item = currentItem();
+      if (!item) return;
+      const zh = el.zhInput.value;
+      const status = item.status;
+      const issue = clientIssue(item, zh, status === "approved" ? "approved" : "draft");
+      if (issue) {
+        el.warning.textContent = issue;
+        el.warning.classList.remove("hidden");
+      } else {
+        el.warning.classList.add("hidden");
+      }
+      el.approveBtn.classList.toggle("hidden", status === "approved");
+      el.unapproveBtn.classList.toggle("hidden", status !== "approved");
+      el.saveBtn.disabled = state.busy || !state.dirty || Boolean(issue);
+      el.approveBtn.disabled = state.busy || Boolean(clientIssue(item, zh, "approved"));
+      el.unapproveBtn.disabled = state.busy;
+      el.skipBtn.disabled = state.busy;
+      el.zhInput.readOnly = state.busy;
+    }
+
+    function render() {
+      updateStats();
+      const list = filteredItems();
+      el.filterCount.textContent = `当前显示 ${list.length} 条`;
+
+      let item = list.find((entry) => idOf(entry) === state.currentId) || null;
+      if (!item && list.length) {
+        item = list[0];
+        state.currentId = idOf(item);
+        state.dirty = false;
+        el.zhInput.value = item.zh || "";
+      }
+
+      if (!item) {
+        el.card.classList.add("hidden");
+        el.empty.classList.remove("hidden");
+        const pending = state.items.filter((entry) => entry.status !== "approved").length;
+        el.emptyTitle.textContent = state.filterStatus === "pending" && pending === 0
+          ? "全部审核完成！"
+          : "当前筛选下没有条目";
+        el.emptyHint.textContent = state.filterStatus === "pending" && pending === 0
+          ? "所有条目都已经是 approved 状态，可以回终端提交了。"
+          : "可以切换上方的模组、状态或清空搜索条件。";
+        return;
+      }
+
+      el.card.classList.remove("hidden");
+      el.empty.classList.add("hidden");
+      const index = list.findIndex((entry) => idOf(entry) === state.currentId);
+      el.position.textContent = `第 ${index + 1} / ${list.length} 条`;
+      el.modLabel.textContent = `模组：${item.mod}`;
+      el.statusPill.textContent = STATUS_LABEL[item.status] || item.status;
+      el.statusPill.className = `pill ${item.status}`;
+      el.itemKey.textContent = item.key;
+      el.sourceText.textContent = item.en;
+      if (!state.dirty) el.zhInput.value = item.zh || "";
+      updateControls();
+    }
+
+    function setBusy(value) {
+      state.busy = value;
+      updateControls();
+    }
+
+    function chooseNext(beforeList, beforeIndex, oldId) {
+      const list = filteredItems();
+      if (!list.length) return null;
+      const still = list.findIndex((item) => idOf(item) === oldId);
+      if (still >= 0) return idOf(list[(still + 1) % list.length]);
+      return idOf(list[Math.min(beforeIndex, list.length - 1)]);
+    }
+
+    async function saveEntry(item, zh, status, advance) {
+      if (state.busy) return;
+      const beforeList = filteredItems();
+      const beforeIndex = Math.max(0, beforeList.findIndex((entry) => idOf(entry) === idOf(item)));
+      const oldId = idOf(item);
+
+      setBusy(true);
+      try {
+        const res = await fetch(`/api/catalog/${encodeURIComponent(item.mod)}/entry`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key: item.key, zh, status }),
+        });
+        let data = null;
+        try {
+          data = await res.json();
+        } catch {
+          data = {};
+        }
+        if (!res.ok) throw new Error(data.error || `保存失败（HTTP ${res.status}）`);
+        Object.assign(item, data.entry);
+        state.dirty = false;
+        const stillVisible = filteredItems().some((entry) => idOf(entry) === oldId);
+        if (advance) {
+          state.currentId = chooseNext(beforeList, beforeIndex, oldId);
+        } else if (!stillVisible) {
+          state.currentId = chooseNext(beforeList, beforeIndex, oldId);
+        } else {
+          state.currentId = oldId;
+        }
+        state.busy = false;
+        render();
+        toast(advance ? "已通过并保存" : "已保存");
+      } catch (error) {
+        state.busy = false;
+        render();
+        toast(error.message || String(error), true);
+      }
+    }
+
+    async function approveAndNext() {
+      const item = currentItem();
+      if (!item || state.busy) return;
+      const zh = el.zhInput.value;
+      const issue = clientIssue(item, zh, "approved");
+      if (issue) {
+        toast(issue, true);
+        return;
+      }
+      await saveEntry(item, zh, "approved", true);
+    }
+
+    async function saveCurrent() {
+      const item = currentItem();
+      if (!item || state.busy) return;
+      const zh = el.zhInput.value;
+      const status = item.status === "missing" && zh.trim() ? "draft" : item.status;
+      const issue = clientIssue(item, zh, status);
+      if (issue) {
+        toast(issue, true);
+        return;
+      }
+      await saveEntry(item, zh, status, false);
+    }
+
+    async function unapprove() {
+      const item = currentItem();
+      if (!item || state.busy) return;
+      const zh = el.zhInput.value;
+      const issue = clientIssue(item, zh, "draft");
+      if (issue) {
+        toast(issue, true);
+        return;
+      }
+      await saveEntry(item, zh, "draft", true);
+    }
+
+    function skipCurrent() {
+      const list = filteredItems();
+      if (!list.length) return;
+      if (!guardDirty()) return;
+      const index = list.findIndex((item) => idOf(item) === state.currentId);
+      const next = list[(index + 1) % list.length];
+      state.currentId = idOf(next);
+      state.dirty = false;
+      el.zhInput.value = next.zh || "";
+      render();
+    }
+
+    function bindEvents() {
+      el.zhInput.addEventListener("input", () => {
+        const item = currentItem();
+        state.dirty = Boolean(item && el.zhInput.value !== (item.zh || ""));
+        updateControls();
+      });
+
+      el.approveBtn.addEventListener("click", approveAndNext);
+      el.saveBtn.addEventListener("click", saveCurrent);
+      el.unapproveBtn.addEventListener("click", unapprove);
+      el.skipBtn.addEventListener("click", skipCurrent);
+
+      el.modSelect.addEventListener("change", () => {
+        if (!guardDirty()) {
+          el.modSelect.value = state.filterMod;
+          return;
+        }
+        state.dirty = false;
+        state.filterMod = el.modSelect.value;
+        state.currentId = null;
+        render();
+      });
+
+      el.statusSelect.addEventListener("change", () => {
+        if (!guardDirty()) {
+          el.statusSelect.value = state.filterStatus;
+          return;
+        }
+        state.dirty = false;
+        state.filterStatus = el.statusSelect.value;
+        state.currentId = null;
+        render();
+      });
+
+      el.search.addEventListener("input", () => {
+        if (state.dirty) {
+          el.search.value = state.lastQuery;
+          toast("请先保存当前修改，再搜索其他条目。", true);
+          return;
+        }
+        state.lastQuery = el.search.value;
+        state.query = el.search.value;
+        const list = filteredItems();
+        if (!list.some((item) => idOf(item) === state.currentId)) {
+          state.currentId = null;
+          state.dirty = false;
+        }
+        render();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        const mod = event.ctrlKey || event.metaKey;
+        if (mod && event.key === "Enter") {
+          event.preventDefault();
+          approveAndNext();
+        } else if (mod && event.key.toLowerCase() === "s") {
+          event.preventDefault();
+          saveCurrent();
+        }
+      });
+
+      window.addEventListener("beforeunload", (event) => {
+        if (state.dirty) {
+          event.preventDefault();
+          event.returnValue = "";
+        }
+      });
+    }
+
+    async function init() {
+      bindEvents();
+      try {
+        const response = await fetch("/api/catalogs");
+        if (!response.ok) throw new Error(`加载失败（HTTP ${response.status}）`);
+        const data = await response.json();
+        state.mods = data.mods || [];
+        el.modSelect.innerHTML = '<option value="*">全部模组</option>';
+        for (const mod of state.mods) {
+          const option = document.createElement("option");
+          option.value = mod.id;
+          option.textContent = `${mod.id}（待审 ${mod.stats.draft + mod.stats.needsReview + mod.stats.missing} / ${mod.stats.total}）`;
+          el.modSelect.appendChild(option);
+        }
+        const catalogs = await Promise.all(
+          state.mods.map(async (mod) => {
+            const res = await fetch(`/api/catalog/${encodeURIComponent(mod.id)}`);
+            if (!res.ok) throw new Error(`无法加载 ${mod.id}（HTTP ${res.status}）`);
+            return res.json();
+          }),
+        );
+        state.items = [];
+        for (const catalog of catalogs) {
+          for (const [key, value] of Object.entries(catalog.strings || {})) {
+            state.items.push({
+              mod: catalog.mod,
+              key,
+              en: value.en || "",
+              zh: value.zh || "",
+              status: value.status || "missing",
+              source: value.source || "",
+              kind: value.kind || "",
+            });
+          }
+        }
+        render();
+      } catch (error) {
+        el.card.classList.add("hidden");
+        el.empty.classList.remove("hidden");
+        el.emptyTitle.textContent = "加载翻译目录失败";
+        el.emptyHint.textContent = error.message || String(error);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

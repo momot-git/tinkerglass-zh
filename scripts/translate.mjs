@@ -38,11 +38,17 @@ async function ask(prompt) {
         {
           role: "system",
           content:
-            "You translate tinkerglass UI text into Simplified Chinese. Return a JSON object whose " +
-            "keys are the input keys and values are translations. Preserve every {placeholder} " +
-            "and printf token like %s/%d exactly. Use the glossary. Keep technical identifiers, " +
-            "CLI commands, filenames, protocol names and USB terms unchanged where they are names. " +
-            "No explanations, no markdown.",
+            "You translate tinkerglass UI text into Simplified Chinese for FPV pilots, including " +
+            "beginners who read little English. Write natural, plain Chinese that makes the " +
+            "function and effect easy to understand; do not translate word-for-word. Where the " +
+            "English is terse, you may use short causal phrasing to make the mechanism clear " +
+            "(e.g. 若……就……, 针对……, 将其插值修正到中间值, 效果即时生效), but never add facts, " +
+            "numbers, effects or promises that are not in the source. Video click/impulse noise " +
+            "is 黑白噪点（雪花点）, not 点击; explain technical terms in everyday words where " +
+            "possible and use the glossary. Return a JSON object whose keys are the input keys " +
+            "and values are translations. Preserve every {placeholder} and printf token like " +
+            "%s/%d exactly. Keep technical identifiers, CLI commands, filenames, protocol names " +
+            "and USB terms unchanged where they are names. No explanations, no markdown.",
         },
         { role: "user", content: prompt },
       ],

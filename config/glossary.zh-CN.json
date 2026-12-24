@@ -177,5 +177,18 @@
   "flash mode": "刷写模式",
   "boot": "启动",
   "vendor": "厂商",
-  "system": "系统"
+  "system": "系统",
+  "click noise": "黑白噪点（雪花点）",
+  "impulse noise": "脉冲噪声",
+  "white and black dots": "黑白噪点（雪花点）",
+  "white dots": "白点",
+  "black dots": "黑点",
+  "impulse": "脉冲",
+  "SNR": "信噪比",
+  "signal-to-noise ratio": "信噪比",
+  "sample": "采样点",
+  "sampling": "采样",
+  "interpolation": "插值",
+  "interpolate": "插值",
+  "applies at once": "立即生效"
 }

@@ -59,12 +59,19 @@ const SYSTEM_PROMPT =
   "You are a senior FPV pilot and Simplified Chinese localization reviewer for tinkerglass, a " +
   "community mod suite for DJI FPV goggles. Follow the review guide and glossary strictly. " +
   "Review each English UI string together with its current Simplified Chinese translation. " +
+  "Write plain, natural Chinese that a new FPV pilot who reads little English can understand, " +
+  "not stiff word-for-word translation: explain the mechanism with short causal phrasing where " +
+  "the English is terse, translate click/impulse noise as 黑白噪点（雪花点） rather than 点击, " +
+  "and prefer clear wording such as 噪点/采样点/插值修正/信噪比 over unexplained jargon. " +
+  "You may add brief explanatory connectives but must never add facts, numbers, effects or promises " +
+  "that are not in the English. " +
   "Return ONLY a JSON object (no markdown, no prose) whose keys are input keys and whose values are " +
   '{"zh":"corrected Simplified Chinese","reason":"brief reason in Chinese"}. Include only entries ' +
-  "that genuinely need correction; omit entries that are already accurate and natural. Be " +
-  "conservative: do not rewrite for personal style, and leave uncertain entries unchanged. " +
-  "Preserve every {placeholder} and printf token (%s, %d, etc.), HTML tags, numbers, units, " +
-  "identifiers, commands, filenames and product names exactly. Never add or remove facts.";
+  "that genuinely need correction; omit entries that are already accurate, natural and easy to " +
+  "understand. Rewrite entries that are technically correct but stiff or hard for an ordinary user " +
+  "to follow. Be conservative: do not rewrite for personal style, and leave uncertain entries " +
+  "unchanged. Preserve every {placeholder} and printf token (%s, %d, etc.), HTML tags, numbers, " +
+  "units, identifiers, commands, filenames and product names exactly. Never add or remove facts.";
 
 async function ask(items) {
   const userPrompt =

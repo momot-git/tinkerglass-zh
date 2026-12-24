@@ -72,21 +72,21 @@
     },
     "mods/analog/mod.json:config.channel_filter.help": {
       "en": "All four antennas: a 6 MHz low-pass on the combined signal before its phase is taken. On recordings of a weak link about 1 dB less noise, the finest detail a little softer. Applies at once.",
-      "zh": "全部四根天线：在提取相位之前对合并信号施加 6 MHz 低通滤波。在弱链路录制中噪声约降低 1 dB，最精细的细节略微变柔和。立即生效。",
-      "status": "draft",
+      "zh": "四根天线合并接收：合并后的信号在提取相位之前，先经过一个 6 MHz 低通滤波。在弱信号录制样本中，噪声大约降低 1 dB，但最精细的细节会稍微变柔和。该效果即时生效。",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.channel_filter.label": {
       "en": "Channel filter",
       "zh": "信道滤波器",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.click_filter.help": {
       "en": "White and black dots of a weak signal. Single samples: a sample of frequency far from both neighbours is replaced. Phase impulses: a sample of phase thrown off and back goes midway; on recordings of a weak link about 2.5 dB better. Applies at once.",
-      "zh": "弱信号中的白点和黑点。单采样：频率远离两侧相邻采样的采样点会被替换。相位脉冲：相位偏离后又返回的采样点取中间值；在弱链路录制中约改善 2.5 dB。立即生效。",
+      "zh": "弱信号带来的黑白噪点（雪花点）处理。单点采样修正：若某个频点采样值和前后相邻采样差异过大，就对它做替换。相位脉冲修复：针对相位突然跳变再复原的采样点，将其插值修正到中间值；弱信号录制测试中，信噪比大约提升 2.5 dB。效果即时生效。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"

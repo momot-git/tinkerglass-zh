@@ -23,8 +23,8 @@
     },
     "mods/screencast/mod.json:config.discovery.help": {
       "en": "Answer tg screencast --discover on the network link. Takes effect without restarting the bridge.",
-      "zh": "响应网络链路上的 tg screencast --discover。无需重启桥接即可生效。",
-      "status": "approved",
+      "zh": "在网络链路上响应 tg screencast --discover 的发现请求。无需重启桥接即可生效。",
+      "status": "draft",
       "source": "mods/screencast/mod.json",
       "kind": "json"
     },
@@ -37,8 +37,8 @@
     },
     "mods/screencast/mod.json:config.port.help": {
       "en": "TCP port of the stream on the network link, 1 to 65535. An active bridge switches listeners without interrupting its viewer.",
-      "zh": "网络链路上串流的 TCP 端口，范围 1 到 65535。正在运行的桥接会切换监听端口，不会中断当前观看者。",
-      "status": "approved",
+      "zh": "网络链路上串流使用的 TCP 端口，范围 1 到 65535。桥接正在运行时切换监听端口，不会中断当前观看者。",
+      "status": "draft",
       "source": "mods/screencast/mod.json",
       "kind": "json"
     },
@@ -65,8 +65,8 @@
     },
     "mods/screencast/mod.json:home.hint": {
       "en": "Switch it on to stream to a PC",
-      "zh": "开启后可串流到电脑",
-      "status": "approved",
+      "zh": "开启后即可串流到电脑",
+      "status": "draft",
       "source": "mods/screencast/mod.json",
       "kind": "json"
     },
@@ -93,8 +93,8 @@
     },
     "mods/screencast/mod.json:menu[0].subtitle": {
       "en": "Stream to a PC over USB or the network (see Network)",
-      "zh": "通过 USB 或网络串流到电脑（见“网络”）",
-      "status": "approved",
+      "zh": "通过 USB 或网络串流到电脑（见“网络”模组）",
+      "status": "draft",
       "source": "mods/screencast/mod.json",
       "kind": "json"
     },
@@ -114,8 +114,8 @@
     },
     "mods/screencast/web/cast.ts#ts#1a56a3fd12ae": {
       "en": "the Screen Cast bridge sent nothing for {seconds} s",
-      "zh": "Screen Cast 桥接已 {seconds} 秒没有任何消息",
-      "status": "approved",
+      "zh": "Screen Cast 桥接已 {seconds} 秒没有发送任何数据",
+      "status": "draft",
       "source": "mods/screencast/web/cast.ts",
       "kind": "ts"
     },
@@ -142,8 +142,8 @@
     },
     "mods/screencast/web/cast.ts#ts#8eea0f0b669b": {
       "en": "the Screen Cast bridge did not answer on the {where}",
-      "zh": "Screen Cast 桥接未在{where}上应答",
-      "status": "approved",
+      "zh": "Screen Cast 桥接未在{where}上响应",
+      "status": "draft",
       "source": "mods/screencast/web/cast.ts",
       "kind": "ts"
     },
@@ -163,8 +163,8 @@
     },
     "mods/screencast/web/cast.ts#ts#ef4373f471e3": {
       "en": "link stream",
-      "zh": "链路流",
-      "status": "approved",
+      "zh": "链路串流",
+      "status": "draft",
       "source": "mods/screencast/web/cast.ts",
       "kind": "ts"
     },
@@ -177,8 +177,8 @@
     },
     "mods/screencast/web/CastHealth.svelte#svelte#01c0f2676c23": {
       "en": "the bridge's time stamp to the picture on this page; encoder and display not included",
-      "zh": "从桥接时间戳到本页显示画面的时间；不含编码和显示",
-      "status": "approved",
+      "zh": "从桥接时间戳到本页画面的时间；不含编码和显示",
+      "status": "draft",
       "source": "mods/screencast/web/CastHealth.svelte",
       "kind": "svelte"
     },
@@ -289,8 +289,8 @@
     },
     "mods/screencast/web/CastHealth.svelte#svelte#9bbcf319e83b": {
       "en": ", {count} here",
-      "zh": "，本端 {count}",
-      "status": "approved",
+      "zh": "，本端 {count} 帧",
+      "status": "draft",
       "source": "mods/screencast/web/CastHealth.svelte",
       "kind": "svelte"
     },
@@ -331,8 +331,8 @@
     },
     "mods/screencast/web/CastHealth.svelte#svelte#d80395df8296": {
       "en": "USB round trip",
-      "zh": "USB 往返",
-      "status": "approved",
+      "zh": "USB 往返延迟",
+      "status": "draft",
       "source": "mods/screencast/web/CastHealth.svelte",
       "kind": "svelte"
     },
@@ -380,8 +380,8 @@
     },
     "mods/screencast/web/health.ts#ts#1867124102d3": {
       "en": "stalled",
-      "zh": "卡顿",
-      "status": "approved",
+      "zh": "卡住",
+      "status": "draft",
       "source": "mods/screencast/web/health.ts",
       "kind": "ts"
     },
@@ -394,15 +394,15 @@
     },
     "mods/screencast/web/health.ts#ts#36b9513c3fba": {
       "en": "bridge made {inFrames} sent {sent} dropped {count} queued {queue}",
-      "zh": "桥接生成 {inFrames}，发送 {sent}，丢弃 {count}，排队 {queue}",
-      "status": "approved",
+      "zh": "桥接生成 {inFrames} 帧，发送 {sent} 帧，丢弃 {count} 帧，排队 {queue} 帧",
+      "status": "draft",
       "source": "mods/screencast/web/health.ts",
       "kind": "ts"
     },
     "mods/screencast/web/health.ts#ts#538fc2b33506": {
       "en": "frames {minBytes}/{avgBytes}/{maxBytes}",
-      "zh": "帧 {minBytes}/{avgBytes}/{maxBytes}",
-      "status": "approved",
+      "zh": "帧大小 {minBytes}/{avgBytes}/{maxBytes}",
+      "status": "draft",
       "source": "mods/screencast/web/health.ts",
       "kind": "ts"
     },
@@ -415,8 +415,8 @@
     },
     "mods/screencast/web/health.ts#ts#626a51a15769": {
       "en": "link {value} ms",
-      "zh": "链路 {value} ms",
-      "status": "approved",
+      "zh": "链路延迟 {value} ms",
+      "status": "draft",
       "source": "mods/screencast/web/health.ts",
       "kind": "ts"
     },
@@ -513,8 +513,8 @@
     },
     "mods/screencast/web/LegacyPanel.svelte#svelte#4330c92da871": {
       "en": "The drone's own camera picture, without OSD or menus, as raw frames (USB 2.0 carries 720×540 at about 28 fps or the full 1440×1080 at about 10).",
-      "zh": "无人机相机的原始画面，不含 OSD 或菜单（USB 2.0 大约能承载 720×540 @ 28 fps，或完整的 1440×1080 @ 10 fps）。",
-      "status": "approved",
+      "zh": "无人机相机自身的画面，不含 OSD 或菜单，以原始帧输出（USB 2.0 大约能承载 720×540 @ 28 fps，或完整的 1440×1080 @ 10 fps）。",
+      "status": "draft",
       "source": "mods/screencast/web/LegacyPanel.svelte",
       "kind": "svelte"
     },
@@ -569,8 +569,8 @@
     },
     "mods/screencast/web/LegacyPanel.svelte#svelte#96649b656d7b": {
       "en": "This update changed the USB layout; the goggles still run the previous USB rules until they restart.",
-      "zh": "此次更新更改了 USB 布局；在眼镜重启之前，仍会沿用旧的 USB 规则。",
-      "status": "approved",
+      "zh": "此次更新更改了 USB 布局；眼镜重启前仍会沿用旧的 USB 规则。",
+      "status": "draft",
       "source": "mods/screencast/web/LegacyPanel.svelte",
       "kind": "svelte"
     },
@@ -583,8 +583,8 @@
     },
     "mods/screencast/web/LegacyPanel.svelte#svelte#b2883435099a": {
       "en": "The encoder is DJI's (H.264 High, 20 Mbit/s cap, a key frame every 30 frames) and runs for the phone app whether or not anyone watches. Nothing outside the media service can change its bitrate, key-frame interval or size, so this panel has no controls for them.",
-      "zh": "编码器由 DJI 提供（H.264 High、上限 20 Mbit/s、每 30 帧一个关键帧），无论是否有人观看，它都一直在为手机应用运行。媒体服务之外无法更改其码率、关键帧间隔或尺寸，因此本面板没有这些控制项。",
-      "status": "approved",
+      "zh": "编码器由 DJI 提供（H.264 High、码率上限 20 Mbit/s、每 30 帧一个关键帧），无论有没有人观看，它都会一直为手机应用运行。媒体服务之外无法更改它的码率、关键帧间隔或尺寸，所以本面板没有这些控制项。",
+      "status": "draft",
       "source": "mods/screencast/web/LegacyPanel.svelte",
       "kind": "svelte"
     },
@@ -597,8 +597,8 @@
     },
     "mods/screencast/web/LegacyPanel.svelte#svelte#c011da9a1979": {
       "en": "Drone camera (no OSD, raw)",
-      "zh": "无人机相机（无 OSD，原始）",
-      "status": "approved",
+      "zh": "无人机相机（无 OSD，原始画面）",
+      "status": "draft",
       "source": "mods/screencast/web/LegacyPanel.svelte",
       "kind": "svelte"
     },
@@ -618,15 +618,15 @@
     },
     "mods/screencast/web/LegacyPanel.svelte#svelte#ddf4084ebbc4": {
       "en": "Switch USB for PC apps",
-      "zh": "切换 USB 供 PC 应用使用",
-      "status": "approved",
+      "zh": "切换 USB 模式供 PC 应用使用",
+      "status": "draft",
       "source": "mods/screencast/web/LegacyPanel.svelte",
       "kind": "svelte"
     },
     "mods/screencast/web/LegacyPanel.svelte#svelte#e29460231731": {
       "en": "The goggles' video",
-      "zh": "眼镜视频",
-      "status": "approved",
+      "zh": "眼镜的画面",
+      "status": "draft",
       "source": "mods/screencast/web/LegacyPanel.svelte",
       "kind": "svelte"
     },
@@ -709,8 +709,8 @@
     },
     "mods/screencast/web/wire.ts#ts#a9a258915fee": {
       "en": "bogus record length {n}",
-      "zh": "记录长度异常 {n}",
-      "status": "approved",
+      "zh": "记录长度无效 {n}",
+      "status": "draft",
       "source": "mods/screencast/web/wire.ts",
       "kind": "ts"
     }

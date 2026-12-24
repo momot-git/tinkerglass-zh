@@ -9,8 +9,8 @@
   "strings": {
     "mods/analog/mod.json:config.antennas.help": {
       "en": "All four antennas combined on the goggles, the best two, or the best one alone. Simulated: about 6 dB less noise with four equal antennas (3 dB with two), nothing lost when some are weak. The picture starts again within a second.",
-      "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或是仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。画面可以在一秒内恢复",
-      "status": "approved",
+      "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或是仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。画面会在一秒内恢复。",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -44,8 +44,8 @@
     },
     "mods/analog/mod.json:config.bandwidth.help": {
       "en": "20 MHz keeps more colour and less grain on a weak link. 10 MHz leaves the radio more spare time. The picture starts again within a second.",
-      "zh": "弱信号环境下，20 MHz 带宽能保留更多色彩、画面噪点更少；10 MHz 带宽则会给射频留出更多富余处理余量。画面可在一秒内恢复。",
-      "status": "approved",
+      "zh": "弱信号环境下，20 MHz 带宽能保留更多色彩、画面噪点更少；10 MHz 带宽则会给射频留出更多空闲时间。画面会在一秒内恢复。",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -72,8 +72,8 @@
     },
     "mods/analog/mod.json:config.channel_filter.help": {
       "en": "All four antennas: a 6 MHz low-pass on the combined signal before its phase is taken. On recordings of a weak link about 1 dB less noise, the finest detail a little softer. Applies at once.",
-      "zh": "四根天线合并接收：合并后的信号在提取相位之前，先经过一个 6 MHz 低通滤波。在弱信号录制样本中，噪声大约降低 1 dB，但最精细的细节会稍微变柔和。该效果即时生效。",
-      "status": "approved",
+      "zh": "四根天线合并接收：合并后的信号在提取相位之前，先经过一个 6 MHz 低通滤波。在弱信号录制样本中，噪声大约降低 1 dB，但最精细的细节会稍微变柔和。效果即时生效。",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -93,8 +93,8 @@
     },
     "mods/analog/mod.json:config.click_filter.label": {
       "en": "Click filter",
-      "zh": "点状噪声滤波器",
-      "status": "approved",
+      "zh": "黑白噪点滤波器",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -107,8 +107,8 @@
     },
     "mods/analog/mod.json:config.click_filter.options[1]": {
       "en": "Single samples",
-      "zh": "单采样",
-      "status": "approved",
+      "zh": "单采样点",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -345,8 +345,8 @@
     },
     "mods/analog/mod.json:description": {
       "en": "Analog video without a receiver module: the goggles' own O4 radio receives it. All four antennas are combined on the goggles (maximum-ratio combining), so the picture holds up better on a weak link; the 20 MHz bandwidth gives more colour and less grain. A band search lists the active channels. ANALOG is one more aircraft in the stock Select Aircraft menu; recording, the Album and switching back to O4 work as usual. Push the joystick up for a quick bar with band, channel and signal. Beta: Goggles 3 with firmware 01.00.1600 only.",
-      "zh": "无需外接接收模块即可接收模拟图传：眼镜本身的 O4 无线模块负责接收模拟信号。眼镜的四根天线做合并接收（最大比合并），信号差的时候画面稳定性更好；20 MHz 带宽带来更丰富的色彩、更少噪点。频段搜索可以列出当前可用频道。\n在原生的机型选择菜单里会多出一项「ANALOG（模拟）」；录像、相册、切回 O4 数字图传都可以正常使用。向上推摇杆，会弹出快捷状态栏，显示频段、频道与信号强度。\n测试版限制：仅 Goggles 3、固件版本 01.00.1600 支持该功能。",
-      "status": "approved",
+      "zh": "无需外接接收模块即可接收模拟图传：眼镜本身的 O4 无线模块负责接收模拟信号。眼镜的四根天线做合并接收（最大比合并），信号差的时候画面稳定性更好；20 MHz 带宽带来更丰富的色彩、更少噪点。频段搜索可以列出当前可用频道。\n在原厂的选择飞行器菜单里会多出一项「ANALOG（模拟）」；录像、相册、切回 O4 数字图传都可以正常使用。向上推摇杆，会弹出快捷栏，显示频段、频道与信号强度。\n测试版限制：仅 Goggles 3、固件版本 01.00.1600 支持该功能。",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -394,8 +394,8 @@
     },
     "mods/analog/mod.json:menu[0].subtitle": {
       "en": "Tune the analog radio, search the band",
-      "zh": "模拟图传搜频、对频",
-      "status": "approved",
+      "zh": "调节模拟图传频率，搜索频段",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },

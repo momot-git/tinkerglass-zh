@@ -72,8 +72,8 @@
     },
     "mods/aircraft_list/mod.json:config.show_289.help": {
       "en": "DJI's list names this row DJI Avata; it is the aircraft type the firmware calls DJI Neo 3.",
-      "zh": "DJI 的列表将此行命名为 DJI Avata；但固件名称是DJI Neo 3 。",
-      "status": "approved",
+      "zh": "DJI 的列表把这一行叫作 DJI Avata；它其实是固件中称为 DJI Neo 3 的飞行器类型。",
+      "status": "draft",
       "source": "mods/aircraft_list/mod.json",
       "kind": "json"
     },
@@ -86,8 +86,8 @@
     },
     "mods/aircraft_list/mod.json:description": {
       "en": "Each aircraft in the list has a switch (More → tinkerglass → Mods → Aircraft List); switch it off and the row is no longer shown. Only the list changes: the goggles still pair with and switch to every aircraft, from the remote controller too, and the aircraft the list marks as selected stays in it even when it is switched off (while Analog is on, ANALOG is the one marked; with every aircraft off, the selected one stays). Rows other mods add, like Analog's ANALOG, stay too. Changes apply the next time the list opens.",
-      "zh": "列表中的每架飞行器都有一个开关（更多 → tinkerglass → 模组 → 飞行器列表）；将其关闭后，该行将不再显示。仅列表发生变化：眼镜仍会与每架飞行器配对并切换，遥控器上也是如此，并且列表标记为已选中的飞行器即使被关闭也会保留在列表中（当 Analog 开启时，标记的是 ANALOG；当所有飞行器都关闭时，选中的那架会保留）。其他模组添加的行（如 Analog 的 ANALOG）也会保留。更改将在下次打开列表时生效。",
-      "status": "approved",
+      "zh": "列表中的每架飞行器都有一个开关（更多 → tinkerglass → 模组 → 飞行器列表）；关闭后，该行就不再显示。这里只改变列表：眼镜仍会与每架飞行器配对并切换，用遥控器操作也一样；列表标记为已选中的飞行器即使被关闭也会保留（Analog 开启时，标记的是 ANALOG；所有飞行器都关闭时，选中的那架会保留）。其他模组添加的行（如 Analog 的 ANALOG）也会保留。更改在下次打开列表时生效。",
+      "status": "draft",
       "source": "mods/aircraft_list/mod.json",
       "kind": "json"
     },
@@ -100,8 +100,8 @@
     },
     "mods/aircraft_list/mod.json:summary": {
       "en": "Hide aircraft you don't fly from the goggles' Select Aircraft list.",
-      "zh": "从眼镜的“选择飞行器”列表中隐藏您不飞的飞行器。",
-      "status": "approved",
+      "zh": "从眼镜的“选择飞行器”列表中隐藏你不飞的飞行器。",
+      "status": "draft",
       "source": "mods/aircraft_list/mod.json",
       "kind": "json"
     }

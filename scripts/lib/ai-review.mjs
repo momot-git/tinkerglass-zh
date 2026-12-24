@@ -1,6 +1,9 @@
 import { samePlaceholders } from "./common.mjs";
 
-/** Entries the AI reviewer may touch: drafts and stale translations, never human-approved text. */
+/**
+ * Entries the AI reviewer may touch: by default drafts and stale translations only. Callers can
+ * pass ["approved"] explicitly when the user asked to re-review approved text too.
+ */
 export function collectReviewEntries(catalog, statuses = ["draft", "needs-review"]) {
   return Object.entries(catalog.strings || {}).filter(
     ([, v]) => statuses.includes(v.status) && typeof v.zh === "string" && v.zh.trim(),
@@ -14,8 +17,8 @@ export function extractJson(text) {
 
 /**
  * Apply one model result map to a batch. A suggestion is accepted only when it is a non-empty
- * string with the same placeholders and does not add HTML markup. Status is intentionally left
- * unchanged: an AI fix is still a draft until a human approves it.
+ * string with the same placeholders and does not add HTML markup. A draft stays draft; an
+ * approved entry the AI changes goes back to draft so the human confirms the new wording.
  */
 export function applySuggestions(catalog, batch, result) {
   const fixes = [];
@@ -44,8 +47,10 @@ export function applySuggestions(catalog, batch, result) {
       continue;
     }
     const before = entry.zh;
+    const wasApproved = entry.status === "approved";
     entry.zh = zh;
-    fixes.push({ key, en: entry.en, before, after: zh, reason });
+    if (wasApproved) entry.status = "draft";
+    fixes.push({ key, en: entry.en, before, after: zh, reason, reopened: wasApproved });
   }
   return { fixes, invalid, unchanged };
 }

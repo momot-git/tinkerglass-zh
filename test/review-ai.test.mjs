@@ -47,6 +47,25 @@ test("applySuggestions fixes drafts but never changes status or approved entries
   assert.equal(catalog.strings.approved.zh, "装弹");
 });
 
+test("collectReviewEntries can include approved entries and a changed approval reopens as draft", () => {
+  const catalog = {
+    strings: {
+      approved: { en: "White and black dots", zh: "白黑点", status: "approved" },
+      draft: { en: "Link quality", zh: "链路质量", status: "draft" },
+    },
+  };
+  const batch = collectReviewEntries(catalog, ["approved"]);
+  assert.deepEqual(batch.map(([key]) => key), ["approved"]);
+  const applied = applySuggestions(catalog, batch, {
+    approved: { zh: "弱信号里的黑白噪点（雪花点）", reason: "更易懂" },
+  });
+  assert.equal(applied.fixes.length, 1);
+  assert.equal(applied.fixes[0].reopened, true);
+  assert.equal(catalog.strings.approved.zh, "弱信号里的黑白噪点（雪花点）");
+  assert.equal(catalog.strings.approved.status, "draft");
+  assert.equal(catalog.strings.draft.status, "draft");
+});
+
 test("applySuggestions rejects placeholder changes, added HTML and empty suggestions", () => {
   const catalog = {
     strings: {

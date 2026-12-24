@@ -22,6 +22,8 @@ if (help) {
       "",
       "Options:",
       "  --mod=<id>       Only review one mod (repeatable or comma-separated)",
+      "  --status=<list>  Only review these statuses (default draft,needs-review; use approved)",
+      "  --include-approved  Also review approved entries (changed ones return to draft)",
       "  --batch=<n>      Entries per API request (default 20)",
       "  --dry-run        Print/report proposed fixes without writing catalogs",
       "  --help           Show this help",
@@ -34,6 +36,22 @@ if (help) {
 }
 
 const dryRun = args.includes("--dry-run");
+const statusArg = args.find((a) => a.startsWith("--status="));
+const includeApproved = args.includes("--include-approved");
+const statuses = statusArg
+  ? statusArg
+      .slice("--status=".length)
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+  : includeApproved
+    ? ["draft", "needs-review", "approved"]
+    : ["draft", "needs-review"];
+for (const status of statuses) {
+  if (!["draft", "needs-review", "approved", "missing"].includes(status)) {
+    console.warn(`[review-ai] warning: unknown status ${status}`);
+  }
+}
 const batchArg = args.find((a) => a.startsWith("--batch="));
 const batchSize = Math.max(1, Math.min(40, Number.parseInt(batchArg?.split("=")[1] || "20", 10) || 20));
 const requestedMods = new Set(
@@ -119,7 +137,7 @@ for (const id of ids) {
   const catalogFile = path.join(ROOT, "mods", id, "zh-CN.json");
   const catalog = readJson(catalogFile, null);
   if (!catalog) continue;
-  const eligible = collectReviewEntries(catalog);
+  const eligible = collectReviewEntries(catalog, statuses);
   const original = new Map(eligible.map(([key, v]) => [key, { zh: v.zh, status: v.status }]));
   const stats = {
     eligible: eligible.length,
@@ -174,6 +192,10 @@ for (const id of ids) {
           continue;
         }
         current.zh = fix.after;
+        if (current.status === "approved") {
+          current.status = "draft";
+          fix.reopened = true;
+        }
         applied++;
       }
       stats.fixed = applied;

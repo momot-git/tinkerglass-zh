@@ -10,28 +10,28 @@
     "mods/crashtest/mod.json:config.mode.label": {
       "en": "Misbehaviour",
       "zh": "故障行为",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/crashtest/mod.json",
       "kind": "json"
     },
     "mods/crashtest/mod.json:description": {
       "en": "For validating tinkerglass's safety on hardware. Set the mode, restart the mods and check that the goggles return to the stock menu and the app names this mod.",
       "zh": "用于验证 tinkerglass 在硬件上的安全性。设置模式后重启模组，检查眼镜是否返回原厂菜单，以及应用是否显示此模组的名称。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/crashtest/mod.json",
       "kind": "json"
     },
     "mods/crashtest/mod.json:name": {
       "en": "Crash Test",
       "zh": "崩溃测试",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/crashtest/mod.json",
       "kind": "json"
     },
     "mods/crashtest/mod.json:summary": {
       "en": "Crashes or hangs on purpose to test the fallbacks (bench only).",
       "zh": "故意崩溃或挂起以测试回退机制（仅限测试台）。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/crashtest/mod.json",
       "kind": "json"
     }

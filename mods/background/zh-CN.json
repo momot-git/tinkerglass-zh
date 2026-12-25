@@ -10,196 +10,196 @@
     "mods/background/mod.json:config.picture.help": {
       "en": "Shows at once. My picture: the one you upload in the app (DJI's while there is none).",
       "zh": "立即显示。我的图片：你在应用中上传的图片（没有上传时使用 DJI 的图片）。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:config.picture.label": {
       "en": "Background",
       "zh": "背景",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:config.picture.options[1]": {
       "en": "Aurora",
       "zh": "极光",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:config.picture.options[2]": {
       "en": "Stars",
       "zh": "星空",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:config.picture.options[3]": {
       "en": "Contours",
       "zh": "等高线",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:config.picture.options[4]": {
       "en": "My picture",
       "zh": "我的图片",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:config.picture.options[5]": {
       "en": "DJI picture",
       "zh": "DJI 图片",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:data.image.help": {
       "en": "Any picture; it is scaled to 1920×1080 in the browser. Uploading chooses My picture as the background.",
       "zh": "任意图片；会在浏览器中缩放至 1920×1080。上传后会选择“我的图片”作为背景。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:data.image.label": {
       "en": "Background picture",
       "zh": "背景图片",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:description": {
       "en": "Choose the home screen background on the goggles (More → tinkerglass → Mods → Background): the tinkerglass mark on contour lines, Aurora, Stars or Contours, all dark and quiet behind the menus, shipped as pictures with the mod; your own picture (pick it in the app, it is converted to a 1920×1080 JPEG in the browser); or DJI's. The stock pictures stay untouched.",
-      "zh": "在眼镜上选择主屏幕背景（更多 → tinkerglass → 模组 → 背景）：等高线上的 tinkerglass 标记、极光、星空或等高线，均以图片形式随模组提供，在菜单后方显得深暗而安静；也可以使用你自己的图片（在应用中选择，会在浏览器中转换为 1920×1080 的 JPEG），或 DJI 的图片。原厂图片保持不变。",
-      "status": "draft",
+      "zh": "在眼镜里选择主屏幕背景（路径：更多 → tinkerglass → 模组 → 背景）：\n可选：带轮廓线的 tinkerglass 标识、极光、星空、轮廓线。这些都偏暗，不会干扰菜单，是模组自带图片；\n也可以用自己的图片（在 App 里选择，浏览器端会自动转为 1920×1080 的 JPEG）；或是大疆原版背景。\n原厂图片不会被改动。",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:name": {
       "en": "Background",
       "zh": "背景",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/mod.json:summary": {
       "en": "A calm background for the home screen, drawn on the goggles, or your own picture.",
-      "zh": "为主屏幕提供平静的背景，由眼镜绘制，或使用你自己的图片。",
-      "status": "draft",
+      "zh": "为主界面提供柔和安静的背景，可由眼镜实时渲染生成，也可以使用自定义图片。",
+      "status": "approved",
       "source": "mods/background/mod.json",
       "kind": "json"
     },
     "mods/background/web/image.ts#ts#554ed6c4e64c": {
       "en": "cannot load image",
       "zh": "无法加载图片",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/image.ts",
       "kind": "ts"
     },
     "mods/background/web/image.ts#ts#e0e090f169d8": {
       "en": "JPEG encode failed",
       "zh": "JPEG 编码失败",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/image.ts",
       "kind": "ts"
     },
     "mods/background/web/image.ts#ts#f68fac75d4c8": {
       "en": "no canvas 2d context",
       "zh": "没有 canvas 2d 上下文",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/image.ts",
       "kind": "ts"
     },
     "mods/background/web/main.ts#ts#656f2e2f44dd": {
       "en": "panel root missing",
       "zh": "缺少面板根节点",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/main.ts",
       "kind": "ts"
     },
     "mods/background/web/main.ts#ts#789151ad5657": {
       "en": "Panel failed: {error}",
       "zh": "面板失败：{error}",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/main.ts",
       "kind": "ts"
     },
     "mods/background/web/Panel.svelte#svelte#081ae3fdc403": {
       "en": "Custom",
       "zh": "自定义",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#0b4193c5fc38": {
       "en": "Scaling",
       "zh": "缩放",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#19a0a0c2c5ee": {
       "en": "Upload another picture",
       "zh": "上传另一张图片",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#2c702b7f705f": {
       "en": "DJI",
       "zh": "DJI",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#32819089c37a": {
       "en": "Delete it",
       "zh": "删除",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#64dd60fe1a04": {
       "en": "Background",
       "zh": "背景",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#7aec9744ba15": {
       "en": "fill",
       "zh": "填充",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#8cbe8c968ee8": {
       "en": "DJI picture",
       "zh": "DJI 图片",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#9c20b9ba55a2": {
       "en": "fit",
       "zh": "适应",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#a2c16fc1cf20": {
       "en": "Shows on the goggles at once. Also chosen there: More → tinkerglass → Mods → Background.",
       "zh": "立即在眼镜上显示。也可在眼镜上选择：更多 → tinkerglass → 模组 → 背景。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/background/web/Panel.svelte#svelte#f082073cb699": {
       "en": "My picture",
       "zh": "我的图片",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/background/web/Panel.svelte",
       "kind": "svelte"
     }

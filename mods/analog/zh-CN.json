@@ -10,7 +10,7 @@
     "mods/analog/mod.json:config.antennas.help": {
       "en": "All four antennas combined on the goggles, the best two, or the best one alone. Simulated: about 6 dB less noise with four equal antennas (3 dB with two), nothing lost when some are weak. The picture starts again within a second.",
       "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或是仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。画面会在一秒内恢复。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -45,7 +45,7 @@
     "mods/analog/mod.json:config.bandwidth.help": {
       "en": "20 MHz keeps more colour and less grain on a weak link. 10 MHz leaves the radio more spare time. The picture starts again within a second.",
       "zh": "弱信号环境下，20 MHz 带宽能保留更多色彩、画面噪点更少；10 MHz 带宽则会给射频留出更多空闲时间。画面会在一秒内恢复。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -73,7 +73,7 @@
     "mods/analog/mod.json:config.channel_filter.help": {
       "en": "All four antennas: a 6 MHz low-pass on the combined signal before its phase is taken. On recordings of a weak link about 1 dB less noise, the finest detail a little softer. Applies at once.",
       "zh": "四根天线合并接收：合并后的信号在提取相位之前，先经过一个 6 MHz 低通滤波。在弱信号录制样本中，噪声大约降低 1 dB，但最精细的细节会稍微变柔和。效果即时生效。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -94,7 +94,7 @@
     "mods/analog/mod.json:config.click_filter.label": {
       "en": "Click filter",
       "zh": "黑白噪点滤波器",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -108,7 +108,7 @@
     "mods/analog/mod.json:config.click_filter.options[1]": {
       "en": "Single samples",
       "zh": "单采样点",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -122,63 +122,63 @@
     "mods/analog/mod.json:config.cp_offload.help": {
       "en": "All four antennas: offloads 4-antenna combining onto the radio's idle 624 MHz CP core, which leaves the goggles' own cores more idle. The picture has the same quality and comes a little later (estimated under 1 ms). Falls back automatically if unavailable. The picture starts again within a second.",
       "zh": "全部四根天线：把四天线合并处理交给射频芯片空闲的 624 MHz CP 核心，让眼镜自身的核心更空闲。画面质量不变，但会稍晚一点到达（估计低于 1 ms）。不可用时自动回退。画面会在一秒内重新开始。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.cp_offload.label": {
       "en": "CP offload",
       "zh": "CP 卸载",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hold_lost_lines.help": {
       "en": "Lines with nothing of the picture left (the signal gone for a moment) show the frame before's, for up to two frames. Applies at once.",
       "zh": "画面内容完全丢失的行（信号短暂消失时）会显示前一帧的内容，最多持续两帧。立即生效。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hold_lost_lines.label": {
       "en": "Hold lost lines",
       "zh": "保持丢失行",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_side.help": {
       "en": "Antennas, channel, signal level and goggles battery. Green, amber and red say how well the picture holds. Center draws a slim single-row strip at the top or bottom edge (top center by default); Right and Left sit in the 4:3 side bars. Hides under DJI's menus and the quick bar, takes no button, and is in recordings.",
       "zh": "显示天线、频道、信号强度和眼镜电池。绿色、琥珀色和红色表示画面稳定程度。选“居中”时，会在顶部或底部边缘绘制一条细长的单行条带（默认顶部居中）；选“右侧”和“左侧”时，则位于 4:3 侧边栏中。在 DJI 菜单和快捷栏下会隐藏，不占用按键，并会出现在录制中。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_side.label": {
       "en": "Reception HUD",
       "zh": "接收 HUD",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_side.options[0]": {
       "en": "Center",
       "zh": "居中",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_side.options[1]": {
       "en": "Right",
       "zh": "右侧",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_side.options[2]": {
       "en": "Left",
       "zh": "左侧",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -192,161 +192,161 @@
     "mods/analog/mod.json:config.hud_size.help": {
       "en": "The reception HUD's size.",
       "zh": "接收 HUD 的大小。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_size.label": {
       "en": "HUD size",
       "zh": "HUD 大小",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_size.options[0]": {
       "en": "Small",
       "zh": "小",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_size.options[1]": {
       "en": "Medium",
       "zh": "中",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_size.options[2]": {
       "en": "Large",
       "zh": "大",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_size.options[3]": {
       "en": "Extra large",
       "zh": "特大",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_vpos.help": {
       "en": "Top, Middle or Bottom of the side bars with Left and Right. With Center: the bottom edge with Bottom, else the top.",
-      "zh": "配合“左侧”和“右侧”使用时，决定侧边栏中的顶部、中部或底部位置。选“居中”时：选“底部”则位于下边缘，否则位于顶部。",
-      "status": "draft",
+      "zh": "侧边栏可选上、中、下位置，配合左侧、右侧使用。\n居中时：若指定底部，则按底边对齐；否则按顶边对齐。",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_vpos.label": {
       "en": "HUD position",
       "zh": "HUD 位置",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_vpos.options[0]": {
       "en": "Top",
       "zh": "顶部",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_vpos.options[1]": {
       "en": "Middle",
       "zh": "中部",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.hud_vpos.options[2]": {
       "en": "Bottom",
       "zh": "底部",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.picture_shape.help": {
       "en": "4:3 fills 1440x1080; 16:9 fills the whole width for a wide camera. Native 2x centres 1280x960 with doubled pixels across and exact 2x NTSC height (4:3 on PAL), keeping the OSD crisp. The picture starts again a second or two later.",
       "zh": "4:3 会填满 1440x1080；16:9 则适合宽幅摄像头，填满整个宽度。原生 2x 会居中显示 1280x960，横向像素加倍，NTSC 高度精确为 2x（PAL 为 4:3），同时保持 OSD 清晰。画面会在一两秒后重新开始。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.picture_shape.label": {
       "en": "Picture shape",
       "zh": "画面形状",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.picture_shape.options[2]": {
       "en": "Native 2x",
       "zh": "原生 2x",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.search_on_open.help": {
       "en": "In analog mode, opening the channel list searches the band by itself when the last search is old or found no video. Never while a picture is on air, and a search stops the picture. In O4 mode only the very first entry searches.",
       "zh": "在模拟模式下，打开频道列表时，如果上次搜索已过时或没找到视频，就会自动搜索频段。画面正在播放时绝不会搜索，而且搜索会中断画面。在 O4 模式下，只有第一次进入时会搜索。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.search_on_open.label": {
       "en": "Search on open",
       "zh": "打开时搜索",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.steady_black.help": {
       "en": "Each line takes the smoothed black level instead of its own: fewer bright and dark stripes on a weak link. Applies at once.",
       "zh": "每一行都采用平滑后的黑电平，而不是各自的黑电平：弱链路下亮暗条纹更少。立即生效。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.steady_black.label": {
       "en": "Steady black level",
       "zh": "稳定黑电平",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.sync_flywheel.help": {
       "en": "Line and field syncs are taken only where the camera's timing puts them; in noise the picture keeps its place instead of tearing or jumping. Off: any sync pulse is taken. Applies at once.",
       "zh": "只在摄像头时序指定的位置采用行同步和场同步；遇到噪声时，画面会保持原位，不会撕裂或跳动。关闭：采用任何同步脉冲。立即生效。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.sync_flywheel.label": {
       "en": "Sync flywheel",
-      "zh": "同步飞轮",
-      "status": "draft",
+      "zh": "惯性同步",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.temporal_filter.help": {
       "en": "Mixes still parts of the picture with the frame before: less grain. Applies at once.",
       "zh": "把画面中静止的部分与前一帧混合：减少颗粒。立即生效。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:config.temporal_filter.label": {
       "en": "Temporal filter",
       "zh": "时域滤波",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
     "mods/analog/mod.json:description": {
       "en": "Analog video without a receiver module: the goggles' own O4 radio receives it. All four antennas are combined on the goggles (maximum-ratio combining), so the picture holds up better on a weak link; the 20 MHz bandwidth gives more colour and less grain. A band search lists the active channels. ANALOG is one more aircraft in the stock Select Aircraft menu; recording, the Album and switching back to O4 work as usual. Push the joystick up for a quick bar with band, channel and signal. Beta: Goggles 3 with firmware 01.00.1600 only.",
       "zh": "无需外接接收模块即可接收模拟图传：眼镜本身的 O4 无线模块负责接收模拟信号。眼镜的四根天线做合并接收（最大比合并），信号差的时候画面稳定性更好；20 MHz 带宽带来更丰富的色彩、更少噪点。频段搜索可以列出当前可用频道。\n在原厂的选择飞行器菜单里会多出一项「ANALOG（模拟）」；录像、相册、切回 O4 数字图传都可以正常使用。向上推摇杆，会弹出快捷栏，显示频段、频道与信号强度。\n测试版限制：仅 Goggles 3、固件版本 01.00.1600 支持该功能。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -360,7 +360,7 @@
     "mods/analog/mod.json:home.hint": {
       "en": "In Select Aircraft, pick ANALOG",
       "zh": "在“选择飞行器”中选择 ANALOG",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -395,7 +395,7 @@
     "mods/analog/mod.json:menu[0].subtitle": {
       "en": "Tune the analog radio, search the band",
       "zh": "调节模拟图传频率，搜索频段",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -423,7 +423,7 @@
     "mods/analog/mod.json:summary": {
       "en": "Analog 5.8 GHz video, received by the goggles' own radio.",
       "zh": "模拟 5.8 GHz 视频，由眼镜自身的射频接收。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/analog/mod.json",
       "kind": "json"
     }

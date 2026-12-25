@@ -10,35 +10,35 @@
     "mods/template/mod.json:config.watch_opens.label": {
       "en": "Log opens of UI pictures",
       "zh": "记录 UI 图片的打开操作",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/template/mod.json",
       "kind": "json"
     },
     "mods/template/mod.json:home.hint": {
       "en": "Start it from the web app",
       "zh": "从网页应用里启动",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/template/mod.json",
       "kind": "json"
     },
     "mods/template/mod.json:home.idle": {
       "en": "Not loaded",
       "zh": "未加载",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/template/mod.json",
       "kind": "json"
     },
     "mods/template/mod.json:name": {
       "en": "Template",
       "zh": "模板",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/template/mod.json",
       "kind": "json"
     },
     "mods/template/mod.json:summary": {
       "en": "Starting point for new mods: a setting, a libc hook, a menu entry and a row on Home.",
       "zh": "新模组的起点：一个设置项、一个 libc 钩子、一个菜单项以及主屏幕上的一行。",
-      "status": "draft",
+      "status": "approved",
       "source": "mods/template/mod.json",
       "kind": "json"
     }

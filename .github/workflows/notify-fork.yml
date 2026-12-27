@@ -17,8 +17,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$TOKEN" ]; then
-            echo "::error::FORK_DISPATCH_TOKEN secret is not configured in tinkerglass-zh"
-            exit 1
+            echo "::notice::FORK_DISPATCH_TOKEN is not configured; skipping fork dispatch."
+            exit 0
           fi
           curl -fsS -X POST \
             -H "Accept: application/vnd.github+json" \

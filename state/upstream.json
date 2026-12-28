@@ -1,7 +1,7 @@
 {
   "repo": "https://github.com/tinkerglass-org/tinkerglass.git",
   "branch": "main",
-  "commit": "2bf589a68ebe3ebdb151653645c7c86cebe62ace",
+  "commit": "965db8e0f1bdfcf77db052e134f747b8fa7cbd3c",
   "mods": {
     "aircraft_list": "a55b086b44df984c69ecb645dbafe2d631853390",
     "analog": "a0fb53dd349fcb69841d3bdab09eb32cdc70c381",

@@ -4,7 +4,7 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/analog",
-    "tree": "a0fb53dd349fcb69841d3bdab09eb32cdc70c381"
+    "tree": "d27d7084e653bde950295f28c700d9483b0e3fd8"
   },
   "strings": {
     "mods/analog/mod.json:config.antennas.help": {

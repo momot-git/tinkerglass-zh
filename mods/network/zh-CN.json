@@ -4,7 +4,7 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/network",
-    "tree": "786304e219a4f459f83b82cb05271051b07928dc"
+    "tree": "f56c2656b76b22fdce5554965dccf55c63af4cd2"
   },
   "strings": {
     "mods/network/mod.json:config.ap_psk.help": {
@@ -266,13 +266,6 @@
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#3035c0e8225d": {
-      "en": "tg screencast --discover",
-      "zh": "tg screencast --discover",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
-      "kind": "svelte"
-    },
     "mods/network/web/LegacyPanel.svelte#svelte#34d8b60fe253": {
       "en": "Hide",
       "zh": "隐藏",
@@ -473,6 +466,13 @@
       "en": "Show",
       "zh": "显示",
       "status": "approved",
+      "source": "mods/network/web/LegacyPanel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/LegacyPanel.svelte#svelte#db45a2b21f3a": {
+      "en": "tg run screencast --discover",
+      "zh": "tg run screencast --discover",
+      "status": "draft",
       "source": "mods/network/web/LegacyPanel.svelte",
       "kind": "svelte"
     },

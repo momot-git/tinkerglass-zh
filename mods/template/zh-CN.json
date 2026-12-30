@@ -4,7 +4,7 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/template",
-    "tree": "32a8a09f3aa45ec4981a0a1e565118ba36d5cbc6"
+    "tree": "a2d2a5e22ccfaef620adb56e078f974dc124072a"
   },
   "strings": {
     "mods/template/mod.json:config.watch_opens.label": {

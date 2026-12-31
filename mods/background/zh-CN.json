@@ -4,7 +4,7 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/background",
-    "tree": "7c11eddb96be7bbdb89729e4a3f1a4335e3ad799"
+    "tree": "91a8324d97db8816d0069a38ede74d9ab06a66c7"
   },
   "strings": {
     "mods/background/mod.json:config.picture.help": {

@@ -9,7 +9,7 @@
   "strings": {
     "mods/analog/mod.json:config.antennas.help": {
       "en": "All four antennas combined on the goggles, the best two, or the best one alone. Simulated: about 6 dB less noise with four equal antennas (3 dB with two), nothing lost when some are weak. With all four and CP offload, the Goggles 3's left and right one each come from the fold-out antenna or the one in the headband, whichever adds more. The picture starts again within a second.",
-      "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或是仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。使用全部四根天线并开启 CP offload 时，Goggles 3 左右两侧各取折叠天线或头带天线中信号更强的一根。画面会在一秒内恢复。",
+      "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。使用全部四根天线并开启 CP offload 时，Goggles 3 左右两侧各取折叠天线或头带天线中信号更强的一根。画面会在一秒内恢复。",
       "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
@@ -429,7 +429,7 @@
     },
     "mods/analog/mod.json:config.power_volume.help": {
       "en": "Loudness of the warning's clicks; 100 % is a stock button click, whatever the Sounds mod is set to. A change plays one click. 0: silent, and then the goggles never switch off.",
-      "zh": "警告咔嗒声的音量；100% 相当于原厂按键声，不受声音模组设置影响。更改时会播放一声咔嗒。0：静音，此时眼镜永不自动关机。",
+      "zh": "警告咔嗒声的音量；100% 相当于原厂按键声，不受声音模组设置影响。更改时会播放一声咔嗒。0：静音，此时眼镜不会自动关机。",
       "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"

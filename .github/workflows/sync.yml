@@ -1,9 +1,7 @@
 name: Sync upstream translation catalogs
 
 on:
-  schedule:
-    # Daily at 03:00 UTC. Change this if you want a different cadence.
-    - cron: "0 3 * * *"
+  # Paused: automatic sync disabled. Run manually from the Actions tab when needed.
   workflow_dispatch:
 
 permissions:

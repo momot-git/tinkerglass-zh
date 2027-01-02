@@ -1,8 +1,8 @@
 name: Notify Chinese mirror
 
 on:
-  push:
-    branches: [main]
+  # Paused: no automatic notification on push.
+  workflow_dispatch:
 
 permissions:
   contents: read

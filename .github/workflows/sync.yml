@@ -28,7 +28,9 @@ jobs:
         with:
           node-version: 24
 
-      - name: Sync upstream mods
+      - name: Sync mod repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync.mjs
 
       - name: Extract translatable strings

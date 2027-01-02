@@ -1,7 +1,48 @@
 {
   "upstream": {
     "repo": "https://github.com/tinkerglass-org/tinkerglass.git",
-    "branch": "main",
-    "paths": ["mods"]
+    "branch": "main"
+  },
+  "mods": {
+    "aircraft_list": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-aircraft-list.git",
+      "branch": "main"
+    },
+    "analog": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-analog.git",
+      "branch": "main"
+    },
+    "background": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-background.git",
+      "branch": "main"
+    },
+    "crashtest": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-crashtest.git",
+      "branch": "main"
+    },
+    "network": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-network.git",
+      "branch": "main"
+    },
+    "osd_fonts": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-osd-fonts.git",
+      "branch": "main"
+    },
+    "pcdisplay": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay.git",
+      "branch": "main"
+    },
+    "screencast": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-screencast.git",
+      "branch": "main"
+    },
+    "sounds": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-sounds.git",
+      "branch": "main"
+    },
+    "template": {
+      "repo": "https://github.com/tinkerglass-org/tinkerglass-mod-template.git",
+      "branch": "main"
+    }
   }
 }

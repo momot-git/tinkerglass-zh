@@ -2,11 +2,11 @@
 
 `tinkerglass-zh` 是 [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) 的 **翻译资源同步仓**。
 
-它跟踪上游 `mods/` 的英文界面文本，抽取、比对、生成待审核的简体中文翻译草稿，并在每次上游变化时自动创建一个可审核的 Pull Request。**这一阶段不包含应用代码补丁，也不会在 CI 中执行上游代码。**
+它跟踪 `tinkerglass-org` 各模组仓库的英文界面文本，抽取、比对、生成待审核的简体中文翻译草稿，并在每次模组仓库变化时自动创建一个可审核的 Pull Request。**这一阶段不包含应用代码补丁，也不会在 CI 中执行上游代码。**
 
 ## 当前范围（Phase 1）
 
-- 上游：只跟踪 `tinkerglass-org/tinkerglass` 的 `main` 分支中的 `mods/` 目录（`config/upstreams.json`）。
+- 上游：`config/upstreams.json` 中列出的模组仓库（每个模组一个 `tinkerglass-org/tinkerglass-mod-*` 仓库的 `main` 分支）。上游主仓库已不再包含内置 `mods/` 源码。
 - 已接入模组：`aircraft_list`、`analog`、`background`、`crashtest`、`network`、`osd_fonts`、`pcdisplay`、`screencast`、`sounds`、`template`。每个模组在 `mods/<id>/` 下有一个 `adapter.mjs` 和一份 `zh-CN.json` 翻译目录。
 - 当前抽取范围：每个模组的 `mod.json` 界面元数据（名称、简介、菜单、配置项标签/说明、数据项、Home 卡片）和 `web/` 下的 Svelte/TS 界面文案；C 代码里的界面字符串留待 Phase 2 补丁阶段处理。
 - 自动化：每天定时（以及手动触发）拉取上游、抽取字符串、用可选的 LLM 接口起草缺失翻译并审阅草稿、校验、更新翻译目录，并开/更新本仓库内的审核 PR。
@@ -17,7 +17,7 @@
 
 需要修改的路径和值都在配置文件中：
 
-- `config/upstreams.json`：上游仓库、分支和跟踪路径。
+- `config/upstreams.json`：上游主仓库以及每个已接入模组的仓库地址和分支。
 - `config/glossary.zh-CN.json`：FPV / 穿越机 / DJI 眼镜术语表，提供给 AI 翻译、AI 审稿和人工审核参考。
 - `config/review-guide.zh-CN.md`：AI 审稿指南，说明目标读者（FPV 飞手）、社区常用说法、不能翻译的技术标识和保守审稿原则。
 - `memory/zh-CN.json`：已有译文的翻译记忆；新抽取的字符串如果在这里有完全一致的英文，会自动填为 `approved`。
@@ -31,7 +31,7 @@
   "schema": 1,
   "mod": "screencast",
   "locale": "zh-CN",
-  "source": { "path": "mods/screencast", "tree": "<上游该目录的 git tree 哈希>" },
+  "source": { "path": "mods/screencast", "tree": "<模组仓库的提交哈希>" },
   "strings": {
     "mod.json:name": {
       "en": "Screen Cast",
@@ -98,7 +98,7 @@ REVIEW_HOST=0.0.0.0 node tools/review/server.mjs
 环境要求：Node.js 24+ 和 git。
 
 ```sh
-node scripts/sync.mjs        # 拉取上游 mods/ 并记录变化
+node scripts/sync.mjs        # 拉取各模组仓库并记录变化
 node scripts/extract.mjs     # 抽取字符串，合并到 mods/*/zh-CN.json
 node scripts/translate.mjs   # 可选：为 missing 生成 AI 草稿
 node scripts/review-ai.mjs   # 可选：按 FPV 术语表审阅 draft，修正中文但不改状态
@@ -126,13 +126,13 @@ npm test
 
 工作流行为：
 
-- 上游没有变化：什么都不提交，直接成功结束。
+- 模组仓库没有变化：什么都不提交，直接成功结束。
 - 有新字符串或变化：更新 `state/upstream.json` 和 `mods/*/zh-CN.json`，用术语表起草缺失翻译并让 AI 按 FPV 指南审阅草稿（修改仍保持 `draft`），生成 `reports/review.md`，在 `sync/upstream-<sha>` 分支提交并创建/更新 PR。
 - `reports/` 和 `.cache/` 已被 git 忽略，不会进入提交。
 
 ## 安全边界
 
-- 当前阶段只读取上游 `mods/` 内的文本和 JSON 文件，不运行上游脚本、测试或构建。
+- 当前阶段只读取各模组仓库内的文本和 JSON 文件，不运行上游脚本、测试或构建。
 - 上游代码构建验证、向上游提 PR 等后续功能应拆到单独 job，且不在持有 `TRANSLATE_API_KEY` 的 job 中执行不受信任代码。
 - 上游仓库是公开的；本仓库只包含翻译资源和抽取脚本，不包含上游源码副本。
 

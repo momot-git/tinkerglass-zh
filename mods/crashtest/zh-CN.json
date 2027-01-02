@@ -4,7 +4,7 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/crashtest",
-    "tree": "978d0b6fc7495939048fd22f1ed3c636fd738a4c"
+    "tree": "f2e70ef5b811b875b1f3b6f1c0aaa7329e3dade0"
   },
   "strings": {
     "mods/crashtest/mod.json:config.mode.label": {

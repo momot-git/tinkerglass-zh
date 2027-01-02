@@ -4,7 +4,7 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/network",
-    "tree": "786304e219a4f459f83b82cb05271051b07928dc"
+    "tree": "614da33585ecf25c98b396b8d47308625881f8af"
   },
   "strings": {
     "mods/network/mod.json:config.ap_psk.help": {
@@ -36,9 +36,9 @@
       "kind": "json"
     },
     "mods/network/mod.json:config.band.help": {
-      "en": "Where to scan and join. both: 2.4 and 5 GHz. 5low: channels 36 to 48. 5: 5 GHz below 5.725 GHz. 24: 2.4 GHz only.",
-      "zh": "扫描与接入的频段选择：both：2.4 和 5 GHz。5low：信道 36 到 48。5：5.725 GHz 以下的 5 GHz。24：仅 2.4 GHz。",
-      "status": "approved",
+      "en": "Where to scan and join. both: 2.4 and 5 GHz. 5low: channels 36 to 48. 5: 5 GHz below 5.725 GHz. 24: 2.4 GHz only. 5 GHz can disturb DJI drones and the analog picture.",
+      "zh": "选择扫描和接入的频段。both：2.4 和 5 GHz。5low：信道 36 到 48。5：5.725 GHz 以下的 5 GHz。24：仅 2.4 GHz。5 GHz 可能干扰 DJI 无人机和模拟画面。",
+      "status": "needs-review",
       "source": "mods/network/mod.json",
       "kind": "json"
     },
@@ -77,10 +77,24 @@
       "source": "mods/network/mod.json",
       "kind": "json"
     },
+    "mods/network/mod.json:config.hostname.help": {
+      "en": "The name the mDNS switch announces: <name>.local. auto: tinkerglass- and the last four digits of the Wi-Fi MAC, so every goggles differs. Otherwise 1 to 63 letters, digits or hyphens, not starting or ending with a hyphen. Empty: announce nothing. Applies at once while mDNS is on.",
+      "zh": "mDNS 开关对外公布的名字：<name>.local。auto：使用 tinkerglass- 加上 Wi-Fi MAC 地址的最后四位，因此每副眼镜都不同。否则可填 1 到 63 个字母、数字或连字符，且不能以连字符开头或结尾。留空：不公布任何名字。mDNS 开启时立即生效。",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:config.hostname.label": {
+      "en": "mDNS name",
+      "zh": "mDNS 名称",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
     "mods/network/mod.json:config.hotspot_5g.help": {
-      "en": "On: channels 36 to 48. Off: use the 2.4 GHz hotspot channel. Check your local rules before outdoor use.",
-      "zh": "开：信道 36 到 48。关：使用 2.4 GHz 热点信道。户外使用前请检查当地规定。",
-      "status": "approved",
+      "en": "On: channels 36 to 48; 5 GHz can disturb DJI drones and the analog picture. Off: use the 2.4 GHz hotspot channel. Check your local rules before outdoor use.",
+      "zh": "开：使用信道 36 到 48；5 GHz 可能干扰 DJI 无人机和模拟画面。关：使用 2.4 GHz 热点信道。户外使用前请检查当地规定。",
+      "status": "needs-review",
       "source": "mods/network/mod.json",
       "kind": "json"
     },
@@ -134,9 +148,9 @@
       "kind": "json"
     },
     "mods/network/mod.json:description": {
-      "en": "Brings a network link up and takes it down again, for other mods: Screen Cast streams over it. Today the link is Wi-Fi: a hotspot (the goggles host their own network, 192.168.4.1) on 2.4 or 5 GHz, or a network they join, optionally kept to one band. It loads the Unisoc driver when it is not loaded, runs hostapd and dnsmasq (hotspot) or wpa_supplicant and DHCP (join), and refuses, touching nothing, while DJI's own Wi-Fi is on. The switch at the top of its page (More → tinkerglass → Mods → Network) starts and stops it (nothing else turns it on or off), and the page says why when a link does not come up; once up it stays up until you stop it, the session ends, its daemon dies, or a joined network moves out of the band. Programs ask it through mods/network/bin/network (up, down, status, signal) and read its state file; the format is in the mod's README. The hotspot has a default password: change it.",
-      "zh": "为其他模组启用和停用网络链路：屏幕投屏通过它进行串流。目前链路为 Wi-Fi：2.4 或 5 GHz 热点（眼镜托管自己的网络，192.168.4.1），或眼镜加入的网络，可选限制在一个频段。未加载时会加载 Unisoc 驱动，运行 hostapd 和 dnsmasq（热点）或 wpa_supplicant 和 DHCP（加入），并且在 DJI 自带 Wi-Fi 开启时拒绝操作且不做任何改动。其页面顶部的开关（更多 → tinkerglass → 模组 → 网络）负责启动和停止它（没有其他方式可开启或关闭），链路无法启用时页面会说明原因；一旦启用，它会保持启用，直到你停止它、会话结束、其守护进程终止，或加入的网络移出该频段。程序通过 mods/network/bin/network（up、down、status、signal）请求它，并读取其状态文件；格式见该模组的 README。热点有默认密码：请修改。",
-      "status": "approved",
+      "en": "Brings a network link up and takes it down again, for other mods: Screen Cast streams over it. Today the link is Wi-Fi: a hotspot (the goggles host their own network, 192.168.4.1) on 2.4 or 5 GHz, or a network they join, optionally kept to one band. It loads the Unisoc driver when it is not loaded, runs hostapd and dnsmasq (hotspot) or wpa_supplicant and DHCP (join), and refuses, touching nothing, while DJI's own Wi-Fi is on. The switch at the top of its page (More → tinkerglass → Mods → Network) starts and stops it (nothing else turns it on or off), and the page says why when a link does not come up; once up it stays up until you stop it, the session ends, its daemon dies, or a joined network moves out of the band. Programs ask it through mods/network/bin/network (up, down, status, signal) and read its state file; the format is in the mod's README. The hotspot has a default password: change it. A second switch, mDNS, makes the goggles answer to <hostname>.local (default tinkerglass-<id>.local) with the IPv4 address of each network interface that is up, the Wi-Fi link and USB (RNDIS) alike, whether or not the Network switch is on. The default name is tinkerglass-<the last four digits of the Wi-Fi MAC>, so several goggles on one network differ; they also list themselves as _tinkerglass._tcp (DNS-SD), so a PC can browse for them.",
+      "zh": "为其他模组启用和停用网络链路：屏幕投屏通过它进行串流。目前链路为 Wi-Fi：2.4 或 5 GHz 热点（眼镜托管自己的网络，192.168.4.1），或眼镜加入的网络，可选限制在一个频段。未加载时会加载 Unisoc 驱动，运行 hostapd 和 dnsmasq（热点）或 wpa_supplicant 和 DHCP（加入），并且在 DJI 自带 Wi-Fi 开启时拒绝操作且不做任何改动。其页面顶部的开关（更多 → tinkerglass → 模组 → 网络）负责启动和停止它（没有其他方式可开启或关闭），链路无法启用时页面会说明原因；一旦启用，它会保持启用，直到你停止它、会话结束、其守护进程终止，或加入的网络移出该频段。程序通过 mods/network/bin/network（up、down、status、signal）请求它，并读取其状态文件；格式见该模组的 README。热点有默认密码：请修改。第二个开关 mDNS 会让眼镜以 <hostname>.local（默认 tinkerglass-<id>.local）响应，并公布每个已启用网络接口的 IPv4 地址，Wi-Fi 链路和 USB（RNDIS）都一样，无论网络开关是否开启。默认名称是 tinkerglass-<Wi-Fi MAC 地址的最后四位>，因此同一网络上的多副眼镜不会重名；它们还会以 _tinkerglass._tcp（DNS-SD）列出自己，方便 PC 浏览发现。",
+      "status": "needs-review",
       "source": "mods/network/mod.json",
       "kind": "json"
     },
@@ -168,6 +182,13 @@
       "source": "mods/network/mod.json",
       "kind": "json"
     },
+    "mods/network/mod.json:home.logs[1].label": {
+      "en": "mDNS",
+      "zh": "mDNS",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
     "mods/network/mod.json:menu[0].label": {
       "en": "Network",
       "zh": "网络",
@@ -182,6 +203,20 @@
       "source": "mods/network/mod.json",
       "kind": "json"
     },
+    "mods/network/mod.json:menu[1].label": {
+      "en": "mDNS",
+      "zh": "mDNS",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
+    "mods/network/mod.json:menu[1].subtitle": {
+      "en": "Answer to <name>.local on every network",
+      "zh": "在每个网络上响应 <name>.local",
+      "status": "draft",
+      "source": "mods/network/mod.json",
+      "kind": "json"
+    },
     "mods/network/mod.json:name": {
       "en": "Network",
       "zh": "网络",
@@ -190,325 +225,430 @@
       "kind": "json"
     },
     "mods/network/mod.json:summary": {
-      "en": "The goggles on a network: their own Wi-Fi hotspot, or a Wi-Fi network they join.",
-      "zh": "让眼镜接入网络：使用自己的 Wi-Fi 热点，或加入一个 Wi-Fi 网络。",
-      "status": "approved",
+      "en": "The goggles on a network: their own Wi-Fi hotspot, or a Wi-Fi network they join. Answers to a name (mDNS) on every network.",
+      "zh": "让眼镜接入网络：使用自己的 Wi-Fi 热点，或加入一个 Wi-Fi 网络。在每个网络上都能通过名称（mDNS）响应。",
+      "status": "needs-review",
       "source": "mods/network/mod.json",
       "kind": "json"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#023714913fde": {
+    "mods/network/web/main.ts#ts#656f2e2f44dd": {
+      "en": "panel root missing",
+      "zh": "找不到面板根节点",
+      "status": "draft",
+      "source": "mods/network/web/main.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/main.ts#ts#789151ad5657": {
+      "en": "Panel failed: {error}",
+      "zh": "面板出错：{error}",
+      "status": "draft",
+      "source": "mods/network/web/main.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/Panel.svelte#svelte#023714913fde": {
       "en": "The hotspot",
       "zh": "热点",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#02cce3ef14a5": {
+    "mods/network/web/Panel.svelte#svelte#02cce3ef14a5": {
       "en": "an open network",
       "zh": "开放网络",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#044efd730276": {
+    "mods/network/web/Panel.svelte#svelte#044efd730276": {
       "en": "2.4 GHz only",
       "zh": "仅 2.4 GHz",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#051670face30": {
+    "mods/network/web/Panel.svelte#svelte#051670face30": {
       "en": "The hotspot password is the public default,",
       "zh": "热点密码是公开的默认密码，",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#1404ec999c13": {
+    "mods/network/web/Panel.svelte#svelte#0d612c12d2ac": {
+      "en": "auto",
+      "zh": "自动",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#1404ec999c13": {
       "en": "Watch Screen Cast with",
       "zh": "用以下方式观看屏幕投屏",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#1ca33ee147ee": {
+    "mods/network/web/Panel.svelte#svelte#1ca33ee147ee": {
       "en": "5 GHz below 5.725 GHz",
-      "zh": "5 GHz 低于 5.725 GHz",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "5.725 GHz 以下的 5 GHz",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#1fb3fe2d7d91": {
+    "mods/network/web/Panel.svelte#svelte#1fb3fe2d7d91": {
       "en": "Anyone in range can join it.",
-      "zh": "范围内的任何人都可以加入。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "范围内任何人都能加入。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#272250f44041": {
+    "mods/network/web/Panel.svelte#svelte#2703bec46610": {
+      "en": "5 GHz channels 36 to 48",
+      "zh": "5 GHz 信道 36 到 48",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#272250f44041": {
       "en": "The mode picks the link; the switch at the top of More → tinkerglass → Mods → Network on the goggles turns it on and off. Names and passwords are set here: the goggles have no keyboard.",
-      "zh": "模式决定用哪种链路；眼镜上“更多 → tinkerglass → 模组 → 网络”顶部的开关负责开启和关闭。名称和密码在这里设置：眼镜没有键盘。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "模式决定使用哪种链路；眼镜上「更多 → tinkerglass → 模组 → 网络」顶部的开关负责开启和关闭。名称和密码在这里设置，因为眼镜没有键盘。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#2cee9a3ca52c": {
+    "mods/network/web/Panel.svelte#svelte#2cee9a3ca52c": {
       "en": "Hotspot password",
       "zh": "热点密码",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#2fd79bcd7525": {
+    "mods/network/web/Panel.svelte#svelte#2fd79bcd7525": {
       "en": "Not saved: {pf}.",
       "zh": "未保存：{pf}。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#3035c0e8225d": {
+    "mods/network/web/Panel.svelte#svelte#3035c0e8225d": {
       "en": "tg screencast --discover",
       "zh": "tg screencast --discover",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#34d8b60fe253": {
+    "mods/network/web/Panel.svelte#svelte#30a30ca72854": {
+      "en": "The saved name {hostname}.",
+      "zh": "已保存的名称 {hostname}。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#34d8b60fe253": {
       "en": "Hide",
       "zh": "隐藏",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#363675d69dc6": {
+    "mods/network/web/Panel.svelte#svelte#363675d69dc6": {
       "en": "The goggles' address on their hotspot is",
-      "zh": "眼镜在自身热点上的地址是",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "眼镜在热点上的地址是",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#427e7898181b": {
+    "mods/network/web/Panel.svelte#svelte#3ee0d6f8e8e6": {
+      "en": "mDNS",
+      "zh": "mDNS",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#427e7898181b": {
       "en": "The goggles' address is given by your network (your router lists it).",
-      "zh": "眼镜的地址由你的网络分配（你的路由器会列出它）。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "眼镜的地址由你的网络分配（路由器里会列出）。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#48411017d674": {
+    "mods/network/web/Panel.svelte#svelte#448bba23ac14": {
+      "en": "with the IPv4 address of each network that is up: the Wi-Fi link and USB alike, also without the Network switch, and list themselves as",
+      "zh": "并带上每个已启用网络的 IPv4 地址：Wi-Fi 链路和 USB 都一样，即使没有打开网络开关也会如此，并把自己列为",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#48411017d674": {
       "en": "{pskMin} to {pskMax} ASCII characters, no quotes or backslashes; empty: an open network.",
-      "zh": "{pskMin} 到 {pskMax} 个 ASCII 字符，不能包含引号或反斜杠；留空则为开放网络。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "{pskMin} 到 {pskMax} 个 ASCII 字符，不能含引号或反斜杠；留空：开放网络。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#517fcbdb5e89": {
+    "mods/network/web/Panel.svelte#svelte#517fcbdb5e89": {
       "en": "The hotspot will not start: channel {channel_5g} {channel_5g}.",
-      "zh": "热点将无法启动：信道 {channel_5g} {channel_5g}。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "热点无法启动：信道 {channel_5g} {channel_5g}。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#52d929b66fa9": {
+    "mods/network/web/Panel.svelte#svelte#52d929b66fa9": {
       "en": "Both: 2.4 and 5 GHz, any channel",
       "zh": "两者：2.4 和 5 GHz，任意信道",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#53ebc572b4a4": {
+    "mods/network/web/Panel.svelte#svelte#53ebc572b4a4": {
       "en": "Network",
       "zh": "网络",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#570b7cbd0e15": {
+    "mods/network/web/Panel.svelte#svelte#570b7cbd0e15": {
       "en": "Hotspot name",
       "zh": "热点名称",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#6c80ecf6ec0f": {
-      "en": "A DJI O3 sends video on 5.725 to 5.850 GHz and listens on 2.4 GHz: choose 5 GHz channels 36 to 48 while flying.",
-      "zh": "DJI O3 在 5.725 至 5.850 GHz 上发送视频，并在 2.4 GHz 上监听：飞行时请选择 5 GHz 信道 36 至 48。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+    "mods/network/web/Panel.svelte#svelte#614841b05dee": {
+      "en": "for DNS-SD browsing.",
+      "zh": "用于 DNS-SD 浏览。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#8978950b5f7a": {
+    "mods/network/web/Panel.svelte#svelte#6fe7be3d1748": {
+      "en": "_tinkerglass._tcp",
+      "zh": "_tinkerglass._tcp",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#709a23220f2c": {
+      "en": "Name",
+      "zh": "名称",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#7f8e1f9ff9fa": {
+      "en": "unless you need 5 GHz.",
+      "zh": "除非你需要 5 GHz。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#8978950b5f7a": {
       "en": "2.4 GHz channel",
       "zh": "2.4 GHz 信道",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#8cdddf32692b": {
+    "mods/network/web/Panel.svelte#svelte#8cdddf32692b": {
       "en": "Hotspot country",
       "zh": "热点国家/地区",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#8f0a1ab595b8": {
+    "mods/network/web/Panel.svelte#svelte#8f0a1ab595b8": {
       "en": "5 GHz channel",
       "zh": "5 GHz 信道",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#8f86d1357fb7": {
+    "mods/network/web/Panel.svelte#svelte#8f86d1357fb7": {
       "en": "Join band",
-      "zh": "入网频段",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "连接频段",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#91449d668128": {
-      "en": "5 GHz channels 36 to 48 (for flying a DJI O3)",
-      "zh": "5 GHz 信道 36 至 48（用于飞 DJI O3）",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+    "mods/network/web/Panel.svelte#svelte#9cdc951e2158": {
+      "en": "5 GHz Wi-Fi in the goggles can disturb DJI drones and the analog picture.",
+      "zh": "眼镜里的 5 GHz Wi-Fi 会干扰 DJI 无人机和模拟画面。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#a549ce9b7c28": {
+    "mods/network/web/Panel.svelte#svelte#9d4f730b34bc": {
+      "en": "Turn 5 GHz hotspot off",
+      "zh": "关闭 5 GHz 热点",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#a549ce9b7c28": {
       "en": "The link",
       "zh": "链路",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#a5b4702201b4": {
+    "mods/network/web/Panel.svelte#svelte#a5b4702201b4": {
       "en": "Network name",
       "zh": "网络名称",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#a6eb8c6b03b7": {
+    "mods/network/web/Panel.svelte#svelte#a5f79b476b41": {
+      "en": "With the mDNS switch on (More → tinkerglass → Mods → Network) the goggles answer to",
+      "zh": "打开 mDNS 开关后（更多 → tinkerglass → 模组 → 网络），眼镜会响应",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#a6eb8c6b03b7": {
       "en": "Join: the goggles join your Wi-Fi network",
-      "zh": "加入：眼镜加入你的 Wi-Fi 网络",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "连接：眼镜加入你的 Wi-Fi 网络",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#a7b93d2128e8": {
+    "mods/network/web/Panel.svelte#svelte#a7b93d2128e8": {
       "en": "Mode",
       "zh": "模式",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#ab582f6db1c1": {
+    "mods/network/web/Panel.svelte#svelte#ab582f6db1c1": {
       "en": "1 to {ssidMax} bytes, no quotes or backslashes.",
-      "zh": "1 到 {ssidMax} 字节，不能包含引号或反斜杠。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "1 到 {ssidMax} 字节，不能有引号或反斜杠。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#abdb1b995444": {
+    "mods/network/web/Panel.svelte#svelte#abdb1b995444": {
       "en": "will not start: the name",
-      "zh": "将无法启动：名称",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "不会启动：名称",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#aed8e7755bb4": {
+    "mods/network/web/Panel.svelte#svelte#aed8e7755bb4": {
       "en": "Not saved: {sf}.",
       "zh": "未保存：{sf}。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#b90edd42796e": {
+    "mods/network/web/Panel.svelte#svelte#b13962187841": {
+      "en": ": tinkerglass- and the last four digits of the Wi-Fi MAC, so every goggles differs; the goggles show the full name under the mDNS switch. Empty: announce nothing. IPv4 only; the name is not checked against other devices.",
+      "zh": "：tinkerglass- 加上 Wi-Fi MAC 地址的后四位，所以每副眼镜都不同；眼镜会在 mDNS 开关下方显示完整名称。留空：不广播任何名称。仅支持 IPv4；不会与其他设备的名称查重。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#b90edd42796e": {
       "en": "Switch it on at the top of More → tinkerglass → Mods → Network on the goggles (the same switch turns it off; the page says why when it does not connect); Screen Cast then streams over it. These settings apply at once: a link that is up comes up again with them.",
-      "zh": "在眼镜上“更多 → tinkerglass → 模组 → 网络”页面顶部将其开启（同一个开关可将其关闭；无法连接时页面会说明原因）；屏幕投屏随后通过它进行串流。这些设置立即生效：已建立的链路会使用这些设置重新建立。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "在眼镜上打开 更多 → tinkerglass → 模组 → 网络 顶部的开关（同一个开关也能关闭；连不上时页面会说明原因）；屏幕投屏随后会通过它串流。这些设置立即生效：已建立的链路会用新设置重新建立。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#bf1d6daebb0e": {
+    "mods/network/web/Panel.svelte#svelte#bf1d6daebb0e": {
       "en": "Not saved:",
       "zh": "未保存：",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#c24ca85f3a3a": {
+    "mods/network/web/Panel.svelte#svelte#c24ca85f3a3a": {
       "en": "No password:",
       "zh": "无密码：",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#ce74b44031af": {
+    "mods/network/web/Panel.svelte#svelte#cbbf6e5be1a9": {
+      "en": "Set the join band to 2.4 GHz",
+      "zh": "将连接频段设为 2.4 GHz",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#ce74b44031af": {
       "en": "The saved country {country}.",
-      "zh": "已保存的国家 {country}。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "已保存的国家/地区 {country}。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#cef104937330": {
+    "mods/network/web/Panel.svelte#svelte#cef104937330": {
       "en": "Anyone nearby who knows it (it is in the README) can join the hotspot. Set your own below.",
       "zh": "附近任何知道密码的人（密码写在 README 里）都能加入热点。请在下方设置你自己的密码。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#d69b66a90268": {
+    "mods/network/web/Panel.svelte#svelte#d69b66a90268": {
       "en": "The hotspot will not start: channel {channel} {channel}.",
       "zh": "热点无法启动：信道 {channel} {channel}。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#d6cd503e1df4": {
+    "mods/network/web/Panel.svelte#svelte#d6cd503e1df4": {
       "en": "Network password",
       "zh": "网络密码",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#d97d1ee339e4": {
+    "mods/network/web/Panel.svelte#svelte#d97d1ee339e4": {
       "en": "Show",
       "zh": "显示",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#e391e9bb866f": {
+    "mods/network/web/Panel.svelte#svelte#d9bbfe341e23": {
+      "en": ".local",
+      "zh": ".local",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/network/web/Panel.svelte#svelte#e391e9bb866f": {
       "en": "an open hotspot",
       "zh": "开放热点",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#ee97c64aa249": {
+    "mods/network/web/Panel.svelte#svelte#ee97c64aa249": {
       "en": "; its stream has no password, so anyone on this network can watch it.",
-      "zh": "；其串流没有密码，因此此网络上的任何人都可以观看。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "；其串流没有密码，因此这个网络上的任何人都能观看。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#f073e1a6cbc6": {
+    "mods/network/web/Panel.svelte#svelte#f073e1a6cbc6": {
       "en": "Empty uses {FALLBACK_COUNTRY}. Use the country where the goggles are and check local rules for outdoor use.",
-      "zh": "留空则使用 {FALLBACK_COUNTRY}。请使用眼镜所在的国家，并查看当地关于户外使用的规定。",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "留空则使用 {FALLBACK_COUNTRY}。请选择眼镜所在的国家，并查看当地关于户外使用的规定。",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#f428b8fc9d3f": {
+    "mods/network/web/Panel.svelte#svelte#f428b8fc9d3f": {
       "en": "Hotspot: the goggles host a Wi-Fi network",
-      "zh": "热点：由眼镜自己搭建一个 Wi-Fi 网络",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "zh": "热点：由眼镜提供 Wi-Fi 网络",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/network/web/LegacyPanel.svelte#svelte#fa3756be1164": {
+    "mods/network/web/Panel.svelte#svelte#fa3756be1164": {
       "en": "5 GHz hotspot",
       "zh": "5 GHz 热点",
-      "status": "approved",
-      "source": "mods/network/web/LegacyPanel.svelte",
+      "status": "draft",
+      "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
     },
     "mods/network/web/settings.ts#ts#0ac77edba59e": {
@@ -557,6 +697,13 @@
       "en": "must be on or off",
       "zh": "必须为开或关",
       "status": "approved",
+      "source": "mods/network/web/settings.ts",
+      "kind": "ts"
+    },
+    "mods/network/web/settings.ts#ts#65af59c51d90": {
+      "en": "must be 1 to {hostnameMax} letters, digits or hyphens, not starting or ending with a hyphen, or empty",
+      "zh": "必须为 1 到 {hostnameMax} 个字母、数字或连字符，不能以连字符开头或结尾，也可以留空",
+      "status": "draft",
       "source": "mods/network/web/settings.ts",
       "kind": "ts"
     },

@@ -4,7 +4,7 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/background",
-    "tree": "7c11eddb96be7bbdb89729e4a3f1a4335e3ad799"
+    "tree": "7b6a8c8685c4d5c7280d329ddf20be322e43f4f0"
   },
   "strings": {
     "mods/background/mod.json:config.picture.help": {
@@ -71,9 +71,9 @@
       "kind": "json"
     },
     "mods/background/mod.json:description": {
-      "en": "Choose the home screen background on the goggles (More → tinkerglass → Mods → Background): the tinkerglass mark on contour lines, Aurora, Stars or Contours, all dark and quiet behind the menus, shipped as pictures with the mod; your own picture (pick it in the app, it is converted to a 1920×1080 JPEG in the browser); or DJI's. The stock pictures stay untouched.",
-      "zh": "在眼镜里选择主屏幕背景（路径：更多 → tinkerglass → 模组 → 背景）：\n可选：带轮廓线的 tinkerglass 标识、极光、星空、轮廓线。这些都偏暗，不会干扰菜单，是模组自带图片；\n也可以用自己的图片（在 App 里选择，浏览器端会自动转为 1920×1080 的 JPEG）；或是大疆原版背景。\n原厂图片不会被改动。",
-      "status": "approved",
+      "en": "Choose the home screen background on the goggles (More → tinkerglass → Mods → Background; on the Goggles N3 tinkerglass is in the main menu): the tinkerglass mark on contour lines, Aurora, Stars or Contours, all dark and quiet behind the menus, shipped as pictures with the mod; your own picture (pick it in the app, it is converted to a 1920×1080 JPEG in the browser); or DJI's. The stock pictures stay untouched.",
+      "zh": "在眼镜里选择主屏幕背景（路径：更多 → tinkerglass → 模组 → 背景；在 Goggles N3 上，tinkerglass 位于主菜单）：可选带轮廓线的 tinkerglass 标识、极光、星空或轮廓线，这些背景都偏暗，不会干扰菜单，是模组自带的图片；也可以用自己的图片（在 App 里选择，浏览器端会将其转换为 1920×1080 的 JPEG）；或使用 DJI 原版背景。原厂图片不会被改动。",
+      "status": "needs-review",
       "source": "mods/background/mod.json",
       "kind": "json"
     },

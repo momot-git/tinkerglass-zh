@@ -4,13 +4,27 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/template",
-    "tree": "32a8a09f3aa45ec4981a0a1e565118ba36d5cbc6"
+    "tree": "30313880b1ba95d8bd7e925b6d360ca1583fc787"
   },
   "strings": {
+    "mods/template/mod.json:config.watch_opens.help": {
+      "en": "Write a debug log line whenever the stock UI opens an extern_bitmap file.",
+      "zh": "每当原厂界面打开 extern_bitmap 文件时，就写入一行调试日志。",
+      "status": "draft",
+      "source": "mods/template/mod.json",
+      "kind": "json"
+    },
     "mods/template/mod.json:config.watch_opens.label": {
       "en": "Log opens of UI pictures",
       "zh": "记录 UI 图片的打开操作",
       "status": "approved",
+      "source": "mods/template/mod.json",
+      "kind": "json"
+    },
+    "mods/template/mod.json:description": {
+      "en": "A minimal standalone tinkerglass mod showing how to read settings, interpose a libc call inside dji_glasses, register a More-menu callback, and publish live status to the goggles' Home screen and mod page.",
+      "zh": "一个最小的独立 tinkerglass 模组，演示如何读取设置、在 dji_glasses 内拦截 libc 调用、注册“更多”菜单回调，并将实时状态发布到眼镜的主屏幕和模组页面。",
+      "status": "draft",
       "source": "mods/template/mod.json",
       "kind": "json"
     },

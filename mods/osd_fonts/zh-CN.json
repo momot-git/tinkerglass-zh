@@ -4,20 +4,20 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/osd_fonts",
-    "tree": "29b636a23a98a074db4450b3ff59775562d3d79e"
+    "tree": "af6fc0ac695a8585ec9e29fedc97f34f4b6e34e8"
   },
   "strings": {
-    "mods/osd_fonts/mod.json:config.font.help": {
-      "en": "auto = the canvas's own set (Betaflight's art on the BF canvas, INAV's on the INAV canvas).",
-      "zh": "auto = 使用画布自身的字符集（Betaflight 画布用 Betaflight 的图形，INAV 画布用 INAV 的图形）。",
-      "status": "approved",
+    "mods/osd_fonts/mod.json:config.bf_font.help": {
+      "en": "The overlay when the goggles' FC type is BF. dji = DJI's own atlas, nothing served; the others keep Betaflight's symbols.",
+      "zh": "当眼镜的飞控类型为 BF 时使用的叠加层。dji = 使用 DJI 自带的字库，不提供任何字体；其他选项保留 Betaflight 的符号。",
+      "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
-    "mods/osd_fonts/mod.json:config.font.label": {
-      "en": "Overlay typeface",
-      "zh": "叠加层字体",
-      "status": "approved",
+    "mods/osd_fonts/mod.json:config.bf_font.label": {
+      "en": "Betaflight overlay font",
+      "zh": "Betaflight 叠加字体",
+      "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
@@ -35,17 +35,31 @@
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
-    "mods/osd_fonts/mod.json:config.icons.help": {
-      "en": "auto = the canvas's own symbols; dji = DJI's own art with your typeface (nothing of it is stored).",
-      "zh": "auto = 画布自身的符号；dji = 使用 DJI 自带图形搭配你的字体（不存储其中任何内容）。",
-      "status": "approved",
+    "mods/osd_fonts/mod.json:config.inav_font.help": {
+      "en": "The overlay when the goggles' FC type is INAV. dji = DJI's own atlas, nothing served; the others keep INAV's symbols.",
+      "zh": "当眼镜的飞控类型为 INAV 时使用的叠加层。dji = 使用 DJI 自带的字库，不提供任何字体；其他选项保留 INAV 的符号。",
+      "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
-    "mods/osd_fonts/mod.json:config.icons.label": {
-      "en": "Overlay symbols",
-      "zh": "叠加层符号",
-      "status": "approved",
+    "mods/osd_fonts/mod.json:config.inav_font.label": {
+      "en": "INAV overlay font",
+      "zh": "INAV 叠加字体",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:data.bf_pack.help": {
+      "en": "Made in the app from a font sheet (.png, .mcm) or a TTF; bf_font=uploaded serves it.",
+      "zh": "在应用内由字体图集（.png、.mcm）或 TTF 生成；设置 bf_font=uploaded 即可使用。",
+      "status": "draft",
+      "source": "mods/osd_fonts/mod.json",
+      "kind": "json"
+    },
+    "mods/osd_fonts/mod.json:data.bf_pack.label": {
+      "en": "Your own Betaflight overlay font (.dpf)",
+      "zh": "你自己的 Betaflight 叠加字体（.dpf）",
+      "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
@@ -63,24 +77,24 @@
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
-    "mods/osd_fonts/mod.json:data.pack.help": {
-      "en": "Made in the app from a TTF; font=uploaded serves it, the symbols still come from icons.",
-      "zh": "在应用中由 TTF 生成；font=uploaded 时使用它，符号仍来自 icons。",
-      "status": "approved",
+    "mods/osd_fonts/mod.json:data.inav_pack.help": {
+      "en": "Made in the app from a font sheet (.png, .mcm) or a TTF; inav_font=uploaded serves it.",
+      "zh": "在应用内由字体图集（.png、.mcm）或 TTF 生成；设置 inav_font=uploaded 即可使用。",
+      "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
-    "mods/osd_fonts/mod.json:data.pack.label": {
-      "en": "Your own typeface (.dpf)",
-      "zh": "你自己的字体（.dpf）",
-      "status": "approved",
+    "mods/osd_fonts/mod.json:data.inav_pack.label": {
+      "en": "Your own INAV overlay font (.dpf)",
+      "zh": "你自己的 INAV 叠加字体（.dpf）",
+      "status": "draft",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
     "mods/osd_fonts/mod.json:description": {
-      "en": "Two independent parts. The overlay a Betaflight or INAV flight shows is drawn by the goggles from four bitmap font atlases (MxDisplayPortBF/INAV HD/Auto): the mod serves its own sheets in their place, and takes the typeface (the ASCII cells) and the symbols (units, batteries, arrows, artificial horizon) from independent sources: INAV's HD character set, Betaflight's MAX7456 fonts (betaflight, clarity, default, bold, digital, large, vision), a hyperlegible TTF, or your own font converted in the app - and, for the symbols, DJI's own art. 'auto' keeps each canvas in its own set. The goggles' own OSD text (the voltage, battery, timer and bitrate readouts) is drawn from four font faces: the mod serves their glyphs from an atlas - INAV's 24x36 set, Atkinson Hyperlegible or your own font - with DJI's spacing, and DJI's icons stay. The rest of the UI is not touched, and nothing is written to disk, so switching back to DJI's is exact.",
-      "zh": "两个独立部分。Betaflight 或 INAV 飞行显示的叠加层由眼镜根据四个位图字体图集（MxDisplayPortBF/INAV HD/Auto）绘制：该模组用自身的字表替换它们，并从独立来源获取字体（ASCII 字符单元）和符号（单位、电池、箭头、人工地平线）：INAV 的 HD 字符集、Betaflight 的 MAX7456 字体（betaflight、clarity、default、bold、digital、large、vision）、高可读性 TTF，或在应用中转换的你自己字体——对于符号，还可使用 DJI 自带图形。'auto' 让每个画布保持各自的字符集。眼镜自身的 OSD 文本（电压、电池、计时器和码率读数）由四种字体绘制：该模组从图集中提供其字形——INAV 的 24x36 字符集、Atkinson Hyperlegible 或你自己的字体——并采用 DJI 的间距，DJI 的图标保持不变。UI 的其余部分不受影响，也不会写入磁盘，因此切回 DJI 时完全恢复原样。",
-      "status": "approved",
+      "en": "Two independent parts. The overlay a Betaflight or INAV flight shows is drawn by the goggles from four bitmap font atlases (MxDisplayPortBF/INAV HD/Auto): the mod serves finished atlases in their place, one choice per flight controller: Betaflight's MAX7456 fonts (betaflight, clarity, default, bold, digital, large, vision), INAV's HD character set or a hyperlegible typeface, each with that flight controller's own symbols, or your own font sheet (.png, .mcm) or TTF, converted in the app. Colour is kept. dji serves nothing and leaves DJI's own atlases. The goggles' own OSD text (the voltage, battery, timer and bitrate readouts) is drawn from four font faces: the mod serves their glyphs from an atlas - INAV's 24x36 set, Atkinson Hyperlegible or your own font - with DJI's spacing, and DJI's icons stay. The rest of the UI is not touched, and nothing is written to disk, so switching back to DJI's is exact.",
+      "zh": "两个独立部分。Betaflight 或 INAV 飞行时显示的叠加层，由眼镜根据四个位图字体图集（MxDisplayPortBF/INAV HD/Auto）绘制：该模组用现成的字表替换它们，每个飞控单独选择：Betaflight 的 MAX7456 字体（betaflight、clarity、default、bold、digital、large、vision）、INAV 的 HD 字符集或高可读性字体，各自保留该飞控自己的符号；也可以用在应用中转换的你自己字体图集（.png、.mcm）或 TTF。颜色保持不变。dji 不提供任何字体，保留 DJI 自带的图集。眼镜自身的 OSD 文本（电压、电池、计时器和码率读数）由四种字体绘制：该模组从图集中提供其字形——INAV 的 24x36 字符集、Atkinson Hyperlegible 或你自己的字体——并采用 DJI 的间距，DJI 的图标保持不变。UI 的其余部分不受影响，也不会写入磁盘，因此切回 DJI 时完全恢复原样。",
+      "status": "needs-review",
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
@@ -98,10 +112,73 @@
       "source": "mods/osd_fonts/mod.json",
       "kind": "json"
     },
+    "mods/osd_fonts/web/atlas.ts#ts#2158a4ea4e9e": {
+      "en": "{name} 16x{rows} of {cw}x{ch}",
+      "zh": "{name}：16x{rows}，每个字符 {cw}x{ch}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/atlas.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/atlas.ts#ts#97c13ffa07ed": {
+      "en": "the file holds {value}; this overlay needs {value}",
+      "zh": "文件里是 {value}；此叠加层需要 {value}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/atlas.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/atlas.ts#ts#e39fbc24c67b": {
+      "en": "{name} {cols}x{rows} of {cw}x{ch}",
+      "zh": "{name}：{cols}x{rows}，每个字符 {cw}x{ch}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/atlas.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/canvas.ts#ts#b77ab0be19e5": {
+      "en": "{px}px \"{family}\"",
+      "zh": "{px}px \"{family}\"",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/canvas.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#02a7c3f987b2": {
+      "en": "stream runs past {expect} bytes",
+      "zh": "数据流超出了 {expect} 字节",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#25575267d7ad": {
+      "en": "{name}: {w}x{h} with {length} bytes is not {cols}x{rows} cells of {cw}x{ch}",
+      "zh": "{name}：{w}x{h}、{length} 字节，不符合 {cols}x{rows} 个 {cw}x{ch} 单元格",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
     "mods/osd_fonts/web/dpf.ts#ts#3d60ff78c7d8": {
       "en": "bad code {c} (free {free})",
       "zh": "代码无效 {c}（空闲 {free}）",
       "status": "approved",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#4d2211cfa08d": {
+      "en": "decoded {at} of {expect} bytes",
+      "zh": "已解码 {at} 字节，共 {expect} 字节",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#925be50b2cb2": {
+      "en": "stream has no end",
+      "zh": "数据流没有结束标记",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/dpf.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/dpf.ts#ts#9a35b55a96a3": {
+      "en": "{name}: bad size {w}x{hh}",
+      "zh": "{name}：尺寸 {w}x{hh} 无效",
+      "status": "draft",
       "source": "mods/osd_fonts/web/dpf.ts",
       "kind": "ts"
     },
@@ -112,18 +189,207 @@
       "source": "mods/osd_fonts/web/dpf.ts",
       "kind": "ts"
     },
-    "mods/osd_fonts/web/dpf.ts#ts#b77ab0be19e5": {
-      "en": "{px}px \"{family}\"",
-      "zh": "{px}px \"{family}\"",
-      "status": "approved",
+    "mods/osd_fonts/web/dpf.ts#ts#abf300bea06a": {
+      "en": "{name}: stream outside the file",
+      "zh": "{name}：数据流超出了文件范围",
+      "status": "draft",
       "source": "mods/osd_fonts/web/dpf.ts",
       "kind": "ts"
     },
-    "mods/osd_fonts/web/dpf.ts#ts#c5456b91f6b2": {
-      "en": "decoded {length} of {expect} bytes",
-      "zh": "已解码 {length} / {expect} 字节",
-      "status": "approved",
-      "source": "mods/osd_fonts/web/dpf.ts",
+    "mods/osd_fonts/web/fontsheet.ts#ts#1c86e2cfec71": {
+      "en": "{name}: {w}x{h} does not hold {length} cells of {cw}x{ch}",
+      "zh": "{name}：{w}x{h} 容纳不下 {length} 个 {cw}x{ch} 单元格",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#1e05b6815af1": {
+      "en": "a {w}x{h} image is not a font sheet: expected columns of 256 glyphs",
+      "zh": "{w}x{h} 的图片不是字体图集：应为每列 256 个字形",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#3fb24074fe00": {
+      "en": "pass one size directory (12x18, 24x36 or 36x54)",
+      "zh": "请指定一个尺寸目录（12x18、24x36 或 36x54）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#4b4c05dfc8f1": {
+      "en": "(height 256 x cell height, width a multiple of the cell width) with cells of {sizes}",
+      "zh": "（高度为 256 × 单元格高度，宽度为单元格宽度的整数倍），单元格尺寸为 {sizes}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#524d5349321c": {
+      "en": "sheet: {length} bytes for {w}x{h} RGBA",
+      "zh": "图集：{w}x{h} RGBA 共 {length} 字节",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#52c3f1dc905b": {
+      "en": "code {code} outside 0..{value}",
+      "zh": "编码 {code} 超出 0..{value} 范围",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#736ea801c3b5": {
+      "en": "a {w}x{h} image fits more than one cell size ({value}",
+      "zh": "{w}x{h} 的图片可容纳不止一种单元格尺寸（{value}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#9eab4e663058": {
+      "en": "glyph folder: no NNN.png glyphs",
+      "zh": "字形文件夹：没有 NNN.png 格式的字形",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#a7456e18cc06": {
+      "en": "{name}: not a glyph name",
+      "zh": "{name}：不是有效的字形名称",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#a949c3e63b0c": {
+      "en": ").join(\", \")});",
+      "zh": ").join(\", \")});",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#b0756884a872": {
+      "en": "{name}: code above 4095",
+      "zh": "{name}：编码超过 4095",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#b6d690ab8bc9": {
+      "en": ").join(\", \")}); give the cell size",
+      "zh": ").join(\", \")}); 请指定单元格尺寸",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#b742b4725af1": {
+      "en": "glyph folder: glyphs have different sizes ({value}",
+      "zh": "字形文件夹：各字形大小不一致（{value}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#d413ea12b0b6": {
+      "en": "{name}: range ends before it starts",
+      "zh": "{name}：范围结束位置早于起始位置",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/fontsheet.ts#ts#fe4d02fa14a7": {
+      "en": "{MCM_LINES} (512 glyphs){value}",
+      "zh": "{MCM_LINES}（512 个字形）{value}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/fontsheet.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#2444756108f5": {
+      "en": "zlib data is damaged (repeat with nothing before)",
+      "zh": "zlib 数据损坏（前面没有内容可重复）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#3eb5f3ede1e2": {
+      "en": "zlib data runs past the expected size",
+      "zh": "zlib 数据超出预期大小",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#40e18d56f749": {
+      "en": "zlib preset dictionaries are not supported",
+      "zh": "不支持 zlib 预设字典",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#6a8043a48144": {
+      "en": "zlib data is damaged (distance too far back)",
+      "zh": "zlib 数据损坏（回溯距离太远）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#775a4462c418": {
+      "en": "zlib data is damaged (bad length)",
+      "zh": "zlib 数据损坏（长度无效）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#7d64d2cba584": {
+      "en": "zlib data is damaged (bad block type)",
+      "zh": "zlib 数据损坏（块类型无效）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#9cfd423e79a6": {
+      "en": "zlib data is damaged (bad code)",
+      "zh": "zlib 数据损坏（编码错误）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#af48abdd0991": {
+      "en": "zlib data is {o} bytes, expected {size}",
+      "zh": "zlib 数据为 {o} 字节，预期为 {size} 字节",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#ba83f55834a6": {
+      "en": "zlib data is damaged (too many lengths)",
+      "zh": "zlib 数据损坏（长度值过多）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#c1cc3b80a0bc": {
+      "en": "zlib data is damaged (bad distance)",
+      "zh": "zlib 数据损坏（距离值无效）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#c2c9d695556b": {
+      "en": "zlib data is damaged (stored block)",
+      "zh": "zlib 数据损坏（存储块错误）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#c7ebfb326b08": {
+      "en": "not a zlib stream",
+      "zh": "不是 zlib 数据流",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/inflate.ts#ts#d892d8314c75": {
+      "en": "zlib data is truncated",
+      "zh": "zlib 数据被截断",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/inflate.ts",
       "kind": "ts"
     },
     "mods/osd_fonts/web/main.ts#ts#656f2e2f44dd": {
@@ -168,10 +434,10 @@
       "source": "mods/osd_fonts/web/ofa.ts",
       "kind": "ts"
     },
-    "mods/osd_fonts/web/Panel.svelte#svelte#0d612c12d2ac": {
-      "en": "auto",
-      "zh": "自动",
-      "status": "approved",
+    "mods/osd_fonts/web/Panel.svelte#svelte#03c5a9b8548d": {
+      "en": "ALT 32M LQ 99 0.0V",
+      "zh": "ALT 32M LQ 99 0.0V",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -182,24 +448,17 @@
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/osd_fonts/web/Panel.svelte#svelte#22ad664e9eb9": {
-      "en": "Symbols",
-      "zh": "符号",
-      "status": "approved",
+    "mods/osd_fonts/web/Panel.svelte#svelte#16485c60a51a": {
+      "en": "the {from} preset is not on the goggles",
+      "zh": "眼镜上没有 {from} 预设",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/osd_fonts/web/Panel.svelte#svelte#22cf18b433f6": {
-      "en": "Converted here into the goggles' own atlas format and chosen as",
-      "zh": "在此转换为眼镜自身的图集格式，并选用为",
-      "status": "approved",
-      "source": "mods/osd_fonts/web/Panel.svelte",
-      "kind": "svelte"
-    },
-    "mods/osd_fonts/web/Panel.svelte#svelte#2b6e75c1603a": {
-      "en": "; the symbols keep coming from the setting above. A wide font is shrunk until the widest glyph fits its cell.",
-      "zh": "；符号仍来自上方设置。宽字体会被缩小，直到最宽的字形能放进对应的字符格。",
-      "status": "approved",
+    "mods/osd_fonts/web/Panel.svelte#svelte#251a9e79fe3c": {
+      "en": "while that is dji or uploaded).",
+      "zh": "而那是 DJI 或已上传的）。",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -217,30 +476,9 @@
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/osd_fonts/web/Panel.svelte#svelte#3ea225b7ecff": {
-      "en": "ALT 32M LQ 99 0.0V 99%",
-      "zh": "ALT 32M LQ 99 0.0V 99%",
-      "status": "approved",
-      "source": "mods/osd_fonts/web/Panel.svelte",
-      "kind": "svelte"
-    },
     "mods/osd_fonts/web/Panel.svelte#svelte#46fe5ddf02c0": {
       "en": "{name}: {value} KB written to the goggles.",
       "zh": "{name}：已向眼镜写入 {value} KB。",
-      "status": "approved",
-      "source": "mods/osd_fonts/web/Panel.svelte",
-      "kind": "svelte"
-    },
-    "mods/osd_fonts/web/Panel.svelte#svelte#5bf093a41826": {
-      "en": "no such layer on the goggles",
-      "zh": "眼镜上没有此图层",
-      "status": "approved",
-      "source": "mods/osd_fonts/web/Panel.svelte",
-      "kind": "svelte"
-    },
-    "mods/osd_fonts/web/Panel.svelte#svelte#66bc7bb9dedd": {
-      "en": "Preview of the overlay typeface",
-      "zh": "叠加字体预览",
       "status": "approved",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
@@ -266,10 +504,10 @@
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/osd_fonts/web/Panel.svelte#svelte#85e8c5fe0d80": {
-      "en": "Your own typeface (.ttf, .otf)",
-      "zh": "你自己的字体（.ttf、.otf）",
-      "status": "approved",
+    "mods/osd_fonts/web/Panel.svelte#svelte#87fecc149815": {
+      "en": "{name} has {count} glyphs; an INAV font has 512 (is it a Betaflight font?)",
+      "zh": "{name} 有 {count} 个字形；INAV 字体有 512 个（这是 Betaflight 字体吗？）",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -277,6 +515,20 @@
       "en": "DJI's own typeface: nothing is served.",
       "zh": "DJI 自带字体：不提供字体文件。",
       "status": "approved",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#95115396673a": {
+      "en": "the converted font is {value} KB, more than the {limit} KB this slot takes",
+      "zh": "转换后的字体为 {value} KB，超过此槽位可容纳的 {limit} KB",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#9f720b610105": {
+      "en": ". A font sheet (msp-osd / Walksnail PNG, MAX7456 .mcm) brings its own symbols, in colour; a .mcm keeps its black outline. A .ttf/.otf gives the letters only: its symbols are those of the font chosen above (",
+      "zh": "。字体图集（msp-osd / Walksnail PNG、MAX7456 .mcm）自带彩色符号；.mcm 会保留其黑色描边。.ttf/.otf 只提供字母：其符号来自上方所选字体（",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -294,17 +546,24 @@
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/osd_fonts/web/Panel.svelte#svelte#a92b32c765cf": {
-      "en": "Flight controller overlay",
-      "zh": "飞控叠加显示",
-      "status": "approved",
+    "mods/osd_fonts/web/Panel.svelte#svelte#b1276c414503": {
+      "en": "Converted here into the goggles' own atlases and chosen as",
+      "zh": "在此转换为眼镜自带的图集，并选为",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/osd_fonts/web/Panel.svelte#svelte#bc5a371c5ff5": {
-      "en": "no preview: {previewError}",
-      "zh": "无预览：{previewError}",
-      "status": "approved",
+    "mods/osd_fonts/web/Panel.svelte#svelte#b8125d109769": {
+      "en": "DJI's own atlas: nothing is served.",
+      "zh": "DJI 自带图集：不提供任何内容。",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#b97c4d4cddf2": {
+      "en": "Font",
+      "zh": "字体",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -312,6 +571,20 @@
       "en": "not on the goggles",
       "zh": "眼镜上没有",
       "status": "approved",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#cace34722c16": {
+      "en": "Your own font (.png sheet, .mcm, .ttf, .otf)",
+      "zh": "你自己的字体（.png 图集、.mcm、.ttf、.otf）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#d514df4e90ec": {
+      "en": "Betaflight overlay",
+      "zh": "Betaflight 叠加层",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -326,6 +599,13 @@
       "en": "Preview of the goggles' OSD typeface",
       "zh": "眼镜 OSD 字体预览",
       "status": "approved",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#e242a0b8f676": {
+      "en": "{name} has {count} glyphs, INAV's layout; use it for the INAV overlay",
+      "zh": "{name} 有 {count} 个字形，采用 INAV 布局；请用于 INAV 叠加层",
+      "status": "draft",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -350,6 +630,13 @@
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
     },
+    "mods/osd_fonts/web/Panel.svelte#svelte#ec076fedbfea": {
+      "en": "INAV overlay",
+      "zh": "INAV 叠加层",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
     "mods/osd_fonts/web/Panel.svelte#svelte#f1fbb2b43dca": {
       "en": "Preview",
       "zh": "预览",
@@ -363,6 +650,111 @@
       "status": "approved",
       "source": "mods/osd_fonts/web/Panel.svelte",
       "kind": "svelte"
+    },
+    "mods/osd_fonts/web/Panel.svelte#svelte#f4586af53f53": {
+      "en": "no {name} in the file",
+      "zh": "文件中没有 {name}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/osd_fonts/web/png.ts#ts#074f410b0d43": {
+      "en": "png: {kind} chunk runs past the end of the file (truncated?)",
+      "zh": "png：{kind} 数据块超出了文件末尾（文件可能被截断？）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#0c78136b34cd": {
+      "en": "png: no IHDR",
+      "zh": "png：缺少 IHDR 块",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#0d71713e41c6": {
+      "en": "png: palette image without PLTE",
+      "zh": "png：调色板图像缺少 PLTE 块",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#1b6082470195": {
+      "en": "png: short IHDR",
+      "zh": "png：IHDR 块长度不足",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#1be62c06a604": {
+      "en": "png: no IEND (truncated?)",
+      "zh": "png：缺少 IEND 块（文件可能被截断？）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#65b4ad424665": {
+      "en": "png: empty image {w}x{h}",
+      "zh": "png：图像为空，尺寸 {w}x{h}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#70d6e65b1fa6": {
+      "en": "png: interlaced (Adam7) images are not supported; re-save without interlacing",
+      "zh": "png：不支持隔行扫描（Adam7）图像；请重新保存并关闭隔行扫描",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#7ef3f4f801a3": {
+      "en": "png: palette index {idx} out of range",
+      "zh": "png：调色板索引 {idx} 超出范围",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#84bcadfb56c6": {
+      "en": "png: image data does not inflate ({error})",
+      "zh": "png：图像数据解压失败（{error}）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#8aedbf739e7e": {
+      "en": "png: unknown colour type {type}",
+      "zh": "png：未知的颜色类型 {type}",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#99adf26dceaa": {
+      "en": "png: bad filter {f} on row {y}",
+      "zh": "png：第 {y} 行的滤波器类型 {f} 无效",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#b603db86efdf": {
+      "en": "png: {w}x{h} is too large for a font sheet",
+      "zh": "png：{w}x{h} 尺寸过大，无法用作字体图集",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#c97d50dd4792": {
+      "en": "png: bit depth {depth} with colour type {type} is not supported (8-bit only, or a 1/2/4-bit palette)",
+      "zh": "png：不支持位深 {depth} 与颜色类型 {type} 的组合（仅支持 8 位，或 1/2/4 位调色板）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
+    },
+    "mods/osd_fonts/web/png.ts#ts#fdade2e62ef5": {
+      "en": "png: not a PNG file (bad signature)",
+      "zh": "png：不是 PNG 文件（文件签名无效）",
+      "status": "draft",
+      "source": "mods/osd_fonts/web/png.ts",
+      "kind": "ts"
     }
   }
 }

@@ -4,13 +4,13 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/pcdisplay",
-    "tree": "4f856772e6a7c2a98167dcca4999eba46e68e935"
+    "tree": "c23d0f9b81afe557d0aec594322716b841ca3cad"
   },
   "strings": {
     "mods/pcdisplay/mod.json:description": {
-      "en": "Shows an H.264/HEVC stream from the PC on the goggles' video plane with hardware decoding, and sends the head orientation back. Start it from More → tinkerglass → Mods → PC Display with OK on the page's first row, then connect from the web app or eyepiece-pc.",
-      "zh": "在眼镜的视频画面上显示来自 PC 的 H.264/HEVC 串流，支持硬件解码，并将头部朝向回传。从 更多 → tinkerglass → 模组 → PC Display 启动，在页面第一行按 OK，然后从 Web 应用或 eyepiece-pc 连接。",
-      "status": "approved",
+      "en": "Shows an H.264/HEVC stream from the PC on the goggles' video plane with hardware decoding, and sends the head orientation back. Start it from More → tinkerglass → Mods → PC Display with OK on the page's first row, then connect from the tinkerglass app.",
+      "zh": "在眼镜的视频画面上显示来自 PC 的 H.264/HEVC 串流，支持硬件解码，并将头部朝向回传。从 更多 → tinkerglass → 模组 → PC Display 启动，在页面第一行按 OK，然后从 tinkerglass 应用连接。",
+      "status": "needs-review",
       "source": "mods/pcdisplay/mod.json",
       "kind": "json"
     },
@@ -29,9 +29,9 @@
       "kind": "json"
     },
     "mods/pcdisplay/mod.json:links.companions[0].label": {
-      "en": "eyepiece-pc (PC app)",
-      "zh": "eyepiece-pc（PC 应用）",
-      "status": "approved",
+      "en": "tinkerglass app",
+      "zh": "tinkerglass 应用",
+      "status": "needs-review",
       "source": "mods/pcdisplay/mod.json",
       "kind": "json"
     },
@@ -91,10 +91,17 @@
       "source": "mods/pcdisplay/web/encoder.ts",
       "kind": "ts"
     },
-    "mods/pcdisplay/web/encoder.ts#ts#de3528ed45b8": {
-      "en": "this browser did not confirm any encoder for {size} (tried {what}); use eyepiece-pc",
-      "zh": "此浏览器未确认 {size} 的任何编码器（尝试了 {what}）；请使用 eyepiece-pc",
-      "status": "approved",
+    "mods/pcdisplay/web/encoder.ts#ts#da4cf2b38ab2": {
+      "en": "and both rate-control modes); choose Auto or another codec/encoder, or use the tinkerglass app",
+      "zh": "以及两种码率控制模式）；请选择自动或其他编解码器/编码器，或使用 tinkerglass 应用",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/encoder.ts",
+      "kind": "ts"
+    },
+    "mods/pcdisplay/web/encoder.ts#ts#ed19313ca325": {
+      "en": "this browser did not confirm any encoder for {size} (tried {what}); use the tinkerglass app",
+      "zh": "此浏览器未确认任何可用于 {size} 的编码器（已尝试 {what}）；请使用 tinkerglass 应用",
+      "status": "draft",
       "source": "mods/pcdisplay/web/encoder.ts",
       "kind": "ts"
     },
@@ -105,11 +112,25 @@
       "source": "mods/pcdisplay/web/encoder.ts",
       "kind": "ts"
     },
-    "mods/pcdisplay/web/encoder.ts#ts#f908b22cddb7": {
-      "en": "and both rate-control modes); choose Auto or another codec/encoder, or use eyepiece-pc",
-      "zh": "以及两种码率控制模式）；请选择自动或其他编解码器/编码器，或使用 eyepiece-pc",
-      "status": "approved",
-      "source": "mods/pcdisplay/web/encoder.ts",
+    "mods/pcdisplay/web/engine.ts#ts#1ff6eaaec826": {
+      "en": "PC Display ended{value}",
+      "zh": "PC Display 已结束{value}",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/engine.ts",
+      "kind": "ts"
+    },
+    "mods/pcdisplay/web/engine.ts#ts#532450cdc21a": {
+      "en": "pcdisplay: {value}",
+      "zh": "pcdisplay：{value}",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/engine.ts",
+      "kind": "ts"
+    },
+    "mods/pcdisplay/web/engine.ts#ts#6d6ed07ea129": {
+      "en": "PC Display sent something else than its protocol",
+      "zh": "PC Display 发送了不符合其协议的内容",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/engine.ts",
       "kind": "ts"
     },
     "mods/pcdisplay/web/main.ts#ts#656f2e2f44dd": {
@@ -126,10 +147,10 @@
       "source": "mods/pcdisplay/web/main.ts",
       "kind": "ts"
     },
-    "mods/pcdisplay/web/Panel.svelte#svelte#08863af79e4e": {
-      "en": "Use Chrome or Edge, or eyepiece-pc.",
-      "zh": "请使用 Chrome 或 Edge，或 eyepiece-pc。",
-      "status": "approved",
+    "mods/pcdisplay/web/Panel.svelte#svelte#09613a4d0951": {
+      "en": "Or stream a screen or window from this page, without the program:",
+      "zh": "或者直接从本页面串流屏幕或窗口，无需运行程序：",
+      "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -144,6 +165,13 @@
       "en": "stopped: {r}",
       "zh": "已停止：{r}",
       "status": "approved",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/pcdisplay/web/Panel.svelte#svelte#1c97a8e0651a": {
+      "en": ". Only one of them can stream at a time.",
+      "zh": "。同一时间只能有一个进行串流。",
+      "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -210,13 +238,6 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/pcdisplay/web/Panel.svelte#svelte#53691746d6ac": {
-      "en": "http://127.0.0.1:4174/",
-      "zh": "http://127.0.0.1:4174/",
-      "status": "approved",
-      "source": "mods/pcdisplay/web/Panel.svelte",
-      "kind": "svelte"
-    },
     "mods/pcdisplay/web/Panel.svelte#svelte#57ba58f9000a": {
       "en": "· send→shown {value}/{value} ms · encode {value} ms",
       "zh": "· 发送→显示 {value}/{value} ms · 编码 {value} ms",
@@ -245,6 +266,13 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
+    "mods/pcdisplay/web/Panel.svelte#svelte#629710cd230a": {
+      "en": "the browser refused",
+      "zh": "浏览器拒绝了",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
     "mods/pcdisplay/web/Panel.svelte#svelte#63767730ed29": {
       "en": "A software encoder may not keep up at {W}x{H} and {fps} fps (CPU load, latency); the numbers while streaming show what it manages.",
       "zh": "软件编码器在 {W}x{H} 和 {fps} fps 下可能跟不上（受 CPU 负载、延迟影响）；串流时显示的数字可看出它的实际表现。",
@@ -266,6 +294,13 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
+    "mods/pcdisplay/web/Panel.svelte#svelte#706287b187de": {
+      "en": "Use Chrome or Edge, or the tinkerglass desktop app.",
+      "zh": "请使用 Chrome 或 Edge，或使用 tinkerglass 桌面应用。",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
     "mods/pcdisplay/web/Panel.svelte#svelte#79d75163028d": {
       "en": "It may still have a hardware encoder it doesn't report for this setting",
       "zh": "它可能仍有硬件编码器，只是没有针对此设置报告出来",
@@ -277,6 +312,13 @@
       "en": "{codecString}, {width}x{height}",
       "zh": "{codecString}, {width}x{height}",
       "status": "approved",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/pcdisplay/web/Panel.svelte#svelte#877b5082bc30": {
+      "en": "Start PC Display",
+      "zh": "启动 PC Display",
+      "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -308,6 +350,13 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
+    "mods/pcdisplay/web/Panel.svelte#svelte#9c3f8d381863": {
+      "en": "A quick way to try it: streams a screen or window of this computer to the goggles. For daily use (lower latency, any GPU, opentrack output) open this panel in the tinkerglass desktop app, or run",
+      "zh": "快速试用方法：将本电脑的屏幕或窗口串流到眼镜。日常使用（更低延迟、任意 GPU、opentrack 输出）请在 tinkerglass 桌面应用中打开此面板，或运行",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
     "mods/pcdisplay/web/Panel.svelte#svelte#9e253470c876": {
       "en": "Stop",
       "zh": "停止",
@@ -315,10 +364,10 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/pcdisplay/web/Panel.svelte#svelte#a34a444150a0": {
-      "en": "A quick way to try it: streams a screen or window of this computer to the goggles. For daily use (lower latency, any GPU, opentrack output) use eyepiece-pc.",
-      "zh": "快速试用方法：将本电脑的屏幕或窗口串流到眼镜。日常使用（延迟更低、支持任意 GPU、可输出 opentrack）请使用 eyepiece-pc。",
-      "status": "approved",
+    "mods/pcdisplay/web/Panel.svelte#svelte#a2db4a5d17ee": {
+      "en": "Close PC Display",
+      "zh": "关闭 PC Display",
+      "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -336,6 +385,13 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
+    "mods/pcdisplay/web/Panel.svelte#svelte#b07d6952e7d1": {
+      "en": "This browser can't share a screen with a web page (phones can't). Open this page on a computer.",
+      "zh": "此浏览器无法与网页共享屏幕（手机不支持）。请在电脑上打开此页面。",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
     "mods/pcdisplay/web/Panel.svelte#svelte#b6ffeb8baccf": {
       "en": "Auto (H.265, else H.264)",
       "zh": "自动（H.265，否则 H.264）",
@@ -350,24 +406,10 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
-    "mods/pcdisplay/web/Panel.svelte#svelte#c04f9a8034f2": {
-      "en": "This browser can't share a screen with a web page (phones can't). Open this page on a computer, or use eyepiece-pc.",
-      "zh": "此浏览器无法与网页共享屏幕（手机不支持）。请在电脑上打开此页面，或使用 eyepiece-pc。",
-      "status": "approved",
-      "source": "mods/pcdisplay/web/Panel.svelte",
-      "kind": "svelte"
-    },
-    "mods/pcdisplay/web/Panel.svelte#svelte#c1315bb56f11": {
-      "en": "eyepiece-pc's web UI is at",
-      "zh": "eyepiece-pc 的 Web UI 位于",
-      "status": "approved",
-      "source": "mods/pcdisplay/web/Panel.svelte",
-      "kind": "svelte"
-    },
-    "mods/pcdisplay/web/Panel.svelte#svelte#c9aa306a24c1": {
-      "en": "when it runs on this computer. Only one of the two can stream at a time.",
-      "zh": "当它在此电脑上运行时。两者一次只能有一个进行串流。",
-      "status": "approved",
+    "mods/pcdisplay/web/Panel.svelte#svelte#b7e20f80c420": {
+      "en": "PC Display is not running.",
+      "zh": "PC Display 未在运行。",
+      "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -396,6 +438,13 @@
       "en": "Recenter",
       "zh": "重新居中",
       "status": "approved",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/pcdisplay/web/Panel.svelte#svelte#db6322323726": {
+      "en": "tg run pcdisplay",
+      "zh": "tg run pcdisplay",
+      "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
@@ -462,6 +511,20 @@
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
     },
+    "mods/pcdisplay/web/Panel.svelte#svelte#ff9319d58f2d": {
+      "en": "Starting PC Display…",
+      "zh": "正在启动 PC Display…",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/Panel.svelte",
+      "kind": "svelte"
+    },
+    "mods/pcdisplay/web/preferences.ts#ts#ac0bd7c7ce01": {
+      "en": "pcdisplay: preferences not kept: {error}",
+      "zh": "pcdisplay：偏好设置未保存：{error}",
+      "status": "draft",
+      "source": "mods/pcdisplay/web/preferences.ts",
+      "kind": "ts"
+    },
     "mods/pcdisplay/web/stream.ts#ts#015e790f4af1": {
       "en": "{accel} ({codec}) did not start: {error}",
       "zh": "{accel}（{codec}）未启动：{error}",
@@ -501,6 +564,13 @@
       "en": "encoder: {a} not confirmed by the browser",
       "zh": "编码器：{a} 未获浏览器确认",
       "status": "approved",
+      "source": "mods/pcdisplay/web/stream.ts",
+      "kind": "ts"
+    },
+    "mods/pcdisplay/web/stream.ts#ts#4353e77f6285": {
+      "en": "; use the tinkerglass app",
+      "zh": "；请使用 tinkerglass 应用",
+      "status": "draft",
       "source": "mods/pcdisplay/web/stream.ts",
       "kind": "ts"
     },
@@ -591,13 +661,6 @@
     "mods/pcdisplay/web/stream.ts#ts#b66e08c7f1b5": {
       "en": "the bridge is already showing something else: close PC Display on the goggles and start it again",
       "zh": "桥接已在显示其他内容：请在眼镜上关闭 PC Display 并重新启动",
-      "status": "approved",
-      "source": "mods/pcdisplay/web/stream.ts",
-      "kind": "ts"
-    },
-    "mods/pcdisplay/web/stream.ts#ts#be63222824f9": {
-      "en": "; use eyepiece-pc",
-      "zh": "；请使用 eyepiece-pc",
       "status": "approved",
       "source": "mods/pcdisplay/web/stream.ts",
       "kind": "ts"

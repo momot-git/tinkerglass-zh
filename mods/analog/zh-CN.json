@@ -4,13 +4,13 @@
   "locale": "zh-CN",
   "source": {
     "path": "mods/analog",
-    "tree": "a0fb53dd349fcb69841d3bdab09eb32cdc70c381"
+    "tree": "356762b6e9f2be8b61fe44fdc3b54308e088afe7"
   },
   "strings": {
     "mods/analog/mod.json:config.antennas.help": {
-      "en": "All four antennas combined on the goggles, the best two, or the best one alone. Simulated: about 6 dB less noise with four equal antennas (3 dB with two), nothing lost when some are weak. The picture starts again within a second.",
-      "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或是仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。画面会在一秒内恢复。",
-      "status": "approved",
+      "en": "All four antennas combined on the goggles, the best two, or the best one alone. Simulated: about 6 dB less noise with four equal antennas (3 dB with two), nothing lost when some are weak. With all four and CP offload, the Goggles 3's left and right one each come from the fold-out antenna or the one in the headband, whichever adds more. The picture starts again within a second.",
+      "zh": "眼镜的四根天线可以合并接收，也可以只选用信号最好的两根，或是仅用信号最好的单根天线。\n仿真结果：四根天线信号均衡时，噪声大约降低 6 dB（两根时降低 3 dB）；部分天线信号偏弱也不会损失性能。使用全部四根天线并开启 CP offload 时，Goggles 3 左右两侧各取折叠天线或头带天线中信号更强的一根。画面会在一秒内恢复。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -39,6 +39,20 @@
       "en": "All four",
       "zh": "全部四根",
       "status": "approved",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.auto_rec.help": {
+      "en": "Records by itself: from the moment the picture locks until it has been gone for 5 seconds. One you stop yourself stays stopped until the picture has been gone; one you start yourself is not stopped.",
+      "zh": "自动录制：从画面锁定那一刻开始录，直到画面消失 5 秒后停止。你手动停止的录制会保持停止，直到画面消失；你手动开始的录制不会被自动停止。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.auto_rec.label": {
+      "en": "Auto REC",
+      "zh": "自动录制",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -120,9 +134,9 @@
       "kind": "json"
     },
     "mods/analog/mod.json:config.cp_offload.help": {
-      "en": "All four antennas: offloads 4-antenna combining onto the radio's idle 624 MHz CP core, which leaves the goggles' own cores more idle. The picture has the same quality and comes a little later (estimated under 1 ms). Falls back automatically if unavailable. The picture starts again within a second.",
-      "zh": "全部四根天线：把四天线合并处理交给射频芯片空闲的 624 MHz CP 核心，让眼镜自身的核心更空闲。画面质量不变，但会稍晚一点到达（估计低于 1 ms）。不可用时自动回退。画面会在一秒内重新开始。",
-      "status": "approved",
+      "en": "All four antennas: offloads 4-antenna combining onto the radio's idle 624 MHz CP core, which leaves the goggles' own cores more idle. The picture has the same quality and comes a little later (estimated under 1 ms). Falls back automatically if unavailable. Off: the Goggles 3's antennas in the headband are not used. The picture starts again within a second.",
+      "zh": "全部四根天线：把四天线合并处理交给射频芯片空闲的 624 MHz CP 核心，让眼镜自身的核心更空闲。画面质量不变，但会稍晚一点到达（估计低于 1 ms）。不可用时自动回退。关闭：不使用 Goggles 3 头带上的天线。画面会在一秒内重新开始。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -130,6 +144,34 @@
       "en": "CP offload",
       "zh": "CP 卸载",
       "status": "approved",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.cross_colour.help": {
+      "en": "NTSC: less rainbow on the edges of the flight controller's OSD and on fine slanted detail (fences, branches); colour on such edges gets a little paler. PAL is unchanged. Applies at once.",
+      "zh": "NTSC：减少飞控 OSD 边缘和细斜线细节（栅栏、树枝）上的彩虹色；这些边缘的颜色会稍微变淡。PAL 不变。立即生效。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.cross_colour.label": {
+      "en": "Cross-colour filter",
+      "zh": "串色滤波器",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.grain_filter.help": {
+      "en": "Smooths the grain in level parts of a noisy picture, such as the sky. Edges and the OSD stay; the finest texture softens, and at the edge of range thin OSD strokes get a little fainter. A clean picture is unchanged. Applies at once.",
+      "zh": "平滑有噪点画面中平坦区域（如天空）的噪点。边缘和 OSD 保留；最细的纹理变柔和，在信号边缘处细 OSD 笔画会稍微变淡。干净画面不变。立即生效。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.grain_filter.label": {
+      "en": "Grain filter",
+      "zh": "噪点滤波器",
+      "status": "draft",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -267,9 +309,9 @@
       "kind": "json"
     },
     "mods/analog/mod.json:config.picture_shape.help": {
-      "en": "4:3 fills 1440x1080; 16:9 fills the whole width for a wide camera. Native 2x centres 1280x960 with doubled pixels across and exact 2x NTSC height (4:3 on PAL), keeping the OSD crisp. The picture starts again a second or two later.",
-      "zh": "4:3 会填满 1440x1080；16:9 则适合宽幅摄像头，填满整个宽度。原生 2x 会居中显示 1280x960，横向像素加倍，NTSC 高度精确为 2x（PAL 为 4:3），同时保持 OSD 清晰。画面会在一两秒后重新开始。",
-      "status": "approved",
+      "en": "4:3 fills 1440x1080; 16:9 fills the whole width for a wide camera. Native 2x centres 1280x960 with doubled pixels across and exact 2x NTSC height (4:3 on PAL), keeping the OSD crisp. Small centres 1024x768, 4:3 and 29 % smaller each way, the flight controller's OSD with it. The picture starts again a second or two later.",
+      "zh": "4:3 会填满 1440x1080；16:9 则适合宽幅摄像头，填满整个宽度。原生 2x 会居中显示 1280x960，横向像素加倍，NTSC 高度精确为 2x（PAL 为 4:3），同时保持 OSD 清晰。小尺寸会居中显示 1024x768，4:3 比例，横向和纵向各缩小 29%，飞控 OSD 也随之缩小。画面会在一两秒后重新开始。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -287,10 +329,122 @@
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
-    "mods/analog/mod.json:config.search_on_open.help": {
-      "en": "In analog mode, opening the channel list searches the band by itself when the last search is old or found no video. Never while a picture is on air, and a search stops the picture. In O4 mode only the very first entry searches.",
-      "zh": "在模拟模式下，打开频道列表时，如果上次搜索已过时或没找到视频，就会自动搜索频段。画面正在播放时绝不会搜索，而且搜索会中断画面。在 O4 模式下，只有第一次进入时会搜索。",
+    "mods/analog/mod.json:config.picture_shape.options[3]": {
+      "en": "Small",
+      "zh": "小",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_off.help": {
+      "en": "Goggles 3 only. Experimental. Unused this long, the goggles switch off as their power button does, never sooner than 1 min after the time set for Power save. A warning of soft clicks fills the last minute; any use cancels it. Off: never.",
+      "zh": "仅限眼镜 3。实验性功能。闲置达到设定时长后，眼镜会像按电源键一样关机，但绝不会早于省电设定时间之后 1 分钟。最后一分钟会响起轻柔的咔嗒声警告；任何操作都会取消关机。关闭：永不关机。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_off.label": {
+      "en": "Power off after",
+      "zh": "闲置后关机",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_off.options[0]": {
+      "en": "Off",
+      "zh": "关闭",
       "status": "approved",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_off.options[1]": {
+      "en": "5 min",
+      "zh": "5 分钟",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_off.options[2]": {
+      "en": "10 min",
+      "zh": "10 分钟",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_off.options[3]": {
+      "en": "15 min",
+      "zh": "15 分钟",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_off.options[4]": {
+      "en": "30 min",
+      "zh": "30 分钟",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_save.help": {
+      "en": "Goggles 3 only. Experimental. Unused this long and without a signal for as long, the picture ends and the radio parks with the memory clock lowered. A key, a move or putting the goggles on brings the picture back. Off: no park.",
+      "zh": "仅限眼镜 3。实验性功能。闲置达到设定时长且同样长时间没有信号后，画面会结束，射频部分进入停泊状态并降低内存时钟。按任意键、移动或戴上眼镜即可恢复画面。关闭：不进入停泊。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_save.label": {
+      "en": "Power save",
+      "zh": "省电",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_save.options[0]": {
+      "en": "Off",
+      "zh": "关闭",
+      "status": "approved",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_save.options[1]": {
+      "en": "1 min",
+      "zh": "1 分钟",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_save.options[2]": {
+      "en": "5 min",
+      "zh": "5 分钟",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_save.options[3]": {
+      "en": "10 min",
+      "zh": "10 分钟",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_volume.help": {
+      "en": "Loudness of the warning's clicks; 100 % is a stock button click, whatever the Sounds mod is set to. A change plays one click. 0: silent, and then the goggles never switch off.",
+      "zh": "警告咔嗒声的音量；100% 相当于原厂按键声，不受声音模组设置影响。更改时会播放一声咔嗒。0：静音，此时眼镜永不自动关机。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.power_volume.label": {
+      "en": "Warning volume",
+      "zh": "警告音量",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.search_on_open.help": {
+      "en": "Off by default: the channel matrix opens right away on your last channel so you can tune immediately or pick any channel. When on, opening in analog mode searches automatically if the last scan is old or found no video (never over a live picture).",
+      "zh": "默认关闭：打开频道列表时会直接停在上次使用的频道，方便立即调谐或选择任意频道。开启后，在模拟模式下打开频道列表时，如果上次扫描已过时或没找到视频，就会自动搜索（画面正在播放时绝不会搜索）。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -302,9 +456,9 @@
       "kind": "json"
     },
     "mods/analog/mod.json:config.steady_black.help": {
-      "en": "Each line takes the smoothed black level instead of its own: fewer bright and dark stripes on a weak link. Applies at once.",
-      "zh": "每一行都采用平滑后的黑电平，而不是各自的黑电平：弱链路下亮暗条纹更少。立即生效。",
-      "status": "approved",
+      "en": "Each line takes the black level learnt from clean lines instead of its own: fewer bright and dark stripes on a weak link, no dark band after a Wi-Fi burst. Applies at once.",
+      "zh": "每一行都采用从干净行学到的黑电平，而不是各自的黑电平：弱链路下亮暗条纹更少，Wi-Fi 突发后也不会出现暗带。立即生效。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -316,9 +470,9 @@
       "kind": "json"
     },
     "mods/analog/mod.json:config.sync_flywheel.help": {
-      "en": "Line and field syncs are taken only where the camera's timing puts them; in noise the picture keeps its place instead of tearing or jumping. Off: any sync pulse is taken. Applies at once.",
-      "zh": "只在摄像头时序指定的位置采用行同步和场同步；遇到噪声时，画面会保持原位，不会撕裂或跳动。关闭：采用任何同步脉冲。立即生效。",
-      "status": "approved",
+      "en": "Line and field syncs are taken only where the camera's timing puts them; in noise the picture keeps its place instead of tearing or jumping. Off: any sync pulse is taken, and the antennas in the headband are not used. Applies at once.",
+      "zh": "只在摄像头时序指定的位置采用行同步和场同步；遇到噪声时，画面会保持原位，不会撕裂或跳动。关闭：采用任何同步脉冲，且不使用头带上的天线。立即生效。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -330,9 +484,9 @@
       "kind": "json"
     },
     "mods/analog/mod.json:config.temporal_filter.help": {
-      "en": "Mixes still parts of the picture with the frame before: less grain. Applies at once.",
-      "zh": "把画面中静止的部分与前一帧混合：减少颗粒。立即生效。",
-      "status": "approved",
+      "en": "Mixes still parts of the picture with the frame before: less grain, by the noise the decoder measures. Also mends the dots left by clicks of a weak signal. Applies at once.",
+      "zh": "把画面中静止的部分与前一帧混合：减少颗粒，减少量取决于解码器测得的噪声。还能修补弱信号黑白噪点（雪花点）留下的斑点。立即生效。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -343,10 +497,38 @@
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
+    "mods/analog/mod.json:config.weak_picture.help": {
+      "en": "On a weak link the decoder narrows its bandwidth as the noise grows: much less grain and colour confetti, softer detail and paler colour on small things. A strong picture is unchanged. Applies at once.",
+      "zh": "弱链路时，解码器会随噪声增大而收窄带宽：噪点和彩色杂点大幅减少，细节变柔和，小物体的颜色变淡。强信号画面不变。立即生效。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.weak_picture.label": {
+      "en": "Calm weak picture",
+      "zh": "弱信号画面稳定",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.weak_recovery.help": {
+      "en": "All four antennas at 20 MHz: on a weak link the goggles follow the carrier and take the phase in a band a third as wide. On recordings fewer white and black dots and torn lines, the more the weaker the signal. Flown three times with an NTSC camera. A strong signal is unchanged. Applies at once.",
+      "zh": "四根天线均为 20 MHz 时：弱链路下眼镜会跟随载波，并在宽度仅为三分之一的频带内提取相位。录制画面中的黑白噪点（雪花点）和撕裂线会减少，信号越弱减少越明显。已用 NTSC 摄像头飞行测试三次。强信号不变。立即生效。",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
+    "mods/analog/mod.json:config.weak_recovery.label": {
+      "en": "Weak signal recovery",
+      "zh": "弱信号恢复",
+      "status": "draft",
+      "source": "mods/analog/mod.json",
+      "kind": "json"
+    },
     "mods/analog/mod.json:description": {
-      "en": "Analog video without a receiver module: the goggles' own O4 radio receives it. All four antennas are combined on the goggles (maximum-ratio combining), so the picture holds up better on a weak link; the 20 MHz bandwidth gives more colour and less grain. A band search lists the active channels. ANALOG is one more aircraft in the stock Select Aircraft menu; recording, the Album and switching back to O4 work as usual. Push the joystick up for a quick bar with band, channel and signal. Beta: Goggles 3 with firmware 01.00.1600 only.",
-      "zh": "无需外接接收模块即可接收模拟图传：眼镜本身的 O4 无线模块负责接收模拟信号。眼镜的四根天线做合并接收（最大比合并），信号差的时候画面稳定性更好；20 MHz 带宽带来更丰富的色彩、更少噪点。频段搜索可以列出当前可用频道。\n在原厂的选择飞行器菜单里会多出一项「ANALOG（模拟）」；录像、相册、切回 O4 数字图传都可以正常使用。向上推摇杆，会弹出快捷栏，显示频段、频道与信号强度。\n测试版限制：仅 Goggles 3、固件版本 01.00.1600 支持该功能。",
-      "status": "approved",
+      "en": "Analog video via the goggles' own O4 radio, no receiver module. Combines all four antennas (maximum-ratio combining) for a steadier picture on weak links. Band search lists active channels. Adds Analog to the Select Aircraft menu. Stable on Goggles 3 (firmware 01.00.1600), new on Goggles N3 (01.00.1500).",
+      "zh": "无需外接接收模块，通过眼镜自身的 O4 无线模块接收模拟图传。四根天线做合并接收（最大比合并），弱链路下画面更稳定。频段搜索会列出当前有信号的频道。在“选择飞行器”菜单中增加 Analog 选项。Goggles 3（固件 01.00.1600）上稳定，Goggles N3（01.00.1500）上为新功能。",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },
@@ -358,9 +540,9 @@
       "kind": "json"
     },
     "mods/analog/mod.json:home.hint": {
-      "en": "In Select Aircraft, pick ANALOG",
-      "zh": "在“选择飞行器”中选择 ANALOG",
-      "status": "approved",
+      "en": "In Select Aircraft, pick Analog",
+      "zh": "在“选择飞行器”中选择 Analog",
+      "status": "needs-review",
       "source": "mods/analog/mod.json",
       "kind": "json"
     },

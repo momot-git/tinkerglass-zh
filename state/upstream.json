@@ -1,17 +1,17 @@
 {
   "repo": "https://github.com/tinkerglass-org/tinkerglass.git",
   "branch": "main",
-  "commit": "2bf589a68ebe3ebdb151653645c7c86cebe62ace",
+  "commit": "dd5e6c887685481f9492e3b2fa66083d6bea6f8b",
   "mods": {
-    "aircraft_list": "a55b086b44df984c69ecb645dbafe2d631853390",
-    "analog": "a0fb53dd349fcb69841d3bdab09eb32cdc70c381",
-    "background": "7c11eddb96be7bbdb89729e4a3f1a4335e3ad799",
-    "crashtest": "978d0b6fc7495939048fd22f1ed3c636fd738a4c",
-    "network": "786304e219a4f459f83b82cb05271051b07928dc",
-    "osd_fonts": "29b636a23a98a074db4450b3ff59775562d3d79e",
-    "pcdisplay": "4f856772e6a7c2a98167dcca4999eba46e68e935",
-    "screencast": "251179fa2a70206de246ec53c35c8e10f143c3ec",
-    "sounds": "e95bd18839243c7ac6d137f250a19cf48a5bed44",
-    "template": "32a8a09f3aa45ec4981a0a1e565118ba36d5cbc6"
+    "aircraft_list": "e9d8c15064fcd85c1ad9d4f0f023e20d4d229f5d",
+    "analog": "356762b6e9f2be8b61fe44fdc3b54308e088afe7",
+    "background": "7b6a8c8685c4d5c7280d329ddf20be322e43f4f0",
+    "crashtest": "f2e70ef5b811b875b1f3b6f1c0aaa7329e3dade0",
+    "network": "614da33585ecf25c98b396b8d47308625881f8af",
+    "osd_fonts": "af6fc0ac695a8585ec9e29fedc97f34f4b6e34e8",
+    "pcdisplay": "c23d0f9b81afe557d0aec594322716b841ca3cad",
+    "screencast": "ed039cd7651ffd40368813484f40c783c997e647",
+    "sounds": "166bccbb4d80b4877a0e24e150282a4ea06976be",
+    "template": "30313880b1ba95d8bd7e925b6d360ca1583fc787"
   }
 }

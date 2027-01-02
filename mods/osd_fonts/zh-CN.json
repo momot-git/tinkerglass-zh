@@ -345,7 +345,7 @@
     },
     "mods/osd_fonts/web/inflate.ts#ts#9cfd423e79a6": {
       "en": "zlib data is damaged (bad code)",
-      "zh": "zlib 数据损坏（编码错误）",
+      "zh": "zlib 数据损坏（编码无效）",
       "status": "draft",
       "source": "mods/osd_fonts/web/inflate.ts",
       "kind": "ts"

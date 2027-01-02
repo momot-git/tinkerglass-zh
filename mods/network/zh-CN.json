@@ -506,7 +506,7 @@
     },
     "mods/network/web/Panel.svelte#svelte#a6eb8c6b03b7": {
       "en": "Join: the goggles join your Wi-Fi network",
-      "zh": "连接：眼镜加入你的 Wi-Fi 网络",
+      "zh": "加入：眼镜加入你的 Wi-Fi 网络",
       "status": "draft",
       "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"
@@ -569,7 +569,7 @@
     },
     "mods/network/web/Panel.svelte#svelte#cbbf6e5be1a9": {
       "en": "Set the join band to 2.4 GHz",
-      "zh": "将连接频段设为 2.4 GHz",
+      "zh": "将加入频段设为 2.4 GHz",
       "status": "draft",
       "source": "mods/network/web/Panel.svelte",
       "kind": "svelte"

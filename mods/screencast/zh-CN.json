@@ -688,7 +688,7 @@
     },
     "mods/screencast/web/Panel.svelte#svelte#dff43ae73128": {
       "en": "If the goggles are in DJI USB mode, use “Switch for PC apps” above before starting.",
-      "zh": "如果眼镜处于 DJI USB 模式，请先使用上方的“Switch for PC apps”再开始。",
+      "zh": "如果眼镜处于 DJI USB 模式，请先使用上方的“Switch for PC apps”，再开始。",
       "status": "draft",
       "source": "mods/screencast/web/Panel.svelte",
       "kind": "svelte"

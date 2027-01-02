@@ -9,7 +9,7 @@
   "strings": {
     "mods/pcdisplay/mod.json:description": {
       "en": "Shows an H.264/HEVC stream from the PC on the goggles' video plane with hardware decoding, and sends the head orientation back. Start it from More → tinkerglass → Mods → PC Display with OK on the page's first row, then connect from the tinkerglass app.",
-      "zh": "在眼镜的视频画面上显示来自 PC 的 H.264/HEVC 串流，支持硬件解码，并将头部朝向回传。从 更多 → tinkerglass → 模组 → PC Display 启动，在页面第一行按 OK，然后从 tinkerglass 应用连接。",
+      "zh": "在眼镜的视频画面上显示来自 PC 的 H.264/HEVC 串流，支持硬件解码，并将头部朝向回传。启动方法：进入 更多 → tinkerglass → 模组 → PC Display，在页面第一行按 OK，然后从 tinkerglass 应用连接。",
       "status": "needs-review",
       "source": "mods/pcdisplay/mod.json",
       "kind": "json"
@@ -352,7 +352,7 @@
     },
     "mods/pcdisplay/web/Panel.svelte#svelte#9c3f8d381863": {
       "en": "A quick way to try it: streams a screen or window of this computer to the goggles. For daily use (lower latency, any GPU, opentrack output) open this panel in the tinkerglass desktop app, or run",
-      "zh": "快速试用方法：将本电脑的屏幕或窗口串流到眼镜。日常使用（更低延迟、任意 GPU、opentrack 输出）请在 tinkerglass 桌面应用中打开此面板，或运行",
+      "zh": "快速试用方法：将本电脑的屏幕或窗口串流到眼镜。日常使用（延迟更低、支持任意 GPU、可输出 opentrack）请在 tinkerglass 桌面应用中打开此面板，或运行",
       "status": "draft",
       "source": "mods/pcdisplay/web/Panel.svelte",
       "kind": "svelte"
